@@ -1294,7 +1294,7 @@
       /* ----- Разметка и стили (изолированный префикс bk-) ----- */
       const styleEl = document.createElement('style');
       styleEl.textContent = `
-    .bk-overlay{position:fixed;inset:0;z-index:1000000;display:flex;align-items:center;justify-content:center;
+    .bk-overlay{position:fixed;inset:0;z-index:1000000;display:flex;align-items:center;justify-content:center;pointer-events:none;
       background:radial-gradient(120% 90% at 12% -10%,rgba(0,153,181,.18),transparent 55%),
                  radial-gradient(130% 100% at 88% 110%,rgba(30,181,58,.14),transparent 55%),#0a0e12;
       opacity:0;clip-path:inset(0 0 0 0);transition:opacity .45s ease;
@@ -1325,7 +1325,7 @@
     .bk-skip{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));
       transform:translateX(-50%);font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;
       color:rgba(255,255,255,.75);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
-      padding:10px 22px;border-radius:999px;cursor:pointer;touch-action:manipulation;
+      padding:10px 22px;border-radius:999px;cursor:pointer;touch-action:manipulation;pointer-events:auto;
       backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
       opacity:0;transition:opacity .5s ease 1.15s,background .2s ease;-webkit-tap-highlight-color:transparent}
     .bk-overlay.is-in .bk-skip{opacity:1}
@@ -1484,6 +1484,8 @@
         document.body.style.pointerEvents = "none";
         overlay.style.pointerEvents = "auto";
       } else {
+        document.body.style.overflow = "";
+        document.body.style.pointerEvents = "";
         overlay.remove();
       }
     });
