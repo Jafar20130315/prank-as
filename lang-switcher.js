@@ -54,12 +54,14 @@
     location.assign(targetFor(lang));
   }
 
-  document.addEventListener("click", (e) => {
-    const el = e.target.closest("[data-lang]");
-    if (!el) return;
-    e.preventDefault();
-    if (el.dataset.lang !== current) go(el.dataset.lang);
-  });
+  // Перехватываем клик РАНЬШЕ обработчиков меню (capture = true).
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-lang]");
+  if (!el) return;                 // чужие кнопки не трогаем
+  e.preventDefault();
+  e.stopImmediatePropagation();    // менюшный JS не вмешается
+  if (el.dataset.lang !== current) go(el.dataset.lang);
+}, true);
 
   // При наведении заранее загружаем страницу — клик откроется мгновенно.
   document.addEventListener("pointerover", (e) => {
