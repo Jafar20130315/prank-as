@@ -37,7 +37,7 @@
   // Куда ведём пользователя. Если перевода страницы нет — на узбекский оригинал.
   function targetFor(lang) {
     if (lang === "uz") return bare;
-    if (routes && Array.isArray(routes[lang]) && !routes[lang].includes(bare)) return SITE + bare;
+    if (!routes || !Array.isArray(routes[lang]) || !routes[lang].includes(bare)) return SITE + bare;
     return bare === "/" ? `/${lang}/` : `/${lang}${bare}`;
   }
 
