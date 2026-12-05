@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Prank-as</title>
-  <meta name="description" content="Prank-as — köngiloçar va ta’limiy onlayn platforma. Internetdagi prank va tajriba elementlari qanday işlaşini tuşuntiriş uçun yaratilgan loyiha.">
+  <meta name="description"
+    content="Prank-as — köngiloçar va ta’limiy onlayn platforma. Internetdagi prank va tajriba elementlari qanday işlaşini tuşuntiriş uçun yaratilgan loyiha.">
   <link rel="icon" type="image/x-icon" href="favicon.png" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet" />
   <link rel="manifest" href="/manifest.json">
@@ -12,12 +14,12 @@
 
   <!-- Google Tag Manager -->
   <script>
-    (function(w,d,s,l,i){
-      w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
-      var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
-      j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
-      f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-KTZG4BCC');
+    (function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+      var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+      j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-KTZG4BCC');
   </script>
   <!-- End Google Tag Manager -->
 
@@ -47,17 +49,17 @@
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
   <script>
     window.OneSignalDeferred = window.OneSignalDeferred || [];
-    OneSignalDeferred.push(async function(OneSignal) {
+    OneSignalDeferred.push(async function (OneSignal) {
       await OneSignal.init({
         appId: "3b7b6b4f-c457-42e4-ad68-65d990d783a6",
         safari_web_id: "web.onesignal.auto.2cd5950f-b486-4c84-8005-0f30059d0b0c",
-        notifyButton: { enable: false }
+        notifyButton: {enable: false}
       });
     });
   </script>
 
   <script>
-    OneSignalDeferred.push(async function(OneSignal) {
+    OneSignalDeferred.push(async function (OneSignal) {
       const btn = document.querySelector(".notify-btn");
       const wrapper = document.querySelector(".bottom-ui-wrapper");
       const notifyModal = document.getElementById("notifyModal");
@@ -68,9 +70,9 @@
       if (Notification.permission === "granted" && wrapper) wrapper.style.display = "none";
       else if (wrapper) wrapper.style.display = "flex";
 
-      if (btn) btn.onclick = (e) => { e.preventDefault(); if (notifyModal) notifyModal.classList.add("show"); };
-      if (modalCancel) modalCancel.onclick = () => { if (notifyModal) notifyModal.classList.remove("show"); };
-      if (notifyModal) notifyModal.onclick = (e) => { if (e.target === notifyModal) notifyModal.classList.remove("show"); };
+      if (btn) btn.onclick = (e) => {e.preventDefault(); if (notifyModal) notifyModal.classList.add("show");};
+      if (modalCancel) modalCancel.onclick = () => {if (notifyModal) notifyModal.classList.remove("show");};
+      if (notifyModal) notifyModal.onclick = (e) => {if (e.target === notifyModal) notifyModal.classList.remove("show");};
 
       if (modalOk) {
         modalOk.onclick = async () => {
@@ -83,7 +85,7 @@
             } else if (Notification.permission === "denied") {
               alert("❌ Bildirişnomalar bloklangan. Brauzer sozlamalaridan ruxsat berişingiz mumkin.");
             }
-          } catch (err) { console.error("OneSignal optIn error:", err); }
+          } catch (err) {console.error("OneSignal optIn error:", err);}
         };
       }
     });
@@ -91,139 +93,845 @@
 
   <style>
     /* ===== Global ===== */
-    @keyframes gradientBG { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
-    * { margin:0; padding:0; box-sizing:border-box; }
-    body {
-      font-family:'Poppins',sans-serif; line-height:1.6; color:#fff;
-      background:linear-gradient(270deg,#1f1f1f,#111,#222,#333); background-size:800% 800%;
-      animation:gradientBG 20s ease infinite; min-height:100vh;
-      display:flex; flex-direction:column; align-items:center; justify-content:center;
-      padding:20px; overflow-x:hidden;
+    @keyframes gradientBG {
+      0% {
+        background-position: 0% 50%
+      }
+
+      50% {
+        background-position: 100% 50%
+      }
+
+      100% {
+        background-position: 0% 50%
+      }
     }
-    html.menu-open { overflow:hidden; } /* блокировка прокрутки при открытом меню */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: #fff;
+      background: linear-gradient(270deg, #1f1f1f, #111, #222, #333);
+      background-size: 800% 800%;
+      animation: gradientBG 20s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    html.menu-open {
+      overflow: hidden;
+    }
+
+    /* блокировка прокрутки при открытом меню */
 
     /* ===== Text ===== */
-    h1 { text-align:center; margin-bottom:40px; text-shadow:0 2px 6px rgba(0,0,0,.7); position:relative; z-index:7001; }
-    .subtitle { font-size:16px; color:#666; max-width:700px; margin:12px auto 30px; line-height:1.6; text-align:center; position:relative; z-index:2; }
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, .7);
+      position: relative;
+      z-index: 7001;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: #666;
+      max-width: 700px;
+      margin: 12px auto 30px;
+      line-height: 1.6;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
 
     /* ===== Category tabs & swipe ===== */
-    .tabs-glow-wrapper { position:relative; z-index:7001; margin:10px auto 30px; display:flex; justify-content:center; max-width:800px; width:100%; }
-    .category-tabs { display:flex; gap:5px; background:rgba(0,0,0,.4); padding:8px; border-radius:16px; backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.1); flex-wrap:wrap; justify-content:center; }
-    .cat-btn { background:transparent; border:none; color:#ccc; padding:10px 18px; border-radius:10px; font-weight:600; cursor:pointer; font-family:'Poppins',sans-serif; transition:.3s; font-size:15px; position:relative; }
-    .cat-btn:hover { background:rgba(255,255,255,.1); color:#fff; }
-    .cat-btn.active { background:#fff; color:#111; box-shadow:0 0 25px rgba(255,255,255,.8); }
-    .cat-btn.has-new::after { content:''; position:absolute; top:-2px; right:-4px; width:12px; height:12px; background:#FF4500; border-radius:50%; border:2px solid rgba(0,0,0,.4); box-shadow:0 0 8px rgba(255,69,0,.8); animation:pulseDot 2s infinite; }
-    @keyframes pulseDot {
-      0% { transform:scale(.95); box-shadow:0 0 0 0 rgba(255,69,0,.7); }
-      70% { transform:scale(1); box-shadow:0 0 0 6px rgba(255,69,0,0); }
-      100% { transform:scale(.95); box-shadow:0 0 0 0 rgba(255,69,0,0); }
+    .tabs-glow-wrapper {
+      position: relative;
+      z-index: 7001;
+      margin: 10px auto 30px;
+      display: flex;
+      justify-content: center;
+      max-width: 800px;
+      width: 100%;
     }
-    .swipe-glow-wrapper { position:relative; z-index:7001; max-width:800px; margin:0 auto 40px; width:100%; }
-    .swipe-viewport { width:100%; overflow-x:hidden; padding:15px 0; }
-    .swipe-container { display:flex; width:100%; transition:transform .25s cubic-bezier(.25,1,.5,1); will-change:transform,filter; }
-    @keyframes motionBlur { 0%{filter:blur(0)} 50%{filter:blur(4px)} 100%{filter:blur(0)} }
-    .swipe-container.is-blur { animation:motionBlur .25s ease-in-out; }
-    .swipe-slide { min-width:100%; padding:0 5px; }
-    .button-container { display:grid; gap:15px; width:100%; position:relative; z-index:7001; }
-    @media(min-width:768px){ .button-container{ grid-template-columns:repeat(2,1fr); } }
-    @media(min-width:1200px){ .button-container{ grid-template-columns:repeat(3,1fr); } }
+
+    .category-tabs {
+      display: flex;
+      gap: 5px;
+      background: rgba(0, 0, 0, .4);
+      padding: 8px;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, .1);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .cat-btn {
+      background: transparent;
+      border: none;
+      color: #ccc;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      transition: .3s;
+      font-size: 15px;
+      position: relative;
+    }
+
+    .cat-btn:hover {
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+    }
+
+    .cat-btn.active {
+      background: #fff;
+      color: #111;
+      box-shadow: 0 0 25px rgba(255, 255, 255, .8);
+    }
+
+    .cat-btn.has-new::after {
+      content: '';
+      position: absolute;
+      top: -2px;
+      right: -4px;
+      width: 12px;
+      height: 12px;
+      background: #FF4500;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 0, 0, .4);
+      box-shadow: 0 0 8px rgba(255, 69, 0, .8);
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0% {
+        transform: scale(.95);
+        box-shadow: 0 0 0 0 rgba(255, 69, 0, .7);
+      }
+
+      70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 6px rgba(255, 69, 0, 0);
+      }
+
+      100% {
+        transform: scale(.95);
+        box-shadow: 0 0 0 0 rgba(255, 69, 0, 0);
+      }
+    }
+
+    .swipe-glow-wrapper {
+      position: relative;
+      z-index: 7001;
+      max-width: 800px;
+      margin: 0 auto 40px;
+      width: 100%;
+    }
+
+    .swipe-viewport {
+      width: 100%;
+      overflow-x: hidden;
+      padding: 15px 0;
+    }
+
+    .swipe-container {
+      display: flex;
+      width: 100%;
+      transition: transform .25s cubic-bezier(.25, 1, .5, 1);
+      will-change: transform, filter;
+    }
+
+    @keyframes motionBlur {
+      0% {
+        filter: blur(0)
+      }
+
+      50% {
+        filter: blur(4px)
+      }
+
+      100% {
+        filter: blur(0)
+      }
+    }
+
+    .swipe-container.is-blur {
+      animation: motionBlur .25s ease-in-out;
+    }
+
+    .swipe-slide {
+      min-width: 100%;
+      padding: 0 5px;
+    }
+
+    .button-container {
+      display: grid;
+      gap: 15px;
+      width: 100%;
+      position: relative;
+      z-index: 7001;
+    }
+
+    @media(min-width:768px) {
+      .button-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(min-width:1200px) {
+      .button-container {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
 
     /* ===== Buttons ===== */
-    .btn { display:block; padding:16px 20px; background:rgba(255,255,255,.1); border:2px solid rgba(255,255,255,.5); border-radius:8px; color:#fff; text-decoration:none; font-weight:600; box-shadow:0 4px 6px rgba(0,0,0,.3); transition:all .3s; opacity:0; transform:translateY(20px); animation:moveBtn .5s ease forwards; position:relative; }
-    .btn:hover { transform:translateY(-4px) scale(1.05); box-shadow:0 8px 20px rgba(0,0,0,.4); background:rgba(255,255,255,.95); color:#111; }
-    @keyframes moveBtn { from{transform:translateY(20px);opacity:0} to{transform:translateY(0);opacity:1} }
-    .btn.new { background:linear-gradient(45deg,#FFD700,#FFC107); color:#111; z-index:20; animation:pulse 1.5s infinite alternate, moveBtn .5s ease forwards; }
-    @keyframes pulse { 0%{transform:translateY(0) scale(1)} 50%{transform:translateY(-5px) scale(1.05)} 100%{transform:translateY(0) scale(1)} }
-    .btn .tag { position:absolute; top:-10px; right:-10px; background:#FF4500; color:#fff; font-size:13px; font-weight:500; padding:2px 10px; border-radius:6px; animation:smoothMove 1.5s ease-in-out infinite; }
-    @keyframes smoothMove { 0%{transform:translateY(0)} 50%{transform:translateY(-4px)} 100%{transform:translateY(0)} }
+    .btn {
+      display: block;
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, .1);
+      border: 2px solid rgba(255, 255, 255, .5);
+      border-radius: 8px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, .3);
+      transition: all .3s;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: moveBtn .5s ease forwards;
+      position: relative;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .4);
+      background: rgba(255, 255, 255, .95);
+      color: #111;
+    }
+
+    @keyframes moveBtn {
+      from {
+        transform: translateY(20px);
+        opacity: 0
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1
+      }
+    }
+
+    .btn.new {
+      background: linear-gradient(45deg, #FFD700, #FFC107);
+      color: #111;
+      z-index: 20;
+      animation: pulse 1.5s infinite alternate, moveBtn .5s ease forwards;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: translateY(0) scale(1)
+      }
+
+      50% {
+        transform: translateY(-5px) scale(1.05)
+      }
+
+      100% {
+        transform: translateY(0) scale(1)
+      }
+    }
+
+    .btn .tag {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: #FF4500;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 2px 10px;
+      border-radius: 6px;
+      animation: smoothMove 1.5s ease-in-out infinite;
+    }
+
+    @keyframes smoothMove {
+      0% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-4px)
+      }
+
+      100% {
+        transform: translateY(0)
+      }
+    }
 
     /* ===== Hamburger button ===== */
-    .top-left-menu-toggle { position:fixed; top:15px; left:15px; background:rgba(255,255,255,.15); border:none; border-radius:12px; padding:10px 12px; cursor:pointer; z-index:99999; box-shadow:0 4px 12px rgba(0,0,0,.4); backdrop-filter:blur(6px); transition:.3s; width:48px; height:48px; display:flex; align-items:center; justify-content:center; -webkit-tap-highlight-color:transparent; }
-    .top-left-menu-toggle:hover { background:rgba(255,255,255,.35); transform:scale(1.1); }
-    .top-left-menu-toggle svg { width:26px; height:26px; }
+    .top-left-menu-toggle {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      background: rgba(255, 255, 255, .15);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      z-index: 99999;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .4);
+      backdrop-filter: blur(6px);
+      transition: .3s;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .top-left-menu-toggle:hover {
+      background: rgba(255, 255, 255, .35);
+      transform: scale(1.1);
+    }
+
+    .top-left-menu-toggle svg {
+      width: 26px;
+      height: 26px;
+    }
 
     /* ===== Drawer menu ===== */
-    .menu-overlay { position:fixed; inset:0; background:rgba(0,0,0,.55); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); opacity:0; visibility:hidden; transition:opacity .3s ease, visibility 0s linear .3s; z-index:100010; }
-    .menu-overlay.show { opacity:1; visibility:visible; transition:opacity .3s ease; }
-    .dropdown-menu-small {
-      position:fixed; top:0; left:0; height:100vh; height:100dvh; width:80%; max-width:300px;
-      background:rgba(20,20,20,.97); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
-      border-right:1px solid rgba(255,255,255,.08); box-shadow:8px 0 30px rgba(0,0,0,.6);
-      padding:calc(20px + env(safe-area-inset-top,0px)) 14px calc(20px + env(safe-area-inset-bottom,0px));
-      display:flex; flex-direction:column; gap:4px;
-      overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
-      transform:translateX(-100%); visibility:hidden;
-      transition:transform .3s cubic-bezier(.25,1,.5,1), visibility 0s linear .3s; z-index:100011;
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .55);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .3s ease, visibility 0s linear .3s;
+      z-index: 100010;
     }
-    .dropdown-menu-small.show { transform:translateX(0); visibility:visible; transition:transform .3s cubic-bezier(.25,1,.5,1); }
-    .menu-title { font-size:20px; font-weight:700; padding:4px 12px 14px; margin-bottom:6px; border-bottom:1px solid rgba(255,255,255,.1); }
-    .dropdown-menu-small a { color:#fff; font-weight:600; font-size:15px; text-decoration:none; padding:13px 12px; border-radius:10px; transition:background .2s; -webkit-tap-highlight-color:transparent; }
-    .dropdown-menu-small a[hidden] { display:none; }
-    .dropdown-menu-small a:hover, .dropdown-menu-small a:focus-visible { background:rgba(255,255,255,.12); outline:none; }
-    .menu-divider { height:1px; background:rgba(255,255,255,.1); margin:8px 6px; flex-shrink:0; }
-    @media (prefers-reduced-motion:reduce){ .dropdown-menu-small, .menu-overlay { transition:none; } }
+
+    .menu-overlay.show {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .3s ease;
+    }
+
+    .dropdown-menu-small {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      height: 100dvh;
+      width: 80%;
+      max-width: 300px;
+      background: rgba(20, 20, 20, .97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-right: 1px solid rgba(255, 255, 255, .08);
+      box-shadow: 8px 0 30px rgba(0, 0, 0, .6);
+      padding: calc(20px + env(safe-area-inset-top, 0px)) 14px calc(20px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      transform: translateX(-100%);
+      visibility: hidden;
+      transition: transform .3s cubic-bezier(.25, 1, .5, 1), visibility 0s linear .3s;
+      z-index: 100011;
+    }
+
+    .dropdown-menu-small.show {
+      transform: translateX(0);
+      visibility: visible;
+      transition: transform .3s cubic-bezier(.25, 1, .5, 1);
+    }
+
+    .menu-title {
+      font-size: 20px;
+      font-weight: 700;
+      padding: 4px 12px 14px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    .dropdown-menu-small a {
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      padding: 13px 12px;
+      border-radius: 10px;
+      transition: background .2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .dropdown-menu-small a[hidden] {
+      display: none;
+    }
+
+    .dropdown-menu-small a:hover,
+    .dropdown-menu-small a:focus-visible {
+      background: rgba(255, 255, 255, .12);
+      outline: none;
+    }
+
+    .menu-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, .1);
+      margin: 8px 6px;
+      flex-shrink: 0;
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      .dropdown-menu-small,
+      .menu-overlay {
+        transition: none;
+      }
+    }
 
     /* ===== Top message / top bar ===== */
-    .top-message { position:fixed; top:10px; left:50%; transform:translateX(-50%); background:#222; color:#fff; padding:10px 20px; border-radius:10px; box-shadow:0 4px 8px rgba(0,0,0,.3); z-index:99999; opacity:0; transition:opacity .4s ease; font-size:14px; pointer-events:none; }
-    .top-message.show { opacity:1; }
-    .top-bar { position:fixed; top:10px; right:15px; z-index:9999; display:flex; justify-content:flex-end; }
-    .top-bar-right { display:flex; align-items:center; gap:12px; }
-    .desktop-clock { font-size:16px; background:rgba(0,0,0,.4); padding:6px 12px; border-radius:8px; backdrop-filter:blur(6px); font-weight:600; box-shadow:0 4px 12px rgba(0,0,0,.4); display:none; }
-    @media (min-width:768px){ .desktop-clock{ display:block; } }
-    .user-icon { text-decoration:none; background:rgba(255,255,255,.1); color:#fff; width:44px; height:44px; display:flex; align-items:center; justify-content:center; border-radius:50%; box-shadow:0 4px 15px rgba(0,0,0,.3); transition:.3s; border:1px solid rgba(255,255,255,.2); backdrop-filter:blur(5px); overflow:hidden; }
-    .user-icon:hover { transform:scale(1.1); background:#2563eb; border-color:#3b82f6; }
-    .user-icon svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-    .user-icon img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+    .top-message {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #222;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, .3);
+      z-index: 99999;
+      opacity: 0;
+      transition: opacity .4s ease;
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .top-message.show {
+      opacity: 1;
+    }
+
+    .top-bar {
+      position: fixed;
+      top: 10px;
+      right: 15px;
+      z-index: 9999;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .desktop-clock {
+      font-size: 16px;
+      background: rgba(0, 0, 0, .4);
+      padding: 6px 12px;
+      border-radius: 8px;
+      backdrop-filter: blur(6px);
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .4);
+      display: none;
+    }
+
+    @media (min-width:768px) {
+      .desktop-clock {
+        display: block;
+      }
+    }
+
+    .user-icon {
+      text-decoration: none;
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, .3);
+      transition: .3s;
+      border: 1px solid rgba(255, 255, 255, .2);
+      backdrop-filter: blur(5px);
+      overflow: hidden;
+    }
+
+    .user-icon:hover {
+      transform: scale(1.1);
+      background: #2563eb;
+      border-color: #3b82f6;
+    }
+
+    .user-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .user-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
 
     /* ===== Notification button ===== */
-    .bottom-ui-wrapper { position:relative; bottom:15px; left:50%; transform:translateX(-50%); z-index:100000; display:flex; flex-direction:column; align-items:center; gap:12px; pointer-events:none; }
-    .bottom-ui-wrapper > * { pointer-events:auto; }
-    .notify-btn { width:56px; height:56px; border-radius:50%; border:none; font-size:26px; display:flex; align-items:center; justify-content:center; cursor:pointer; background:linear-gradient(135deg,#ff9900,#ff4500); color:#fff; box-shadow:0 6px 15px rgba(255,69,0,.4), inset 0 -3px 6px rgba(0,0,0,.15); transition:transform .3s cubic-bezier(.175,.885,.32,1.275), box-shadow .3s ease; padding:0; -webkit-tap-highlight-color:transparent; }
-    .notify-btn:hover, .notify-btn:focus { transform:scale(1.12); box-shadow:0 8px 25px rgba(255,69,0,.6), inset 0 -3px 6px rgba(0,0,0,.15); outline:none; }
+    .bottom-ui-wrapper {
+      position: relative;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .bottom-ui-wrapper>* {
+      pointer-events: auto;
+    }
+
+    .notify-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: none;
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff9900, #ff4500);
+      color: #fff;
+      box-shadow: 0 6px 15px rgba(255, 69, 0, .4), inset 0 -3px 6px rgba(0, 0, 0, .15);
+      transition: transform .3s cubic-bezier(.175, .885, .32, 1.275), box-shadow .3s ease;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .notify-btn:hover,
+    .notify-btn:focus {
+      transform: scale(1.12);
+      box-shadow: 0 8px 25px rgba(255, 69, 0, .6), inset 0 -3px 6px rgba(0, 0, 0, .15);
+      outline: none;
+    }
 
     /* ===== Season FX ===== */
-    .season-fx, .snow { pointer-events:none; position:fixed; top:0; left:0; width:100%; height:100%; overflow:hidden; z-index:1; }
-    .snowflake { position:absolute; top:-10px; color:#fff; opacity:.7; font-size:8px; animation:fall linear infinite; }
-    @keyframes fall { to { transform:translateY(105vh); } }
-    .season-leaf { position:absolute; top:-40px; width:14px; height:10px; border-radius:80% 20% 80% 20%; opacity:.85; animation:leafFall linear forwards; }
-    @keyframes leafFall { from{transform:translate3d(var(--x0),-40px,0) rotate(var(--r0))} to{transform:translate3d(var(--x1),110vh,0) rotate(var(--r1))} }
-    .summer-pollen { position:absolute; top:-30px; width:10px; height:10px; border-radius:999px; opacity:.35; filter:blur(.6px); animation:pollenFall linear forwards; }
-    @keyframes pollenFall { from{transform:translate3d(var(--x0),-30px,0)} to{transform:translate3d(var(--x1),110vh,0)} }
+    .season-fx,
+    .snow {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -10px;
+      color: #fff;
+      opacity: .7;
+      font-size: 8px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh);
+      }
+    }
+
+    .season-leaf {
+      position: absolute;
+      top: -40px;
+      width: 14px;
+      height: 10px;
+      border-radius: 80% 20% 80% 20%;
+      opacity: .85;
+      animation: leafFall linear forwards;
+    }
+
+    @keyframes leafFall {
+      from {
+        transform: translate3d(var(--x0), -40px, 0) rotate(var(--r0))
+      }
+
+      to {
+        transform: translate3d(var(--x1), 110vh, 0) rotate(var(--r1))
+      }
+    }
+
+    .summer-pollen {
+      position: absolute;
+      top: -30px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      opacity: .35;
+      filter: blur(.6px);
+      animation: pollenFall linear forwards;
+    }
+
+    @keyframes pollenFall {
+      from {
+        transform: translate3d(var(--x0), -30px, 0)
+      }
+
+      to {
+        transform: translate3d(var(--x1), 110vh, 0)
+      }
+    }
 
     /* ===== Notify modal ===== */
-    .custom-modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.6); backdrop-filter:blur(8px); z-index:999999; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .3s ease; padding:20px; }
-    .custom-modal-overlay.show { opacity:1; pointer-events:auto; }
-    .custom-modal-box { background:rgba(25,25,25,.95); border:1px solid rgba(255,255,255,.15); border-radius:20px; padding:30px; max-width:360px; width:100%; text-align:center; box-shadow:0 15px 35px rgba(0,0,0,.8), 0 0 20px rgba(255,153,0,.2); transform:translateY(20px) scale(.95); transition:transform .3s cubic-bezier(.175,.885,.32,1.275); }
-    .custom-modal-overlay.show .custom-modal-box { transform:translateY(0) scale(1); }
-    .custom-modal-icon { font-size:42px; margin-bottom:15px; display:inline-block; animation:modalBellPulse 2s infinite; }
-    @keyframes modalBellPulse { 0%,100%{transform:rotate(0)} 20%{transform:rotate(14deg)} 40%{transform:rotate(-14deg)} 60%{transform:rotate(7deg)} 80%{transform:rotate(-7deg)} }
-    .custom-modal-title { font-size:20px; font-weight:700; margin-bottom:10px; }
-    .custom-modal-desc { font-size:14px; color:#bbb; margin-bottom:25px; line-height:1.5; }
-    .custom-modal-buttons { display:flex; gap:12px; }
-    .custom-modal-btn { flex:1; padding:12px; border-radius:12px; border:none; font-weight:600; font-size:14px; cursor:pointer; transition:.2s; font-family:'Poppins',sans-serif; }
-    .custom-modal-btn.cancel { background:rgba(255,255,255,.08); color:#ccc; }
-    .custom-modal-btn.cancel:hover { background:rgba(255,255,255,.15); color:#fff; }
-    .custom-modal-btn.ok { background:linear-gradient(135deg,#ff9900,#ff4500); color:#fff; box-shadow:0 4px 15px rgba(255,69,0,.4); }
-    .custom-modal-btn.ok:hover { transform:scale(1.03); box-shadow:0 6px 20px rgba(255,69,0,.6); }
+    .custom-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .6);
+      backdrop-filter: blur(8px);
+      z-index: 999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s ease;
+      padding: 20px;
+    }
+
+    .custom-modal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .custom-modal-box {
+      background: rgba(25, 25, 25, .95);
+      border: 1px solid rgba(255, 255, 255, .15);
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, .8), 0 0 20px rgba(255, 153, 0, .2);
+      transform: translateY(20px) scale(.95);
+      transition: transform .3s cubic-bezier(.175, .885, .32, 1.275);
+    }
+
+    .custom-modal-overlay.show .custom-modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    .custom-modal-icon {
+      font-size: 42px;
+      margin-bottom: 15px;
+      display: inline-block;
+      animation: modalBellPulse 2s infinite;
+    }
+
+    @keyframes modalBellPulse {
+
+      0%,
+      100% {
+        transform: rotate(0)
+      }
+
+      20% {
+        transform: rotate(14deg)
+      }
+
+      40% {
+        transform: rotate(-14deg)
+      }
+
+      60% {
+        transform: rotate(7deg)
+      }
+
+      80% {
+        transform: rotate(-7deg)
+      }
+    }
+
+    .custom-modal-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .custom-modal-desc {
+      font-size: 14px;
+      color: #bbb;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    .custom-modal-buttons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .custom-modal-btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: .2s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .custom-modal-btn.cancel {
+      background: rgba(255, 255, 255, .08);
+      color: #ccc;
+    }
+
+    .custom-modal-btn.cancel:hover {
+      background: rgba(255, 255, 255, .15);
+      color: #fff;
+    }
+
+    .custom-modal-btn.ok {
+      background: linear-gradient(135deg, #ff9900, #ff4500);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(255, 69, 0, .4);
+    }
+
+    .custom-modal-btn.ok:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 20px rgba(255, 69, 0, .6);
+    }
 
     /* ===== Maintenance screen ===== */
-    .maintenance-overlay { position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(10,10,10,.85); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); z-index:999999; display:none; justify-content:center; align-items:center; opacity:0; transition:opacity .3s ease; padding:20px; }
-    .maintenance-overlay.active { display:flex; opacity:1; }
-    .maintenance-card { background:rgba(25,25,25,.6); border:1px solid rgba(255,255,255,.05); border-radius:16px; padding:50px 40px; max-width:460px; width:100%; text-align:center; box-shadow:0 30px 60px rgba(0,0,0,.7); }
-    .maintenance-icon { color:#fff; font-size:80px; font-weight:800; margin-bottom:5px; line-height:1; letter-spacing:2px; }
-    .maintenance-title { color:#fff; font-size:22px; font-weight:600; margin-bottom:12px; text-transform:uppercase; letter-spacing:1px; }
-    .maintenance-desc { color:#888; font-size:15px; line-height:1.6; }
+    .maintenance-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(10, 10, 10, .85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 999999;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: opacity .3s ease;
+      padding: 20px;
+    }
+
+    .maintenance-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .maintenance-card {
+      background: rgba(25, 25, 25, .6);
+      border: 1px solid rgba(255, 255, 255, .05);
+      border-radius: 16px;
+      padding: 50px 40px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, .7);
+    }
+
+    .maintenance-icon {
+      color: #fff;
+      font-size: 80px;
+      font-weight: 800;
+      margin-bottom: 5px;
+      line-height: 1;
+      letter-spacing: 2px;
+    }
+
+    .maintenance-title {
+      color: #fff;
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .maintenance-desc {
+      color: #888;
+      font-size: 15px;
+      line-height: 1.6;
+    }
 
     /* ===== Info section ===== */
-    .info-section { max-width:900px; margin:50px auto; background:rgba(0,0,0,.4); padding:25px; border-radius:12px; backdrop-filter:blur(8px); box-shadow:0 8px 25px rgba(0,0,0,.4); position:relative; z-index:2; }
-    .info-section h2 { margin-bottom:20px; font-size:28px; font-weight:700; text-align:center; }
-    .info-section h3 { margin-top:25px; }
-    .info-section p { margin-bottom:15px; }
+    .info-section {
+      max-width: 900px;
+      margin: 50px auto;
+      background: rgba(0, 0, 0, .4);
+      padding: 25px;
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, .4);
+      position: relative;
+      z-index: 2;
+    }
+
+    .info-section h2 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .info-section h3 {
+      margin-top: 25px;
+    }
+
+    .info-section p {
+      margin-bottom: 15px;
+    }
 
     /* ===== VIP кнопки (новый дизайн) ===== */
     @keyframes vipShine {
-      from { background-position: 100% 0, 0 0, 0 0; }
-      to   { background-position: 0% 0,   0 0, 0 0; }
+      from {
+        background-position: 100% 0, 0 0, 0 0;
+      }
+
+      to {
+        background-position: 0% 0, 0 0, 0 0;
+      }
     }
 
     .btn.vip {
@@ -243,6 +951,7 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
       animation: moveBtn .5s ease forwards, vipShine 3.6s linear infinite;
     }
+
     .btn.vip:hover {
       color: #1a1200;
       text-shadow: none;
@@ -255,7 +964,10 @@
       color: #ffe9a8;
       animation: pulse 1.5s infinite alternate, moveBtn .5s ease forwards, vipShine 3.6s linear infinite;
     }
-    .btn.new.vip:hover { color: #1a1200; }
+
+    .btn.new.vip:hover {
+      color: #1a1200;
+    }
 
     /* Бейдж VIP слева сверху (YANGI остаётся справа на своём месте) */
     .btn.vip .vip-badge {
@@ -276,26 +988,78 @@
       text-shadow: none;
       z-index: 25;
     }
-    .btn.vip .vip-badge svg { width: 12px; height: 12px; fill: currentColor; }
+
+    .btn.vip .vip-badge svg {
+      width: 12px;
+      height: 12px;
+      fill: currentColor;
+    }
+
+    .lang-switch {
+      position: fixed;
+      inset: auto 1.25rem 1.25rem auto;
+      z-index: 9999;
+      display: flex;
+      gap: .2rem;
+      padding: .3rem;
+      border-radius: 999px;
+      background: color-mix(in srgb, #0e0e14 78%, transparent);
+      border: 1px solid rgb(255 255 255/.08);
+      backdrop-filter: blur(14px)
+    }
+
+    .lang-switch a {
+      font: 600 .75rem/1 system-ui, sans-serif;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: #8f8f9c;
+      text-decoration: none;
+      padding: .55rem .7rem;
+      border-radius: 999px;
+      transition: color .15s, transform .15s, background .15s
+    }
+
+    .lang-switch a:hover {
+      color: #fff;
+      transform: translateY(-1px)
+    }
+
+    .lang-switch a.is-active {
+      background: #c8ff3d;
+      color: #0e0e14
+    }
+
+    .lang-switch a:focus-visible {
+      outline: 2px solid #c8ff3d;
+      outline-offset: 2px
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .lang-switch a {
+        transition: none
+      }
+    }
   </style>
 </head>
+
 <body>
-<!-- Til almaştirgiç -->
+  <!-- Til almaştirgiç -->
   <nav class="lang-switch" aria-label="Tilni tanlash">
-  <a href="/"     data-lang="uz" hreflang="uz">O'z</a>
-  <a href="/ru/"  data-lang="ru" hreflang="ru">Ru</a>
-  <a href="/kz/"  data-lang="kz" hreflang="kk">Kz</a>
-  <a href="/kg/"  data-lang="kg" hreflang="ky">Kg</a>
-  <a href="/en/"  data-lang="en" hreflang="en">En</a>
-</nav>
-<script src="/lang-switcher.js" defer></script>
+    <a href="/" data-lang="uz" hreflang="uz">O'z</a>
+    <a href="/ru/" data-lang="ru" hreflang="ru">Ru</a>
+    <a href="/kz/" data-lang="kz" hreflang="kk">Kz</a>
+    <a href="/kg/" data-lang="kg" hreflang="ky">Kg</a>
+    <a href="/en/" data-lang="en" hreflang="en">En</a>
+  </nav>
+  <script src="/lang-switcher.js" defer></script>
 
   <!-- Техработы -->
   <div class="maintenance-overlay" id="maintenanceOverlay">
     <div class="maintenance-card">
       <div class="maintenance-icon">503</div>
       <h2 class="maintenance-title">Texnik işlar olib borilmoqda</h2>
-      <p class="maintenance-desc">Platforma vaqtinça işlamayapti. Biz tizimni yangilayapmiz.<br>Bir neça kunda qaytamiz.</p>
+      <p class="maintenance-desc">Platforma vaqtinça işlamayapti. Biz tizimni yangilayapmiz.<br>Bir neça kunda qaytamiz.
+      </p>
     </div>
   </div>
 
@@ -324,8 +1088,12 @@
     </div>
   </div>
 
-  <audio id="clickSound" preload="auto"><source src="/media/click.mp3" type="audio/mpeg"></audio>
-  <audio id="errorSound" preload="auto"><source src="/media/error.mp3" type="audio/mpeg"></audio>
+  <audio id="clickSound" preload="auto">
+    <source src="/media/click.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="errorSound" preload="auto">
+    <source src="/media/error.mp3" type="audio/mpeg">
+  </audio>
 
   <header class="top-bar">
     <div class="top-bar-right">
@@ -340,7 +1108,8 @@
   </header>
 
   <h1>Prank-as orqali döstlaringiz bilan hazillaşing!</h1>
-  <p class="subtitle">Prank-as — tajriba va köngiloçar maqsadlarda yaratilgan onlayn platforma. <br><strong>Sayt yangilandi!</strong></p>
+  <p class="subtitle">Prank-as — tajriba va köngiloçar maqsadlarda yaratilgan onlayn platforma. <br><strong>Sayt
+      yangilandi!</strong></p>
 
   <div class="tabs-glow-wrapper">
     <div class="category-tabs">
@@ -399,35 +1168,50 @@
 
   <section class="info-section">
     <h2>👤 Saytda Röyxatdan Ötişning 10 ta Afzalligi</h2>
-    <p>Saytda röyxatdan ötiş va şaxsiy profil oçiş nima uçun kerak? Quyida sizga şaxsiy akkauntning asosiy qulayliklari va afzalliklarini keltirib ötamiz.</p>
+    <p>Saytda röyxatdan ötiş va şaxsiy profil oçiş nima uçun kerak? Quyida sizga şaxsiy akkauntning asosiy qulayliklari
+      va afzalliklarini keltirib ötamiz.</p>
 
     <h3>1️⃣ Şaxsiy profil va qulaylik</h3>
-    <p>Röyxatdan ötiş saytda özingizning şaxsiy makoningizni yaratiş imkonini beradi. Bu orqali interfeys va barça imkoniyatlar aynan sizning xohişingizga moslaşadi.</p>
+    <p>Röyxatdan ötiş saytda özingizning şaxsiy makoningizni yaratiş imkonini beradi. Bu orqali interfeys va barça
+      imkoniyatlar aynan sizning xohişingizga moslaşadi.</p>
     <h3>2️⃣ Xavfsiz va işonçli kiriş</h3>
-    <p>Zamonaviy şifrlaş texnologiyalari ma'lumotlaringizning maxfiyligini va şaxsiy sahifangiz begona şaxslardan himoyalanganini kafolatlaydi.</p>
+    <p>Zamonaviy şifrlaş texnologiyalari ma'lumotlaringizning maxfiyligini va şaxsiy sahifangiz begona şaxslardan
+      himoyalanganini kafolatlaydi.</p>
     <h3>3️⃣ Qurilmalararo sinxronizatsiya</h3>
-    <p>Istalgan qurilmadan — xoh telefon, xoh kompyuterdan kiring, barça şaxsiy sozlamalaringiz va ma'lumotlaringiz doimo özingiz bilan birga böladi.</p>
+    <p>Istalgan qurilmadan — xoh telefon, xoh kompyuterdan kiring, barça şaxsiy sozlamalaringiz va ma'lumotlaringiz
+      doimo özingiz bilan birga böladi.</p>
     <h3>4️⃣ Tezkor avtorizatsiya (OAuth)</h3>
-    <p>Har safar murakkab formalar töldiriş yoki uzun parollar yodda saqlaş şart emas — Google yoki Telegram orqali birgina tugma bosiş bilan tezda kiriş mumkin.</p>
+    <p>Har safar murakkab formalar töldiriş yoki uzun parollar yodda saqlaş şart emas — Google yoki Telegram orqali
+      birgina tugma bosiş bilan tezda kiriş mumkin.</p>
     <h3>5️⃣ Faollik va vaqtni kuzatiş</h3>
-    <p>Tizim saytda qança vaqt ötkazganingizni va qaysi qiziqarli bölimlardan köproq foydalanganingizni qulay tarzda hisoblab borişga yordam beradi.</p>
+    <p>Tizim saytda qança vaqt ötkazganingizni va qaysi qiziqarli bölimlardan köproq foydalanganingizni qulay tarzda
+      hisoblab borişga yordam beradi.</p>
     <h3>6️⃣ Maxsus xabarnomalar va yangiliklar</h3>
-    <p>Saytda yangi pranklar, qiziqarli funksiyalar yoki özgarişlar paydo bölganda, ulardan birinçilardan bölib xabardor böliş imkoniyati yaratiladi.</p>
+    <p>Saytda yangi pranklar, qiziqarli funksiyalar yoki özgarişlar paydo bölganda, ulardan birinçilardan bölib xabardor
+      böliş imkoniyati yaratiladi.</p>
     <h3>7️⃣ Botlar va spamdan himoya</h3>
-    <p>Röyxatdan ötiş tizimi platformani turli xil avtomatlaştirilgan spam-hujumlar va soxta akkauntlardan toza saqlaşga xizmat qiladi.</p>
+    <p>Röyxatdan ötiş tizimi platformani turli xil avtomatlaştirilgan spam-hujumlar va soxta akkauntlardan toza saqlaşga
+      xizmat qiladi.</p>
     <h3>8️⃣ Kelgusidagi yangi imkoniyatlar</h3>
-    <p>Saytga qöşiladigan reytinglar, yutuqlar yoki şaxsiy bonuslar tizimida öz örningizga ega böliş uçun şaxsiy akkaunt muhim asos hisoblanadi.</p>
+    <p>Saytga qöşiladigan reytinglar, yutuqlar yoki şaxsiy bonuslar tizimida öz örningizga ega böliş uçun şaxsiy akkaunt
+      muhim asos hisoblanadi.</p>
     <h3>9️⃣ Qayta aloqa qulayligi</h3>
-    <p>Sayt ma'muriyati bilan boğlaniş, fikr-mulohazalar qoldiriş va yordam oliş jarayonlari röyxatdan ötgan foydalanuvçilar uçun ança osonlaşadi.</p>
+    <p>Sayt ma'muriyati bilan boğlaniş, fikr-mulohazalar qoldiriş va yordam oliş jarayonlari röyxatdan ötgan
+      foydalanuvçilar uçun ança osonlaşadi.</p>
     <h3>🔟 Töliq nazorat</h3>
-    <p>öz profilingizdagi ma'lumotlarni istalgan vaqtda özgartiriş, yangilaş yoki sozlamalarni özingizga moslab boşqariş imkoniga ega bölasiz.</p>
+    <p>öz profilingizdagi ma'lumotlarni istalgan vaqtda özgartiriş, yangilaş yoki sozlamalarni özingizga moslab boşqariş
+      imkoniga ega bölasiz.</p>
 
-    <p style="margin-top:30px; font-weight:600;">🔚 Xulosa: şaxsiy akkaunt yaratiş platformadan yanada xavfsiz, qulay va tölaqonli foydalaniş imkonini beradi.</p>
+    <p style="margin-top:30px; font-weight:600;">🔚 Xulosa: şaxsiy akkaunt yaratiş platformadan yanada xavfsiz, qulay va
+      tölaqonli foydalaniş imkonini beradi.</p>
   </section>
 
   <!-- ===== Hamburger + Drawer ===== -->
-  <button class="top-left-menu-toggle" id="menuToggle" aria-label="Menyuni oçiş" aria-expanded="false" aria-controls="dropdown-menu">
-    <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+  <button class="top-left-menu-toggle" id="menuToggle" aria-label="Menyuni oçiş" aria-expanded="false"
+    aria-controls="dropdown-menu">
+    <svg viewBox="0 0 24 24">
+      <path d="M3 6h18M3 12h18M3 18h18" stroke="white" stroke-width="2" stroke-linecap="round" />
+    </svg>
   </button>
 
   <div class="menu-overlay" id="menuOverlay"></div>
@@ -452,102 +1236,102 @@
   <div class="top-message" id="topMsg"></div>
 
   <button class="notify-btn" aria-label="Bildirishnomalar">🔔</button>
-  
-<script>
-/* ==========================================================================
-   BAYROQ KUNI · 18-noyabr
-   --------------------------------------------------------------------------
-   Интро ко дню принятия государственного флага (18.11.1991, закон № 407-XII).
-   Флаг рисуется на canvas по официальному построению, волнуется синусоидальной
-   «тканью» и уходит вправо, стирая затемнение слева направо — сайт открывается.
 
-   · Только 18 ноября, не чаще раза в день. Превью в любой день: ?bayroq=1
-   · Скип: клик / Esc / кнопка. prefers-reduced-motion — статичный показ.
-   · Уважает режим техработ (isMaintenanceMode) и economy-режим трафика.
-   ========================================================================== */
-(() => {
-  'use strict';
+  <script>
+    /* ==========================================================================
+       BAYROQ KUNI · 18-noyabr
+       --------------------------------------------------------------------------
+       Интро ко дню принятия государственного флага (18.11.1991, закон № 407-XII).
+       Флаг рисуется на canvas по официальному построению, волнуется синусоидальной
+       «тканью» и уходит вправо, стирая затемнение слева направо — сайт открывается.
+    
+       · Только 18 ноября, не чаще раза в день. Превью в любой день: ?bayroq=1
+       · Скип: клик / Esc / кнопка. prefers-reduced-motion — статичный показ.
+       · Уважает режим техработ (isMaintenanceMode) и economy-режим трафика.
+       ========================================================================== */
+    (() => {
+      'use strict';
 
-  const CFG = {
-    month: 10, day: 18,            // ноябрь (месяцы с нуля)
-    adoptedYear: 1991,
-    storageKey: 'pas:bayroq-kuni',
-    holdMs: 10000,                  // от появления до начала ухода
-    wipeMs: 950,                   // длительность стирания занавеса
-    waveSpeed: 3.0,                // скорость «ветра», рад/с
-    waveAmp: 0.10                  // амплитуда волны, доля высоты флага
-  };
+      const CFG = {
+        month: 10, day: 18,            // ноябрь (месяцы с нуля)
+        adoptedYear: 1991,
+        storageKey: 'pas:bayroq-kuni',
+        holdMs: 10000,                  // от появления до начала ухода
+        wipeMs: 950,                   // длительность стирания занавеса
+        waveSpeed: 3.0,                // скорость «ветра», рад/с
+        waveAmp: 0.10                  // амплитуда волны, доля высоты флага
+      };
 
-  /* ----- Условия показа ----- */
-  const now = new Date();
-  const forced = new URLSearchParams(location.search).get('bayroq') === '1';
-  const maintenance = typeof isMaintenanceMode !== 'undefined' && isMaintenanceMode;
+      /* ----- Условия показа ----- */
+      const now = new Date();
+      const forced = new URLSearchParams(location.search).get('bayroq') === '1';
+      const maintenance = typeof isMaintenanceMode !== 'undefined' && isMaintenanceMode;
 
-  if (!forced) {
-    if (now.getMonth() !== CFG.month || now.getDate() !== CFG.day) return;
-    if (maintenance) return;
-    if (navigator.connection && navigator.connection.saveData) return;
-    const stamp = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
-    try {
-      if (localStorage.getItem(CFG.storageKey) === stamp) return;
-      localStorage.setItem(CFG.storageKey, stamp);
-    } catch (_) { /* приватный режим — показываем без лимита */ }
-  }
-  if (document.hidden) return;
-
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const years = now.getFullYear() - CFG.adoptedYear;
-
-  /* ----- Геометрия флага:官方 построение, единицы — см на полотне 250×125 -----
-     Полосы 40, каймы 2.5; полумесяц и звёзды в прямоугольнике 75×30
-     в 20 см от древка; звёзды Ø6 с шагом 12, ряды 3-4-5 прижаты вправо. */
-  const GEO = {
-    w: 250, h: 125, stripe: 40, fimb: 2.5,
-    blue: '#0099B5', white: '#FFFFFF', green: '#1EB53A', red: '#CE1126',
-    moon: { cx: 35, cy: 20, r: 15, shift: 5 },
-    starR: 3,
-    stars: [[68,8],[80,8],[92,8],
-            [56,20],[68,20],[80,20],[92,20],
-            [44,32],[56,32],[68,32],[80,32],[92,32]]
-  };
-
-  function paintFlag(g, s) {
-    const band = (y, h, c) => { g.fillStyle = c; g.fillRect(0, y * s, GEO.w * s, h * s); };
-    band(0, 40, GEO.blue);
-    band(40, 2.5, GEO.red);
-    band(42.5, 40, GEO.white);
-    band(82.5, 2.5, GEO.red);
-    band(85, 40, GEO.green);
-
-    // Полумесяц: белый диск минус синий, сдвинутый к свободному краю
-    g.fillStyle = GEO.white;
-    g.beginPath(); g.arc(35 * s, 20 * s, 15 * s, 0, Math.PI * 2); g.fill();
-    g.fillStyle = GEO.blue;
-    g.beginPath(); g.arc(40 * s, 20 * s, 15 * s, 0, Math.PI * 2); g.fill();
-
-    // 12 звёзд: правильная пентаграмма, вершина вверх
-    g.fillStyle = GEO.white;
-    const inner = GEO.starR * 0.381966;
-    for (const [x, y] of GEO.stars) {
-      g.beginPath();
-      for (let i = 0; i < 10; i++) {
-        const a = -Math.PI / 2 + i * Math.PI / 5;
-        const r = (i % 2 ? inner : GEO.starR) * s;
-        i ? g.lineTo(x * s + r * Math.cos(a), y * s + r * Math.sin(a))
-          : g.moveTo(x * s + r * Math.cos(a), y * s + r * Math.sin(a));
+      if (!forced) {
+        if (now.getMonth() !== CFG.month || now.getDate() !== CFG.day) return;
+        if (maintenance) return;
+        if (navigator.connection && navigator.connection.saveData) return;
+        const stamp = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+        try {
+          if (localStorage.getItem(CFG.storageKey) === stamp) return;
+          localStorage.setItem(CFG.storageKey, stamp);
+        } catch (_) { /* приватный режим — показываем без лимита */}
       }
-      g.closePath(); g.fill();
-    }
-  }
+      if (document.hidden) return;
 
-  // Исходник флага в повышенном разрешении — из него нарезаются срезы волны
-  const off = document.createElement('canvas');
-  off.width = 1250; off.height = 625;
-  paintFlag(off.getContext('2d'), 5);
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const years = now.getFullYear() - CFG.adoptedYear;
 
-  /* ----- Разметка и стили (изолированный префикс bk-) ----- */
-  const styleEl = document.createElement('style');
-  styleEl.textContent = `
+      /* ----- Геометрия флага:官方 построение, единицы — см на полотне 250×125 -----
+         Полосы 40, каймы 2.5; полумесяц и звёзды в прямоугольнике 75×30
+         в 20 см от древка; звёзды Ø6 с шагом 12, ряды 3-4-5 прижаты вправо. */
+      const GEO = {
+        w: 250, h: 125, stripe: 40, fimb: 2.5,
+        blue: '#0099B5', white: '#FFFFFF', green: '#1EB53A', red: '#CE1126',
+        moon: {cx: 35, cy: 20, r: 15, shift: 5},
+        starR: 3,
+        stars: [[68, 8], [80, 8], [92, 8],
+        [56, 20], [68, 20], [80, 20], [92, 20],
+        [44, 32], [56, 32], [68, 32], [80, 32], [92, 32]]
+      };
+
+      function paintFlag(g, s) {
+        const band = (y, h, c) => {g.fillStyle = c; g.fillRect(0, y * s, GEO.w * s, h * s);};
+        band(0, 40, GEO.blue);
+        band(40, 2.5, GEO.red);
+        band(42.5, 40, GEO.white);
+        band(82.5, 2.5, GEO.red);
+        band(85, 40, GEO.green);
+
+        // Полумесяц: белый диск минус синий, сдвинутый к свободному краю
+        g.fillStyle = GEO.white;
+        g.beginPath(); g.arc(35 * s, 20 * s, 15 * s, 0, Math.PI * 2); g.fill();
+        g.fillStyle = GEO.blue;
+        g.beginPath(); g.arc(40 * s, 20 * s, 15 * s, 0, Math.PI * 2); g.fill();
+
+        // 12 звёзд: правильная пентаграмма, вершина вверх
+        g.fillStyle = GEO.white;
+        const inner = GEO.starR * 0.381966;
+        for (const [x, y] of GEO.stars) {
+          g.beginPath();
+          for (let i = 0; i < 10; i++) {
+            const a = -Math.PI / 2 + i * Math.PI / 5;
+            const r = (i % 2 ? inner : GEO.starR) * s;
+            i ? g.lineTo(x * s + r * Math.cos(a), y * s + r * Math.sin(a))
+              : g.moveTo(x * s + r * Math.cos(a), y * s + r * Math.sin(a));
+          }
+          g.closePath(); g.fill();
+        }
+      }
+
+      // Исходник флага в повышенном разрешении — из него нарезаются срезы волны
+      const off = document.createElement('canvas');
+      off.width = 1250; off.height = 625;
+      paintFlag(off.getContext('2d'), 5);
+
+      /* ----- Разметка и стили (изолированный префикс bk-) ----- */
+      const styleEl = document.createElement('style');
+      styleEl.textContent = `
     .bk-overlay{position:fixed;inset:0;z-index:1000000;display:flex;align-items:center;justify-content:center;
       background:radial-gradient(120% 90% at 12% -10%,rgba(0,153,181,.18),transparent 55%),
                  radial-gradient(130% 100% at 88% 110%,rgba(30,181,58,.14),transparent 55%),#0a0e12;
@@ -597,15 +1381,15 @@
       .bk-copy>*{transform:none}
       .bk-overlay.is-leaving{clip-path:none;opacity:0;transition:opacity .45s ease}
     }`;
-  document.head.appendChild(styleEl);
+      document.head.appendChild(styleEl);
 
-  const overlay = document.createElement('div');
-  overlay.className = 'bk-overlay';
-  overlay.tabIndex = -1;
-  overlay.setAttribute('role', 'dialog');
-  overlay.setAttribute('aria-modal', 'true');
-  overlay.setAttribute('aria-labelledby', 'bk-title');
-  overlay.innerHTML = `
+      const overlay = document.createElement('div');
+      overlay.className = 'bk-overlay';
+      overlay.tabIndex = -1;
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-labelledby', 'bk-title');
+      overlay.innerHTML = `
     <div class="bk-stage">
       <canvas class="bk-flag" aria-hidden="true"></canvas>
       <div class="bk-copy">
@@ -616,115 +1400,115 @@
     </div>
     <button class="bk-skip" type="button">Ötkazib yuboriş</button>`;
 
-  const canvas = overlay.querySelector('.bk-flag');
-  const ctx = canvas.getContext('2d');
-  if (!ctx) { styleEl.remove(); return; }
+      const canvas = overlay.querySelector('.bk-flag');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {styleEl.remove(); return;}
 
-  /* ----- Размеры canvas с учётом вьюпорта и Retina ----- */
-  const dpr = Math.min(devicePixelRatio || 1, 2);
-  let cw = 0, ch = 0, flagH = 0, amp = 0;
+      /* ----- Размеры canvas с учётом вьюпорта и Retina ----- */
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      let cw = 0, ch = 0, flagH = 0, amp = 0;
 
-  function fit() {
-    const byWidth = innerWidth * (innerWidth < 600 ? .84 : .62);
-    const byHeight = Math.max(230, (innerHeight - 230) / .67);
-    const w = Math.min(byWidth, 540, byHeight);
-    flagH = w / 2;
-    canvas.style.width = w + 'px';
-    canvas.style.height = flagH * 1.34 + 'px';
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(flagH * 1.34 * dpr);
-    cw = canvas.width; ch = canvas.height;
-    amp = flagH * CFG.waveAmp * dpr;
-  }
-
-  /* ----- Волна: вертикальные срезы + светотень по фазе ----- */
-  function draw(t) {
-    ctx.clearRect(0, 0, cw, ch);
-    const baseH = flagH * dpr;
-
-    if (reduced) { // статичный кадр без искажений
-      ctx.drawImage(off, 0, 0, off.width, off.height, 0, (ch - baseH) / 2, cw, baseH);
-      return;
-    }
-    const slice = Math.max(2, Math.round(2 * dpr));
-    const midY = ch / 2;
-    for (let x = 0; x < cw; x += slice) {
-      const p = x / cw;
-      const ph = p * Math.PI * 2 * 1.15 - t * CFG.waveSpeed;
-      const env = .35 + .65 * p; // у древка спокойнее, свободный край живее
-      const dy = amp * env * (.75 * Math.sin(ph) + .25 * Math.sin(ph * 2.15 + 1.7));
-      const h = baseH * (1 - .05 * env * (.5 + .5 * Math.cos(ph)));
-      const y = midY + dy - h / 2;
-      const sw = Math.min(slice + 1, cw - x);
-      const sx = p * off.width;
-      const srcW = Math.min(off.width * sw / cw, off.width - sx);
-      ctx.drawImage(off, sx, 0, srcW, off.height, x, y, sw, h);
-
-      const light = Math.cos(ph) * env;
-      if (light > .03) {
-        ctx.fillStyle = `rgba(255,255,255,${(light * .14).toFixed(3)})`;
-        ctx.fillRect(x, y, sw, h);
-      } else if (light < -.03) {
-        ctx.fillStyle = `rgba(4,18,28,${(-light * .2).toFixed(3)})`;
-        ctx.fillRect(x, y, sw, h);
+      function fit() {
+        const byWidth = innerWidth * (innerWidth < 600 ? .84 : .62);
+        const byHeight = Math.max(230, (innerHeight - 230) / .67);
+        const w = Math.min(byWidth, 540, byHeight);
+        flagH = w / 2;
+        canvas.style.width = w + 'px';
+        canvas.style.height = flagH * 1.34 + 'px';
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(flagH * 1.34 * dpr);
+        cw = canvas.width; ch = canvas.height;
+        amp = flagH * CFG.waveAmp * dpr;
       }
-    }
-  }
 
-  /* ----- Таймлайн и события ----- */
-  let raf = 0, t0 = 0, holdTimer = 0, killTimer = 0;
-  let leaving = false, destroyed = false;
-  const prevFocus = document.activeElement;
+      /* ----- Волна: вертикальные срезы + светотень по фазе ----- */
+      function draw(t) {
+        ctx.clearRect(0, 0, cw, ch);
+        const baseH = flagH * dpr;
 
-  const frame = ts => {
-    if (!t0) t0 = ts;
-    draw((ts - t0) / 1000);
-    raf = requestAnimationFrame(frame);
-  };
+        if (reduced) { // статичный кадр без искажений
+          ctx.drawImage(off, 0, 0, off.width, off.height, 0, (ch - baseH) / 2, cw, baseH);
+          return;
+        }
+        const slice = Math.max(2, Math.round(2 * dpr));
+        const midY = ch / 2;
+        for (let x = 0; x < cw; x += slice) {
+          const p = x / cw;
+          const ph = p * Math.PI * 2 * 1.15 - t * CFG.waveSpeed;
+          const env = .35 + .65 * p; // у древка спокойнее, свободный край живее
+          const dy = amp * env * (.75 * Math.sin(ph) + .25 * Math.sin(ph * 2.15 + 1.7));
+          const h = baseH * (1 - .05 * env * (.5 + .5 * Math.cos(ph)));
+          const y = midY + dy - h / 2;
+          const sw = Math.min(slice + 1, cw - x);
+          const sx = p * off.width;
+          const srcW = Math.min(off.width * sw / cw, off.width - sx);
+          ctx.drawImage(off, sx, 0, srcW, off.height, x, y, sw, h);
 
-  function destroy() {
-    if (destroyed) return;
-    destroyed = true;
-    cancelAnimationFrame(raf);
-    clearTimeout(holdTimer); clearTimeout(killTimer);
-    document.removeEventListener('keydown', onKey);
-    document.removeEventListener('visibilitychange', onVis);
-    removeEventListener('resize', onResize);
-    overlay.remove();
-    styleEl.remove();
-    document.documentElement.classList.remove('menu-open');
-    if (prevFocus && prevFocus.isConnected && prevFocus.focus) prevFocus.focus({ preventScroll: true });
-  }
+          const light = Math.cos(ph) * env;
+          if (light > .03) {
+            ctx.fillStyle = `rgba(255,255,255,${(light * .14).toFixed(3)})`;
+            ctx.fillRect(x, y, sw, h);
+          } else if (light < -.03) {
+            ctx.fillStyle = `rgba(4,18,28,${(-light * .2).toFixed(3)})`;
+            ctx.fillRect(x, y, sw, h);
+          }
+        }
+      }
 
-  function leave() {
-    if (leaving || destroyed) return;
-    leaving = true;
-    clearTimeout(holdTimer);
-    overlay.classList.add('is-leaving');
-    killTimer = setTimeout(destroy, (reduced ? 450 : CFG.wipeMs) + 120);
-  }
+      /* ----- Таймлайн и события ----- */
+      let raf = 0, t0 = 0, holdTimer = 0, killTimer = 0;
+      let leaving = false, destroyed = false;
+      const prevFocus = document.activeElement;
 
-  const onKey = e => { if (e.key === 'Escape') leave(); };
-  const onVis = () => { if (document.hidden) destroy(); };
-  const onResize = () => { fit(); if (reduced) draw(0); };
+      const frame = ts => {
+        if (!t0) t0 = ts;
+        draw((ts - t0) / 1000);
+        raf = requestAnimationFrame(frame);
+      };
 
-  overlay.addEventListener('pointerdown', leave);
-  document.addEventListener('keydown', onKey);
-  document.addEventListener('visibilitychange', onVis);
-  addEventListener('resize', onResize);
+      function destroy() {
+        if (destroyed) return;
+        destroyed = true;
+        cancelAnimationFrame(raf);
+        clearTimeout(holdTimer); clearTimeout(killTimer);
+        document.removeEventListener('keydown', onKey);
+        document.removeEventListener('visibilitychange', onVis);
+        removeEventListener('resize', onResize);
+        overlay.remove();
+        styleEl.remove();
+        document.documentElement.classList.remove('menu-open');
+        if (prevFocus && prevFocus.isConnected && prevFocus.focus) prevFocus.focus({preventScroll: true});
+      }
 
-  /* ----- Старт ----- */
-  fit();
-  document.documentElement.classList.add('menu-open'); // блокировка прокрутки, как у меню
-  document.body.appendChild(overlay);
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    overlay.classList.add('is-in');
-    overlay.focus({ preventScroll: true });
-  }));
-  if (reduced) draw(0); else raf = requestAnimationFrame(frame);
-  holdTimer = setTimeout(leave, reduced ? 2300 : CFG.holdMs);
-})();
-</script>
+      function leave() {
+        if (leaving || destroyed) return;
+        leaving = true;
+        clearTimeout(holdTimer);
+        overlay.classList.add('is-leaving');
+        killTimer = setTimeout(destroy, (reduced ? 450 : CFG.wipeMs) + 120);
+      }
+
+      const onKey = e => {if (e.key === 'Escape') leave();};
+      const onVis = () => {if (document.hidden) destroy();};
+      const onResize = () => {fit(); if (reduced) draw(0);};
+
+      overlay.addEventListener('pointerdown', leave);
+      document.addEventListener('keydown', onKey);
+      document.addEventListener('visibilitychange', onVis);
+      addEventListener('resize', onResize);
+
+      /* ----- Старт ----- */
+      fit();
+      document.documentElement.classList.add('menu-open'); // блокировка прокрутки, как у меню
+      document.body.appendChild(overlay);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        overlay.classList.add('is-in');
+        overlay.focus({preventScroll: true});
+      }));
+      if (reduced) draw(0); else raf = requestAnimationFrame(frame);
+      holdTimer = setTimeout(leave, reduced ? 2300 : CFG.holdMs);
+    })();
+  </script>
   <script>
     // 🔴 ТУМБЛЕР ТЕХРАБОТ: true — закрыть сайт, false — сайт работает
     const isMaintenanceMode = false;
@@ -760,9 +1544,9 @@
     // ===== Drawer menu =====
     (() => {
       const toggleBtn = document.getElementById('menuToggle');
-      const drawer    = document.getElementById('dropdown-menu');
-      const backdrop  = document.getElementById('menuOverlay');
-      const root      = document.documentElement;
+      const drawer = document.getElementById('dropdown-menu');
+      const backdrop = document.getElementById('menuOverlay');
+      const root = document.documentElement;
 
       const isOpen = () => drawer.classList.contains('show');
 
@@ -772,7 +1556,7 @@
         root.classList.add('menu-open');
         toggleBtn.setAttribute('aria-expanded', 'true');
         const first = drawer.querySelector('a:not([hidden])');
-        if (first) setTimeout(() => first.focus({ preventScroll: true }), 50);
+        if (first) setTimeout(() => first.focus({preventScroll: true}), 50);
       }
 
       function closeMenu(returnFocus = true) {
@@ -781,7 +1565,7 @@
         backdrop.classList.remove('show');
         root.classList.remove('menu-open');
         toggleBtn.setAttribute('aria-expanded', 'false');
-        if (returnFocus) toggleBtn.focus({ preventScroll: true });
+        if (returnFocus) toggleBtn.focus({preventScroll: true});
       }
 
       toggleBtn.addEventListener('click', () => isOpen() ? closeMenu() : openMenu());
@@ -792,7 +1576,7 @@
         if (isOpen() && !drawer.contains(e.target) && !toggleBtn.contains(e.target)) closeMenu();
       });
 
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+      document.addEventListener('keydown', (e) => {if (e.key === 'Escape') closeMenu();});
 
       // Закрываем меню после выбора пункта
       drawer.addEventListener('click', (e) => {
@@ -800,19 +1584,19 @@
         if (link && link.id !== 'installAppBtn') closeMenu(false);
       });
 
-      window.addEventListener('resize', () => { if (window.innerWidth >= 1200) closeMenu(false); });
-      })();
+      window.addEventListener('resize', () => {if (window.innerWidth >= 1200) closeMenu(false);});
+    })();
 
     // Часы
     function updateClock() {
       const now = new Date();
       const p = (n) => String(n).padStart(2, '0');
       document.getElementById("desktopClock").textContent =
-        `${p(now.getHours())}:${p(now.getMinutes())}:${p(now.getSeconds())} | ${p(now.getDate())}:${p(now.getMonth()+1)}:${now.getFullYear()}`;
+        `${p(now.getHours())}:${p(now.getMinutes())}:${p(now.getSeconds())} | ${p(now.getDate())}:${p(now.getMonth() + 1)}:${now.getFullYear()}`;
     }
     setInterval(updateClock, 1000);
     updateClock();
-    
+
 
     // Новые кнопки наверх + тег
     const containers = document.querySelectorAll('.button-container');
@@ -875,8 +1659,8 @@
       try {
         const res = await fetch(`${WORKER_URL}/api/me`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ token })
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({token})
         });
         const data = await res.json();
 
@@ -903,15 +1687,15 @@
     document.addEventListener("click", (e) => {
       if (!e.target.closest("button, a")) return;
       clickSound.currentTime = 0;
-      clickSound.play().catch(() => {});
+      clickSound.play().catch(() => { });
     });
 
     function playErrorSound() {
       errorSound.currentTime = 0;
-      errorSound.play().catch(() => {});
+      errorSound.play().catch(() => { });
     }
 
-    fetch("https://prankasapi.windowsnoutbook.workers.dev/visit").catch(() => {});
+    fetch("https://prankasapi.windowsnoutbook.workers.dev/visit").catch(() => { });
 
     // Аватар Telegram
     const tgAvatar = localStorage.getItem("tg_avatar");
@@ -961,7 +1745,7 @@
         leaf.style.animationDuration = `${dur}ms`;
         leaf.style.animationDelay = `${rand(0, 600)}ms`;
         const hue = rand(15, 45);
-        leaf.style.background = `linear-gradient(135deg, hsla(${hue},80%,65%,.95), hsla(${hue-10},80%,35%,.95))`;
+        leaf.style.background = `linear-gradient(135deg, hsla(${hue},80%,65%,.95), hsla(${hue - 10},80%,35%,.95))`;
         leaf.style.opacity = String(rand(0.35, 0.95));
         const scale = rand(0.8, 1.5);
         leaf.style.width = `${14 * scale}px`;
@@ -996,15 +1780,15 @@
       } else if (season === "autumn") {
         const maxLeaves = reduced ? 10 : 28, every = reduced ? 900 : 480;
         for (let i = 0; i < Math.min(10, maxLeaves); i++) spawnLeaf();
-        timer = setInterval(() => { if (container.childElementCount < maxLeaves) spawnLeaf(); }, every);
+        timer = setInterval(() => {if (container.childElementCount < maxLeaves) spawnLeaf();}, every);
       } else if (season === "summer") {
         const max = reduced ? 8 : 18, every = reduced ? 1000 : 650;
         for (let i = 0; i < Math.min(8, max); i++) spawnPollen();
-        timer = setInterval(() => { if (container.childElementCount < max) spawnPollen(); }, every);
+        timer = setInterval(() => {if (container.childElementCount < max) spawnPollen();}, every);
       }
 
-      document.addEventListener("visibilitychange", () => { if (document.hidden) container.innerHTML = ""; });
-      window.__stopSeasonFX = () => { if (timer) clearInterval(timer); container.innerHTML = ""; };
+      document.addEventListener("visibilitychange", () => {if (document.hidden) container.innerHTML = "";});
+      window.__stopSeasonFX = () => {if (timer) clearInterval(timer); container.innerHTML = "";};
     })();
   </script>
 
@@ -1023,9 +1807,9 @@
         vipModal.classList.remove("show");
       }
       document.getElementById("vipModalCancel").onclick = closeVipModal;
-      document.getElementById("vipModalOk").onclick = () => { window.location.href = "/auth"; };
-      vipModal.addEventListener("click", (e) => { if (e.target === vipModal) closeVipModal(); });
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeVipModal(); });
+      document.getElementById("vipModalOk").onclick = () => {window.location.href = "/auth";};
+      vipModal.addEventListener("click", (e) => {if (e.target === vipModal) closeVipModal();});
+      document.addEventListener("keydown", (e) => {if (e.key === "Escape") closeVipModal();});
 
       // --- Бейдж Plus ---
       document.querySelectorAll(".button-container .btn.vip").forEach(btn => {
@@ -1048,14 +1832,14 @@
         const href = vipBtn.getAttribute("href");
         const token = localStorage.getItem("session_token");
 
-        if (!token) { openVipModal(); return; }
+        if (!token) {openVipModal(); return;}
 
         checking = true;
         try {
           const res = await fetch(`${AUTH_WORKER_URL}/api/me`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ token })
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({token})
           });
           const data = await res.json();
 
@@ -1085,14 +1869,14 @@
   <!-- VAQTINÇA! PUSH UÇUN  -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-    const urlParams = new URLSearchParams(window.location.search);
-    
-    if (urlParams.get('newalphabetpush') === 'true') {
+      const urlParams = new URLSearchParams(window.location.search);
+
+      if (urlParams.get('newalphabetpush') === 'true') {
         // Подключаем стили модального окна, если их еще нет на странице
         if (!document.getElementById('pas-modal-style')) {
-            const style = document.createElement('style');
-            style.id = 'pas-modal-style';
-            style.innerHTML = `
+          const style = document.createElement('style');
+          style.id = 'pas-modal-style';
+          style.innerHTML = `
                 .pas-modal-overlay {
                     position: fixed;
                     top: 0;
@@ -1160,7 +1944,7 @@
                     to { transform: scale(1); opacity: 1; }
                 }
             `;
-            document.head.appendChild(style);
+          document.head.appendChild(style);
         }
 
         // Создаем элементы модального окна
@@ -1184,8 +1968,8 @@
 
         // Событие закрытия при клике на OK
         button.addEventListener('click', () => {
-            overlay.style.animation = 'pasFadeIn 0.2s ease reverse forwards';
-            setTimeout(() => overlay.remove(), 200);
+          overlay.style.animation = 'pasFadeIn 0.2s ease reverse forwards';
+          setTimeout(() => overlay.remove(), 200);
         });
 
         // Собираем конструкцию воедино
@@ -1194,8 +1978,8 @@
         box.appendChild(button);
         overlay.appendChild(box);
         document.body.appendChild(overlay);
-    }
-});
+      }
+    });
   </script>
 
   <script src="/auto-menu.js" data-prank-as="menu"></script>
@@ -1203,4 +1987,5 @@
   <script src="/metrika-code-paster.js" data-prank-as="metrika"></script>
   <script src="./new-alphabet-transliterator-uz.js"></script>
 </body>
+
 </html>
