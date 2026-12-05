@@ -463,7 +463,7 @@ main{
 
   async function authRequest(path, payload, failText) {
     if (busy) return;
-    if (!captchaToken) { showError("Avval \"Men robot emasman\" belgisini tasdiqlang."); return; }
+    if (!captchaToken) { showError("Iltimos, avval \"Men robot emasman\" belgisini tasdiqlang."); return; }
     busy = true;
     try {
       const { data } = await api(path, Object.assign({}, payload, { captcha: captchaToken }));
