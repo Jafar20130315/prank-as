@@ -1,4 +1,4 @@
-const CACHE_NAME = 'prank-as-v4'; // ← har yangilanishda raqamni oshir
+const CACHE_NAME = 'prank-as-v5'; // ← har yangilanishda raqamni oshir
 const STATIC_CACHE = [
   '/',
   '/index',
