@@ -264,25 +264,45 @@
 
 <script>
 (function(){
-    var APK_URL = '/android/screenshots/release/prank-as-2.1.0-release.apk'; 
+    var APK_URL = '/android/release/prank-as-2.1.0-release.apk'; 
     var btn = document.getElementById('dlBtn');
     var msg = document.getElementById('compatMsg');
     var isAndroid = /android/i.test(navigator.userAgent || '');
 
-    if (!isAndroid) {
-        btn.classList.add('is-disabled');
-        btn.setAttribute('aria-disabled', 'true');
+    // Функция для запуска скачивания
+    function triggerDownload() {
+        var link = document.createElement('a');
+        link.href = APK_URL;
+        link.setAttribute('download', 'prank-as-2.1.0-release.apk');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
     }
 
-    btn.addEventListener('click', function(e){
-        e.preventDefault();
-        if (isAndroid) {
-            window.location.href = APK_URL;
-        } else {
-            msg.hidden = false;
+    if (isAndroid) {
+        // Запускаем скачивание автоматически при открытии страницы
+        triggerDownload();
+    } else {
+        if (btn) {
+            btn.classList.add('is-disabled');
+            btn.setAttribute('aria-disabled', 'true');
         }
-    });
+    }
+
+    // Оставляем ручное скачивание по кнопке на случай, если браузер заблокировал автозагрузку
+    if (btn) {
+        btn.addEventListener('click', function(e){
+            e.preventDefault();
+            if (isAndroid) {
+                triggerDownload();
+            } else if (msg) {
+                msg.hidden = false;
+            }
+        });
+    }
+})();
 </script>
+
 
 <script src="auto-menu.js"></script>  <script src="/metrika-code-paster.js" data-prank-as="metrika"></script>
   <script src="/auto-menu.js" data-prank-as="menu"></script>
