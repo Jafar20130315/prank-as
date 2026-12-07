@@ -471,7 +471,7 @@ main{
       else { await showError(failText); resetCaptcha(); }
     } catch (e) {
       console.error(e);
-      await showError("Server bilan aloqa yo'q. Internetni tekshirib, qayta urinib ko'ring.");
+      await showError("Server bilan aloqa yo'q. Internetni tekshirib, iltimos qayta urinib ko'ring.");
       resetCaptcha();
     } finally { busy = false; }
   }
