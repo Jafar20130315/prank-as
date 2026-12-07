@@ -1020,6 +1020,10 @@
       height: 12px;
       fill: currentColor;
     }
+    #dropdown-menu .langrow{display:flex;gap:.35rem;flex-wrap:wrap;padding:.6rem .9rem}
+#dropdown-menu .langpill{font:600 .72rem/1 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;color:#8f8f9c;padding:.45rem .6rem;border-radius:8px;border:1px solid rgba(255,255,255,.08);transition:color .15s,background .15s}
+#dropdown-menu .langpill:hover{color:#fff;background:rgba(255,255,255,.06)}
+#dropdown-menu .langpill.is-active{background:#c8ff3d;color:#0e0e14;border-color:transparent}
   </style>
 </head>
 
@@ -1204,6 +1208,14 @@
     <a href="/disclaimer">Disclaimer</a>
     <a href="/privacypolicy">Privacy policy</a>
   
+    <div class="menu-divider"></div>
+    <div class="langrow" role="group" aria-label="Tilni tanlash">
+      <a href="/"    data-lang="uz" hreflang="uz" class="langpill is-active" aria-current="true">O'z</a>
+      <a href="/ru/" data-lang="ru" hreflang="ru" class="langpill">Ru</a>
+      <a href="/kz/" data-lang="kz" hreflang="kk" class="langpill">Kz</a>
+      <a href="/kg/" data-lang="kg" hreflang="ky" class="langpill">Kg</a>
+      <a href="/en/" data-lang="en" hreflang="en" class="langpill">En</a>
+    </div>
 </nav>
 
   <div class="top-message" id="topMsg"></div>
