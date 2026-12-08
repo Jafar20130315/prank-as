@@ -1,13 +1,28 @@
 (function () {
-  /* === ДОБАВЛЕНО: языковые кнопки. Больше ничего не тронуто. === */
+  /* === ДОБАВЛЕНО: языковые кнопки. === */
   const BCP = { uz:"uz", ru:"ru", kz:"kk", kg:"ky", en:"en" };
   const LANGS = [ {code:"uz",label:"O'z"},{code:"ru",label:"Ru"},{code:"kz",label:"Kz"},{code:"kg",label:"Kg"},{code:"en",label:"En"} ];
   const lm = location.pathname.match(/^\/(ru|kz|kg|en)(\/|$)/);
   const CUR = lm ? lm[1] : "uz";
   const BARE = (function(p){ p=p.replace(/\/index\.html?$/i,"/").replace(/\.html?$/i,"").replace(/\/{2,}/g,"/"); if(p.length>1)p=p.replace(/\/+$/,""); return p||"/"; })(lm ? location.pathname.slice(lm[1].length+1)||"/" : location.pathname);
+
+  /* === ПЕРЕВОДЫ МЕНЮ ===
+     Текст меню создаётся скриптом (Shadow DOM), поэтому воркер его не видит — переводы лежат здесь.
+     uz = исходные строки ниже в шаблоне (если ключа нет — покажется оригинал). */
+  const I18N = {
+    ru: { toggle:"Открыть меню", menu:"Главное меню", home:"Главная", install:"Установить приложение", feedback:"Оставить отзыв", help:"Помощь", old:"Вернуться на старый сайт", about:"О нас", contact:"Контакты", disclaimer:"Отказ от ответственности", privacy:"Политика конфиденциальности", lang:"Выбор языка" },
+    kz: { toggle:"Мәзірді ашу", menu:"Негізгі мәзір", home:"Басты бет", install:"Қолданбаны орнату", feedback:"Пікір қалдыру", help:"Көмек", old:"Ескі сайтқа оралу", about:"Біз туралы", contact:"Байланыс", disclaimer:"Жауапкершіліктен бас тарту", privacy:"Құпиялылық саясаты", lang:"Тілді таңдау" },
+    kg: { toggle:"Менюну ачуу", menu:"Башкы меню", home:"Башкы бет", install:"Колдонмону орнотуу", feedback:"Пикир калтыруу", help:"Жардам", old:"Эски сайтка кайтуу", about:"Биз жөнүндө", contact:"Байланыш", disclaimer:"Жоопкерчиликтен баш тартуу", privacy:"Купуялуулук саясаты", lang:"Тилди тандоо" },
+    en: { toggle:"Open menu", menu:"Main menu", home:"Home", install:"Install the app", feedback:"Leave feedback", help:"Help", old:"Back to the old site", about:"About", contact:"Contact", disclaimer:"Disclaimer", privacy:"Privacy policy", lang:"Choose language" }
+  };
+  const t = (key, uz) => (I18N[CUR] && I18N[CUR][key]) || uz;
+  // Внутренние ссылки меню ведут на ту же языковую версию: /about → /ru/about
+  const loc = (p) => (CUR === "uz" ? p : "/" + CUR + p);
+  const HOME = CUR === "uz" ? "https://prank-as.uz" : "/" + CUR + "/";
+
   const LANG_CSS = `.langrow{display:flex;gap:.35rem;flex-wrap:wrap;padding:.5rem .6rem}.langpill{font:600 .72rem/1 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;color:#8f8f9c;padding:.45rem .6rem;border-radius:8px;border:1px solid rgba(255,255,255,.08)}.langpill:hover{color:#fff;background:rgba(255,255,255,.06)}.langpill.is-active{background:#c8ff3d;color:#0e0e14;border-color:transparent}`;
   function langPills(){ return LANGS.map(function(l){ var on=l.code===CUR; return '<a href="'+(l.code==="uz"?BARE:"/"+l.code+BARE)+'" data-lang="'+l.code+'" hreflang="'+BCP[l.code]+'" class="langpill'+(on?" is-active":"")+'"'+(on?' aria-current="true"':'')+'>'+l.label+'</a>'; }).join(""); }
-  function langBlock(){ return '<div class="divider"></div><div class="langrow" role="group" aria-label="Tilni tanlash">'+langPills()+'</div>'; }
+  function langBlock(){ return '<div class="divider"></div><div class="langrow" role="group" aria-label="'+t("lang","Tilni tanlash")+'">'+langPills()+'</div>'; }
   (function injectLight(){
     var nav=document.getElementById("dropdown-menu");
     if(!nav||nav.querySelector("[data-lang]"))return;
@@ -16,9 +31,9 @@
   })();
   /* === конец добавленного === */
 
-  // На главной страницу не трогаем: там своё меню
-  const path = window.location.pathname;
-  if (path === "/" || path === "/index.html" || path === "/auth.html" || path.endsWith("/index.html") || path.endsWith("/auth.html")) return;
+  // На главной и на странице входа не трогаем: там своё меню.
+  // Раньше сравнивался path, и на /ru/ (главная по-русски) появлялось второе меню — теперь BARE без языкового префикса.
+  if (BARE === "/" || BARE === "/auth") return;
 
   // Установка приложения (PWA)
   let deferredPrompt = window.__deferredInstallPrompt || null;
@@ -109,23 +124,23 @@
         ${LANG_CSS}
       </style>
 
-      <button class="toggle" id="toggle" aria-label="Menyuni ochish"
+      <button class="toggle" id="toggle" aria-label="${t("toggle", "Menyuni ochish")}"
               aria-expanded="false" aria-controls="menu">
         <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
       </button>
       <div class="overlay" id="overlay"></div>
-      <nav class="panel" id="menu" aria-label="Asosiy menyu">
+      <nav class="panel" id="menu" aria-label="${t("menu", "Asosiy menyu")}">
         <div class="title">Prank-as</div>
-         <a href="https://prank-as.uz">Asosiy sahifa</a>
-        <a href="#" id="installAppBtn" hidden>Ilovani o‘rnatish</a>
-        <a href="/baholash">Fikr qoldirish</a>
-        <a href="https://help.prank-as.uz">Yordam</a>
-        <a href="https://old.prank-as.uz">Oldingi saytga qaytish</a>
+        <a href="${HOME}">${t("home", "Asosiy sahifa")}</a>
+        <a href="#" id="installAppBtn" hidden>${t("install", "Ilovani o‘rnatish")}</a>
+        <a href="${loc("/baholash")}">${t("feedback", "Fikr qoldirish")}</a>
+        <a href="https://help.prank-as.uz">${t("help", "Yordam")}</a>
+        <a href="https://old.prank-as.uz">${t("old", "Oldingi saytga qaytish")}</a>
         <div class="divider"></div>
-        <a href="/about">About</a>
-        <a href="/contact">Contact</a>
-        <a href="/disclaimer">Disclaimer</a>
-        <a href="/privacypolicy">Privacy policy</a>
+        <a href="${loc("/about")}">${t("about", "About")}</a>
+        <a href="${loc("/contact")}">${t("contact", "Contact")}</a>
+        <a href="${loc("/disclaimer")}">${t("disclaimer", "Disclaimer")}</a>
+        <a href="${loc("/privacypolicy")}">${t("privacy", "Privacy policy")}</a>
         ${langBlock()}
       </nav>`;
 
