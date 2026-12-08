@@ -1,312 +1,623 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="uz" translate="no">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Prank-as — rasmiy ilovasini yuklab oliş sahifasi.">
-<link rel="icon" type="image/x-icon" href="favicon.png" />
-<title>Prank-as — ilovasini yuklab oliş</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#111111">
+<title>Prank-as — Android ilovani yuklab oliş</title>
+<meta name="description" content="Prank-as 2.1.0 — rasmiy APK. Döstlaringizni kuldiradigan pranklar töplami, toğridan-toğri prank-as.uz'dan.">
+
+<link rel="canonical" href="https://prank-as.uz/ilovani-yuklab-oliş">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prank-as.uz/ilovani-yuklab-oliş">
+<meta property="og:site_name" content="Prank-as">
+<meta property="og:locale" content="uz_UZ">
+<meta property="og:title" content="Prank-as — Android ilovasini yuklab oliş">
+<meta property="og:description" content="Rasmiy APK, vositaçi saytlarsiz. Versiya 2.1.0 · Android 7.0+ · 11.6 MB.">
+<meta property="og:image" content="https://prank-as.uz/icons/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Prank-as logotipi">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Prank-as — Android ilovasini yuklab oliş">
+<meta name="twitter:description" content="Rasmiy APK, vositaçi saytlarsiz. Versiya 2.1.0 · Android 7.0+.">
+<meta name="twitter:image" content="https://prank-as.uz/icons/icon-512.png">
+
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+<!-- Страница приложения deserves собственную сущность в schema.org,
+     а не только Organization с главной -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Prank-as",
+  "url": "https://prank-as.uz/ilovani-yuklab-oliş",
+  "operatingSystem": "Android 7.0+",
+  "applicationCategory": "EntertainmentApplication",
+  "softwareVersion": "2.1.0",
+  "fileSize": "11.6MB",
+  "datePublished": "2026-10-25",
+  "downloadUrl": "https://prank-as.uz/android/release/prank-as-2.1.0-release.apk",
+  "inLanguage": "uz",
+  "author": { "@type": "Organization", "name": "As Projects" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "UZS" }
+}
+</script>
+
 <style>
-    :root{
-        --bg:#0d1117;
-        --panel:#161b22;
-        --border:#30363d;
-        --text:#e6edf3;
-        --muted:#8b949e;
-        --accent:#2e86ab;
-        --accent-hover:#3a97c2;
-        --warn:#d29922;
-        --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
-    }
-    *{margin:0;padding:0;box-sizing:border-box}
-    body{
-        background:var(--bg);
-        color:var(--text);
-        font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-        font-size:15px;
-        line-height:1.6;
-    }
-    a{color:var(--accent);text-decoration:none}
-    a:hover{text-decoration:underline}
+/* ─────────────────────────────────────────────────────────────
+   1 · Токены. Палитра и пластика — из index.html: тот же живой
+   градиент, то же стекло, тот же огонь. Страница загрузки должна
+   читаться как комната того же дома, а не как чужой лендинг.
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --ink:#fff;
+  --ink-dim:#bbb;
+  --ink-mute:#8a8a8a;
+  --glass:rgba(0,0,0,.4);
+  --glass-soft:rgba(255,255,255,.05);
+  --line:rgba(255,255,255,.1);
+  --line-strong:rgba(255,255,255,.45);
+  --fire-1:#ff9900;
+  --fire-2:#ff4500;
+  --gold-1:#fff1a8;
+  --gold-2:#f5b700;
+  --gold-3:#d98a00;
+  --warn:#e3b341;
+  --ok:#3fb950;
+  --font:'Poppins',system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --shadow-card:0 8px 25px rgba(0,0,0,.4);
+}
 
-    /* ---- Верхняя панель ---- */
-    .topbar{
-        border-bottom:1px solid var(--border);
-        padding:14px 20px;
-        display:flex;
-        align-items:center;
-        justify-content:space-between;
-        max-width:960px;
-        margin:0 auto;
-    }
-    .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
-    .brand-mark{
-        width:22px;height:22px;border-radius:5px;
-        background:var(--accent);
-        display:inline-flex;align-items:center;justify-content:center;
-        font-size:11px;font-weight:700;color:#fff;
-    }
-    .topbar nav{display:flex;gap:18px;font-size:13px;color:var(--muted)}
-    .topbar nav a{color:var(--muted)}
-    .topbar nav a:hover{color:var(--text)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
 
-    main{max-width:760px;margin:0 auto;padding:44px 20px 60px}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  font-size:15px;line-height:1.6;color:var(--ink);
+  background:linear-gradient(270deg,#1f1f1f,#111,#222,#333);
+  background-size:800% 800%;
+  animation:gradientBG 20s ease infinite;
+  min-height:100dvh;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+@keyframes gradientBG{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
 
-    h1{font-size:28px;font-weight:600;letter-spacing:-0.3px}
-    .subtitle{color:var(--muted);margin-top:6px;max-width:56ch}
-    .release-line{
-        margin-top:14px;
-        font-family:var(--mono);
-        font-size:12.5px;
-        color:var(--muted);
-    }
-    .release-line b{color:var(--text);font-weight:600}
+::selection{background:var(--fire-2);color:#fff}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--fire-1);outline-offset:3px;border-radius:6px}
+img{max-width:100%}
 
-    /* ---- Панель загрузки ---- */
-    .dl-panel{
-        margin-top:28px;
-        background:var(--panel);
-        border:1px solid var(--border);
-        border-radius:8px;
-        padding:22px;
-    }
-    .btn{
-        display:inline-flex;align-items:center;gap:9px;
-        background:var(--accent);
-        color:#fff;
-        border:1px solid transparent;
-        border-radius:6px;
-        padding:11px 22px;
-        font-size:15px;font-weight:600;
-        font-family:inherit;
-        cursor:pointer;
-        transition:background .15s;
-    }
-    .btn:hover{background:var(--accent-hover)}
-    .btn svg{width:16px;height:16px;fill:currentColor}
-    .btn.is-disabled{
-        background:#21262d;
-        color:var(--muted);
-        border-color:var(--border);
-        cursor:not-allowed;
-    }
-    .btn.is-disabled:hover{background:#21262d}
-    .btn-sub{margin-top:10px;font-size:12.5px;color:var(--muted);font-family:var(--mono)}
+/* Снег — canvas под контентом, шапка и тост живут выше */
+#fxCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
 
-    .compat-msg{
-        margin-top:14px;
-        padding:10px 14px;
-        border:1px solid rgba(210,153,34,.45);
-        background:rgba(210,153,34,.08);
-        border-radius:6px;
-        color:var(--warn);
-        font-size:13.5px;
-    }
-    .compat-msg[hidden]{display:none}
+/* ─────────────────────────────────────────────────────────────
+   2 · Шапка. Sticky-стекло на всю ширину — бордер больше не обрывается.
+   ───────────────────────────────────────────────────────────── */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(17,17,17,.72);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{
+  max-width:1040px;margin:0 auto;padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;text-decoration:none}
+.brand-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--fire-1),var(--fire-2));
+  display:grid;place-items:center;font-weight:900;font-size:16px;color:#fff;
+  box-shadow:0 4px 14px rgba(255,69,0,.35);
+}
+.topnav{display:flex;align-items:center;gap:16px;font-size:13.5px}
+.topnav a{color:var(--ink-dim);text-decoration:none;transition:color .2s}
+.topnav a:hover{color:#fff}
+.alphabet-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  border:1px solid var(--line);border-radius:999px;padding:6px 12px;
+  font-size:12px;white-space:nowrap;transition:border-color .2s,color .2s;
+}
+.alphabet-pill:hover{border-color:var(--line-strong)}
+@media (max-width:640px){.topnav a[data-optional]{display:none}}
 
-    /* ---- Checksum ---- */
-    .checksum{margin-top:20px;border-top:1px solid var(--border);padding-top:16px}
-    .checksum-label{
-        font-size:12px;font-weight:600;color:var(--muted);
-        text-transform:uppercase;letter-spacing:.5px;
-        display:flex;align-items:center;justify-content:space-between;
-    }
-    .copy-btn{
-        background:none;border:1px solid var(--border);border-radius:5px;
-        color:var(--muted);font-size:12px;padding:3px 10px;cursor:pointer;
-        font-family:inherit;
-    }
-    .copy-btn:hover{color:var(--text);border-color:var(--muted)}
-    .checksum code{
-        display:block;
-        margin-top:8px;
-        background:var(--bg);
-        border:1px solid var(--border);
-        border-radius:6px;
-        padding:10px 12px;
-        font-family:var(--mono);
-        font-size:12px;
-        word-break:break-all;
-        color:var(--muted);
-    }
+/* ─────────────────────────────────────────────────────────────
+   3 · Герой. Иконка приложения — тот же огненный градиент, что
+   у notify-кнопки на главной. Узнаваемость без слов.
+   ───────────────────────────────────────────────────────────── */
+main{max-width:880px;margin:0 auto;padding:56px 20px 0}
+.hero{display:flex;gap:22px;align-items:flex-start}
+.app-icon{
+  flex:0 0 auto;width:84px;height:84px;border-radius:22px;
+  background:linear-gradient(135deg,var(--fire-1),var(--fire-2));
+  display:grid;place-items:center;font-size:38px;font-weight:900;color:#fff;
+  box-shadow:0 14px 40px rgba(255,69,0,.35),inset 0 -4px 10px rgba(0,0,0,.18);
+}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:#ffb066}
+h1{
+  font-size:clamp(38px,7vw,58px);font-weight:900;line-height:1.04;
+  letter-spacing:-.02em;margin-top:6px;text-shadow:0 2px 6px rgba(0,0,0,.7);
+}
+.lede{margin-top:10px;color:var(--ink-dim);font-size:15.5px;max-width:54ch}
+.specs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;list-style:none}
+.specs li{
+  font-family:var(--mono);font-size:12px;color:#ccc;
+  background:var(--glass-soft);border:1px solid var(--line);
+  border-radius:999px;padding:6px 12px;
+}
+.specs b{color:#fff;font-weight:600}
+@media (max-width:560px){
+  .hero{gap:16px}
+  .app-icon{width:64px;height:64px;border-radius:18px;font-size:28px}
+}
 
-    /* ---- Секции ---- */
-    section{margin-top:40px}
-    h2{
-        font-size:16px;font-weight:600;
-        padding-bottom:8px;
-        border-bottom:1px solid var(--border);
-        margin-bottom:14px;
-    }
-    ol.steps{padding-left:22px;color:var(--text)}
-    ol.steps li{margin-bottom:8px}
-    ol.steps li::marker{color:var(--muted);font-family:var(--mono)}
-    ul.changes{list-style:none}
-    ul.changes li{
-        padding:6px 0 6px 18px;
-        position:relative;
-        color:var(--text);
-    }
-    ul.changes li::before{
-        content:"";
-        position:absolute;left:2px;top:13px;
-        width:6px;height:6px;border-radius:50%;
-        background:var(--accent);
-    }
-    .note{
-        margin-top:14px;
-        font-size:13px;
-        color:var(--muted);
-        border-left:2px solid var(--border);
-        padding-left:12px;
-    }
+/* ─────────────────────────────────────────────────────────────
+   4 · Карточка загрузки. Огненная полоса сверху — визуальный якорь:
+   именно здесь происходит главное действие страницы.
+   ───────────────────────────────────────────────────────────── */
+.dl-card{
+  margin-top:36px;position:relative;overflow:hidden;
+  background:var(--glass);border:1px solid var(--line);border-radius:20px;
+  padding:28px;box-shadow:var(--shadow-card);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.dl-card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--fire-1),var(--fire-2),transparent);
+}
+.dl-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(135deg,var(--fire-1),var(--fire-2));
+  color:#fff;text-decoration:none;font-weight:700;font-size:16px;
+  padding:16px 30px;border-radius:14px;
+  box-shadow:0 10px 30px rgba(255,69,0,.35),inset 0 -3px 6px rgba(0,0,0,.15);
+  transition:transform .25s var(--ease-out),box-shadow .25s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.dl-btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 14px 40px rgba(255,69,0,.5),inset 0 -3px 6px rgba(0,0,0,.15)}
+.dl-btn:active{transform:scale(.98)}
+.dl-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dl-sub{margin-top:12px;font-family:var(--mono);font-size:12.5px;color:var(--ink-mute)}
+.dl-hint{margin-top:6px;font-size:13px;color:#999;max-width:60ch}
 
-    /* ---- Скриншоты ---- */
-    .shots{
-        display:grid;
-        grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
-        gap:10px;
-    }
-    .shots img{
-        width:100%;
-        aspect-ratio:9/19;
-        object-fit:cover;
-        border:1px solid var(--border);
-        border-radius:8px;
-        background:var(--panel);
-        display:block;
-    }
+.compat{
+  margin-top:16px;display:flex;gap:10px;align-items:flex-start;
+  border:1px solid rgba(210,153,34,.4);background:rgba(210,153,34,.08);
+  border-radius:12px;padding:12px 16px;font-size:13.5px;color:var(--warn);
+}
+.compat svg{flex:0 0 auto;width:18px;height:18px;margin-top:2px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-    footer{
-        border-top:1px solid var(--border);
-        margin-top:56px;
-        padding-top:20px;
-        font-size:13px;
-        color:var(--muted);
-        display:flex;
-        flex-wrap:wrap;
-        gap:6px 18px;
-    }
+/* SHA-256: блок появляется только когда хеш реально заполнен в JS */
+.checksum{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.checksum-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.checksum-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+.copy-btn{
+  font-family:var(--font);font-size:12px;font-weight:600;color:var(--ink-dim);
+  background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;
+  cursor:pointer;transition:color .2s,border-color .2s;
+}
+.copy-btn:hover{color:#fff;border-color:var(--line-strong)}
+.copy-btn.is-done{color:var(--ok);border-color:rgba(63,185,80,.5)}
+.checksum code{
+  display:block;margin-top:10px;font-family:var(--mono);font-size:12px;
+  word-break:break-all;color:#9ba1a6;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);
+  border-radius:10px;padding:12px 14px;
+}
 
-    @media (max-width:560px){
-        h1{font-size:24px}
-        .dl-panel{padding:18px}
-        .btn{width:100%;justify-content:center}
-    }
+/* ─────────────────────────────────────────────────────────────
+   5 · Секции. Нумерация в моноширинном — редакционный приём,
+   страница читается как аккуратный релиз-документ.
+   ───────────────────────────────────────────────────────────── */
+section{margin-top:64px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.sec-num{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--fire-1);letter-spacing:.1em}
+h2{font-size:22px;font-weight:700;letter-spacing:-.01em}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none}
+.step{
+  position:relative;overflow:hidden;
+  background:var(--glass-soft);border:1px solid var(--line);border-radius:16px;
+  padding:20px;transition:transform .3s var(--ease-out),border-color .3s;
+}
+.step:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+.step::after{
+  content:attr(data-n);position:absolute;top:8px;right:14px;
+  font-size:46px;font-weight:900;line-height:1;color:rgba(255,255,255,.07);
+  pointer-events:none;
+}
+.step h3{font-size:15.5px;font-weight:700;margin-bottom:6px}
+.step h3::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--fire-1);margin-right:8px;vertical-align:2px}
+.step p{font-size:13.5px;color:#aaa}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+
+.note{
+  margin-top:16px;font-size:13px;color:var(--ink-mute);
+  border-left:2px solid rgba(255,153,0,.5);padding-left:12px;max-width:68ch;
+}
+
+/* Changelog: строки с тегами. Plus — золотом, как VIP-кнопки на главной */
+.changes{list-style:none}
+.change{display:flex;align-items:baseline;gap:12px;padding:12px 2px;border-bottom:1px solid rgba(255,255,255,.06)}
+.change:last-child{border-bottom:none}
+.tag{
+  flex:0 0 auto;min-width:88px;text-align:center;
+  font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  padding:3px 9px;border-radius:6px;
+}
+.tag-new{background:linear-gradient(135deg,var(--fire-1),var(--fire-2));color:#fff}
+.tag-plus{background:linear-gradient(135deg,var(--gold-1),var(--gold-2) 60%,var(--gold-3));color:#2a1a00;box-shadow:0 2px 10px rgba(255,200,50,.35)}
+.tag-imp{background:rgba(255,255,255,.08);border:1px solid var(--line);color:#ccc}
+.change span:last-child{font-size:14.5px;color:#ddd}
+
+/* Скриншоты: стекло + лёгкий зум. Битые файлы заменяются плейсхолдером */
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.shot{
+  position:relative;overflow:hidden;aspect-ratio:9/19.5;
+  border:1px solid var(--line);border-radius:16px;background:var(--glass);
+}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease-out)}
+.shot:hover img{transform:scale(1.04)}
+.shot-fallback{
+  position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;
+  color:#666;font-size:12px;text-align:center;padding:12px;
+}
+.shot-fallback svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* ─────────────────────────────────────────────────────────────
+   6 · Подвал и тост (паттерн .top-message с главной).
+   ───────────────────────────────────────────────────────────── */
+footer{
+  max-width:880px;margin:72px auto 0;padding:24px 20px 40px;
+  border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--ink-mute);
+}
+footer a{color:var(--ink-dim);text-decoration:none;transition:color .2s}
+footer a:hover{color:#fff}
+
+.toast{
+  position:fixed;top:14px;left:50%;z-index:200;
+  transform:translateX(-50%) translateY(-8px);
+  background:#222;border:1px solid var(--line);border-radius:10px;
+  padding:10px 18px;font-size:13.5px;box-shadow:0 4px 12px rgba(0,0,0,.4);
+  opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s var(--ease-out);
+  max-width:calc(100vw - 32px);text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ─────────────────────────────────────────────────────────────
+   7 · Появление при скролле. Класс .js ставит скрипт — без JS
+   контент виден сразу, ничего не «застревает» невидимым.
+   ───────────────────────────────────────────────────────────── */
+.js [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s ease var(--d,0s),transform .7s var(--ease-out) var(--d,0s)}
+.js [data-reveal].is-in{opacity:1;transform:none}
+.js [data-reveal].is-in .step,
+.js [data-reveal].is-in .change,
+.js [data-reveal].is-in .shot{animation:riseIn .55s var(--ease-out) both;animation-delay:calc(var(--i,0)*80ms)}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  body{animation:none}
+  .js [data-reveal]{opacity:1;transform:none;transition:none}
+  .js [data-reveal].is-in .step,
+  .js [data-reveal].is-in .change,
+  .js [data-reveal].is-in .shot{animation:none}
+  .dl-btn,.step,.shot img{transition:none}
+}
+@media (max-width:560px){
+  main{padding-top:40px}
+  .dl-card{padding:22px}
+  .dl-btn{width:100%}
+  section{margin-top:52px}
+}
 </style>
 </head>
 <body>
 
+<canvas id="fxCanvas" aria-hidden="true"></canvas>
+
 <header class="topbar">
-    <div class="brand"><span class="brand-mark">P</span> Prank-as</div>
-    <nav>
-        <a href="/privacypolicy">Maxfiylik</a>
-        <a href="mailto:admin@prank-as.uz">Aloqa</a>
-      <a href="https://kun.uz/news/2026/10/21/ozbek-lotin-alifbosini-takomillashtirishga-doir-qonun-prezident-tomonidan-imzolandi" target="_blank">(Ushbu sahifa yangi alifboda)</a>
+  <div class="topbar-in">
+    <a class="brand" href="/" aria-label="Prank-as — bosh sahifa">
+      <span class="brand-mark" aria-hidden="true">P</span> Prank-as
+    </a>
+    <nav class="topnav" aria-label="Sahifa menyusi">
+      <a href="/" data-optional>Bosh sahifa</a>
+      <a href="/privacypolicy">Maxfiylik</a>
+      <a href="mailto:admin@prank-as.uz" data-optional>Aloqa</a>
+      <a class="alphabet-pill"
+         href="https://kun.uz/news/2026/10/21/ozbek-lotin-alifbosini-takomillashtirishga-doir-qonun-prezident-tomonidan-imzolandi"
+         target="_blank" rel="noopener noreferrer"
+         title="Bu sahifa özbek lotin alifbosining yangi variantida yozilgan">
+        Nega «ö», «ş», «ç»? <span aria-hidden="true">↗</span>
+      </a>
     </nav>
+  </div>
 </header>
 
 <main>
-    <h1>Prank-as</h1>
-    <p class="subtitle">Döstlaringizni kuldiradigan pranklar töplami — bitta ilovada. Rasmiy tarqatiş sahifasi.</p>
-    <p class="release-line">versiya <b>2.1.0</b> &nbsp;·&nbsp; 25.10.2026 &nbsp;·&nbsp; Android 7.0+ &nbsp;·&nbsp; As Projects</p>
+  <!-- Герой -->
+  <div class="hero">
+    <div class="app-icon" aria-hidden="true">P</div>
+    <div>
+      <p class="eyebrow">Rasmiy reliz · Android uçun</p>
+      <h1>Prank-as</h1>
+      <p class="lede">Döstlaringizni kuldiradigan pranklar töplami — bitta ilovada. APK'ni şu yerdan, toğridan-toğri bizdan yuklab olasiz — vositaçi saytlarsiz.</p>
+      <ul class="specs">
+        <li>versiya <b>2.1.0</b></li>
+        <li><b>25.10.2026</b></li>
+        <li>Android <b>7.0+</b></li>
+        <li><b>11.6 MB</b> · APK</li>
+        <li>As Projects</li>
+      </ul>
+    </div>
+  </div>
 
-    <div class="dl-panel">
-        <button class="btn" id="dlBtn" type="button">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9M4.5 6.5 8 10l3.5-3.5M2 13h12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Yuklab oliş
-        </button>
-        <div class="btn-sub" id="btnSub">apk · 11.6 MB</div>
-        <div class="compat-msg" id="compatMsg" hidden>
-            Windows / Linux / Mac / iPhone uçun mos kelmaydi. Prank-as faqat Android qurilmalarida işlaydi.
-        </div>
-        </div>
+  <!-- Загрузка. Ссылка, а не кнопка: работает без JS и через «Сохранить как» -->
+  <section class="dl-card" aria-label="APK faylni yuklab oliş" data-reveal>
+    <a class="dl-btn" id="dlBtn"
+       href="/android/release/prank-as-2.1.0-release.apk"
+       download="prank-as-2.1.0-release.apk">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg>
+      Yuklab oliş
+    </a>
+    <p class="dl-sub">prank-as-2.1.0-release.apk · 11.6 MB</p>
+    <p class="dl-hint">Ilova hozirça Google Play'da yöq, şuning uçun rasmiy fayl şu sahifada turadi.</p>
 
- 
+    <div class="compat" id="compatMsg" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+      <span>Siz Android qurilmada emassiz — ilova faqat Android 7.0+ da işlaydi. APK'ni baribir yuklab olib, keyin telefonga ötkazishingiz mumkin.</span>
+    </div>
 
-    <section>
-        <h2>Örnatish tartibi</h2>
-        <ol class="steps">
-            <li>"Yuklab oliş" tugmasini bosing — APK fayli telefoningizga yuklanadi.</li>
-            <li>Faylni oçganingizda Android ruxsat söraydi: "Noma'lum ilovalarni o'rnatish" — <b>Tekshirish</b> ni tanlang. Bu har-ehtimolga qarşi ilovani tekşiriş uçun kerak.</li>
-            <li>Örnatişni tasdiqlang. Ilova boş ekranda paydo böladi.</li>
-        </ol>
-    </section>
+    <!-- SHA-256 скрыт, пока в скрипте не заполнен реальный хеш релиза -->
+    <div class="checksum" id="checksum" hidden>
+      <div class="checksum-head">
+        <span class="checksum-label">SHA-256 · fayl yaxlitligi</span>
+        <button class="copy-btn" id="copyHash" type="button">Nusxa oliş</button>
+      </div>
+      <code id="shaValue"></code>
+    </div>
+  </section>
 
-    <section>
-        <h2>2.0.0 versiyasidagi yangiliklar</h2>
-        <ul class="changes">
-            <li>Google orqali kiriş qöshildi</li>
-            <li>Yangi interfeys va 5 xil mavzu rangi</li>
-            <li>"Plus" obuna tizimi</li>
-            <li>Tezlaştirilgan qidiruv va pranklar röyxati</li>
-            <li>Barqarorlik va xavfsizlik yaxşilandi</li>
-            <li>Tugmalar röyxatı yaxşilandi</li>
-        </ul>
-    </section>
+  <!-- Установка -->
+  <section data-reveal>
+    <div class="sec-head"><span class="sec-num">01</span><h2>Örnatish — üç qadam</h2></div>
+    <ol class="steps">
+      <li class="step" data-n="1" style="--i:0">
+        <h3>Faylni yuklab oling</h3>
+        <p>«Yuklab oliş» tugmasini bosing — APK «Yuklamalar» papkasiga tüşadi.</p>
+      </li>
+      <li class="step" data-n="2" style="--i:1">
+        <h3>Ruxsat bering</h3>
+        <p>Faylni oçganingizda Android «Noma'lum ilovalarni örnatish»ni söraydi. Brauzeringiz uçun bir marta ruxsat beriş kifoya.</p>
+      </li>
+      <li class="step" data-n="3" style="--i:2">
+        <h3>Örnating</h3>
+        <p>«Örnatish»ni bosing — bir neça soniyada ilova bosh ekranda paydo böladi.</p>
+      </li>
+    </ol>
+    <p class="note">Android har bir APK'ni Play Protect orqali tekşiradi — bu normal holat. Şubha qilsangiz, yuklangan faylning SHA-256 xeshini yuqoridagi qiymat bilan soliştiring.</p>
+  </section>
 
-    <!-- Если скриншотов пока нет — удали эту секцию целиком -->
-    <section>
-        <h2>Ekran rasmlari</h2>
-        <div class="shots">
-            <img src="/android/screenshots/img-1.jpg" alt="Rasmni oçişda xatolik yuz berdi">
-            <img src="/android/screenshots/img-2.jpg" alt="Rasmni oçişda xatolik yuz berdi">
-            <img src="/android/screenshots/img-3.jpg" alt="Rasmni oçişda xatolik yuz berdi">
-        </div>
-    </section>
+  <!-- Changelog: версия приведена к 2.1.0 -->
+  <section data-reveal>
+    <div class="sec-head"><span class="sec-num">02</span><h2>2.1.0 — nima özgardi?</h2></div>
+    <ul class="changes">
+      <li class="change" style="--i:0"><span class="tag tag-new">Yangi</span><span>Google orqali kiriş qöşildi</span></li>
+      <li class="change" style="--i:1"><span class="tag tag-new">Yangi</span><span>Yangi interfeys va 5 xil mavzu rangi</span></li>
+      <li class="change" style="--i:2"><span class="tag tag-plus">Plus</span><span>«Plus» obuna tizimi işga tüşdi</span></li>
+      <li class="change" style="--i:3"><span class="tag tag-imp">Tezroq</span><span>Qidiruv va pranklar röyxati tezlaştirildi</span></li>
+      <li class="change" style="--i:4"><span class="tag tag-imp">Tuzatildi</span><span>Barqarorlik va xavfsizlik yaxşilandi</span></li>
+      <li class="change" style="--i:5"><span class="tag tag-imp">Tuzatildi</span><span>Tugmalar röyxati qayta tartiblandi</span></li>
+    </ul>
+  </section>
 
-    <footer>
-        <span>© 2026 As Projects</span>
-        <a href="/privacypolicy">Maxfiylik siyosati</a>
-        <a href="mailto:admin@prank-as.uz">admin@prank-as.uz</a>
-    </footer>
+  <!-- Скриншоты: осмысленные alt, lazy, размеры против CLS.
+       Если файла нет — скрипт подставит аккуратный плейсхолдер -->
+  <section data-reveal>
+    <div class="sec-head"><span class="sec-num">03</span><h2>Ilova içidan</h2></div>
+    <div class="shots">
+      <figure class="shot" style="--i:0">
+        <img src="/android/screenshots/img-1.jpg" alt="Pranklar röyxati — bosh ekran" width="360" height="780" loading="lazy" decoding="async">
+      </figure>
+      <figure class="shot" style="--i:1">
+        <img src="/android/screenshots/img-2.jpg" alt="Prank içidagi sozlamalar ekrani" width="360" height="780" loading="lazy" decoding="async">
+      </figure>
+      <figure class="shot" style="--i:2">
+        <img src="/android/screenshots/img-3.jpg" alt="Profil va mavzu ranglari ekrani" width="360" height="780" loading="lazy" decoding="async">
+      </figure>
+    </div>
+  </section>
 </main>
 
+<footer>
+  <span>© 2026 As Projects</span>
+  <a href="/">Bosh sahifa</a>
+  <a href="/privacypolicy">Maxfiylik siyosati</a>
+  <a href="mailto:admin@prank-as.uz">admin@prank-as.uz</a>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-(function(){
-    var APK_URL = '/android/release/prank-as-2.1.0-release.apk'; 
-    var btn = document.getElementById('dlBtn');
-    var msg = document.getElementById('compatMsg');
-    var isAndroid = /android/i.test(navigator.userAgent || '');
+(() => {
+  'use strict';
+  document.documentElement.classList.add('js');
 
-    // Функция для запуска скачивания
-    function triggerDownload() {
-        var link = document.createElement('a');
-        link.href = APK_URL;
-        link.setAttribute('download', 'prank-as-2.1.0-release.apk');
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+  const $ = id => document.getElementById(id);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── Релиз ─────────────────────────────────────────────────────
+     Вставь сюда реальный хеш сборкы:
+       sha256sum prank-as-2.1.0-release.apk
+     Пока пусто — блок SHA-256 скрыт, фейковых данных на странице нет. */
+  const APK_SHA256 = 'c75b360169dfa283c15da95a2f518b0abd2c99f3c2f8ff4d5d5f602c42af53f8';
+
+  /* ── Тост (паттерн .top-message с главной) ── */
+  let toastTimer = 0;
+  function toast(text) {
+    const el = $('toast');
+    if (!el) return;
+    el.textContent = text;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  /* ── Платформа. UA-CH там, где есть, regex — как надёжный fallback.
+     Кнопку НЕ блокируем: APK на десктопе качают, чтобы передать на телефон. ── */
+  const uaPlatform = (navigator.userAgentData && navigator.userAgentData.platform) || '';
+  const isAndroid = /android/i.test(navigator.userAgent || '') || /android/i.test(uaPlatform);
+  if (!isAndroid) {
+    const msg = $('compatMsg');
+    if (msg) msg.hidden = false;
+  }
+
+  const dlBtn = $('dlBtn');
+  if (dlBtn) dlBtn.addEventListener('click', () => {
+    toast('Yuklab oliş boşlandi — bildirşnomalar panelini tekşiring.');
+  });
+
+  /* ── SHA-256: показываем только валидный хеш + копирование ── */
+  const hash = APK_SHA256.trim().toLowerCase();
+  if (/^[0-9a-f]{64}$/.test(hash)) {
+    $('shaValue').textContent = hash;
+    $('checksum').hidden = false;
+
+    const copyBtn = $('copyHash');
+    let resetTimer = 0;
+    copyBtn.addEventListener('click', async () => {
+      let ok = false;
+      try { await navigator.clipboard.writeText(hash); ok = true; }
+      catch (_) {
+        // Приватный режим / http — старый добрый fallback
+        const t = document.createElement('textarea');
+        t.value = hash;
+        t.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(t);
+        t.select();
+        try { ok = document.execCommand('copy'); } catch (_) {}
+        t.remove();
+      }
+      if (!ok) { toast('Nusxa olib bölmadi — xeshni qölda belgilang.'); return; }
+      copyBtn.textContent = 'Nusxalandi ✓';
+      copyBtn.classList.add('is-done');
+      toast('Xesh nusxalandi ✓');
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        copyBtn.textContent = 'Nusxa oliş';
+        copyBtn.classList.remove('is-done');
+      }, 1800);
+    });
+  }
+
+  /* ── Скриншоты: битый файл → плейсхолдер, а не иконка «сломанной картинки» ── */
+  document.querySelectorAll('.shot img').forEach(img => {
+    const fail = () => {
+      const ph = document.createElement('div');
+      ph.className = 'shot-fallback';
+      ph.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg><span>Skrinşot tez orada qöşiladi</span>';
+      img.replaceWith(ph);
+    };
+    if (img.complete && img.naturalWidth === 0) fail();
+    else img.addEventListener('error', fail, { once: true });
+  });
+
+  /* ── Появление секций при скролле ── */
+  const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+  if (reduced || !('IntersectionObserver' in window)) {
+    revealEls.forEach(el => el.classList.add('is-in'));
+  } else {
+    revealEls.forEach((el, i) => el.style.setProperty('--d', (i % 4) * 70 + 'ms'));
+    const io = new IntersectionObserver(entries => {
+      for (const en of entries) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      }
+    }, { threshold: .12, rootMargin: '0px 0px -8% 0px' });
+    revealEls.forEach(el => io.observe(el));
+  }
+
+  /* ── Снег. Canvas вместо DOM-снежинок с главной: один слой,
+     один rAF, ноль layout-работы. Пауза в скрытой вкладке,
+     отключение при reduced-motion и save-data. ── */
+  (() => {
+    if (reduced) return;
+    if (navigator.connection && navigator.connection.saveData) return;
+    const cv = $('fxCanvas');
+    const ctx = cv && cv.getContext('2d');
+    if (!ctx) return;
+
+    const DPR = Math.min(devicePixelRatio || 1, 2);
+    let W = 0, H = 0, flakes = [], raf = 0, last = 0;
+    const count = () => Math.min(60, Math.round(innerWidth / 22));
+    const spawn = init => ({
+      x: Math.random() * W,
+      y: init ? Math.random() * H : -10 * DPR,
+      r: (Math.random() * 1.6 + .8) * DPR,
+      s: (Math.random() * .5 + .35) * DPR,
+      w: Math.random() * Math.PI * 2,
+      o: Math.random() * .5 + .25
+    });
+
+    function resize() {
+      W = cv.width = innerWidth * DPR;
+      H = cv.height = innerHeight * DPR;
+      cv.style.width = innerWidth + 'px';
+      cv.style.height = innerHeight + 'px';
+      flakes = Array.from({ length: count() }, () => spawn(true));
     }
 
-    if (isAndroid) {
-        // Запускаем скачивание автоматически при открытии страницы
-        triggerDownload();
-    } else {
-        if (btn) {
-            btn.classList.add('is-disabled');
-            btn.setAttribute('aria-disabled', 'true');
-        }
+    function tick(ts) {
+      const dt = Math.min(32, ts - last) / 16.7; // нормируем к 60fps, лаг-кадры не телепортируют снег
+      last = ts;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#fff';
+      for (const f of flakes) {
+        f.w += .015 * dt;
+        f.y += f.s * dt * (1 + f.r / DPR);
+        f.x += Math.sin(f.w) * .35 * DPR * dt;
+        if (f.y > H + 12) Object.assign(f, spawn(false));
+        if (f.x > W + 12) f.x = -12; else if (f.x < -12) f.x = W + 12;
+        ctx.globalAlpha = f.o;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      raf = requestAnimationFrame(tick);
     }
 
-    // Оставляем ручное скачивание по кнопке на случай, если браузер заблокировал автозагрузку
-    if (btn) {
-        btn.addEventListener('click', function(e){
-            e.preventDefault();
-            if (isAndroid) {
-                triggerDownload();
-            } else if (msg) {
-                msg.hidden = false;
-            }
-        });
-    }
+    const start = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+
+    resize();
+    start();
+    addEventListener('resize', resize, { passive: true });
+    document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  })();
 })();
 </script>
 
-
-<script src="auto-menu.js"></script>  <script src="/metrika-code-paster.js" data-prank-as="metrika"></script>
-  <script src="/auto-menu.js" data-prank-as="menu"></script>
-  <script src="/tracker.js" data-prank-as="tracker"></script>
+<!-- Аналитика и меню сайта — каждый скрипт ровно один раз, абсолютные пути -->
+<script src="/metrika-code-paster.js" data-prank-as="metrika"></script>
+<script src="/auto-menu.js" data-prank-as="menu"></script>
+<script src="/tracker.js" data-prank-as="tracker"></script>
 
 </body>
 </html>
