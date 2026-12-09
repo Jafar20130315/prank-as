@@ -1,69 +1,10 @@
-const CACHE_NAME = 'prank-as-v5'; // ← har yangilanishda raqamni oshir
-const STATIC_CACHE = [
-  '/',
-  '/index',
-  '/soxta-ulanish-sistemasi',
-  '/soxta-uyin-bank-kartasi',
-  '/soxta-wifi-parol-aniqlovchi',
-  '/soxta-joylashuv-aniqlovchi',
-  '/soxta-random-yashash-joyi',
-  '/soxta-shaxs-aniqlovchi',
-  '/avtoraqam-rasm-generatori',
-  '/soxta-parol-aniqlovchi',
-  '/soxta-balans-aniqlovchi',
-  '/oyin-barabani',
-  '/tekst-ovoz',
-  '/ovoz-olchovchi',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png'
-];
-
-// 📦 INSTALL
-self.addEventListener('install', event => {
-  self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(STATIC_CACHE))
-  );
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    try { const keys = await caches.keys(); await Promise.all(keys.map((k) => caches.delete(k))); } catch (e) {}
+    try { await self.registration.unregister(); } catch (e) {}
+    const clients = await self.clients.matchAll({ type: 'window' });
+    clients.forEach((c) => { try { c.navigate(c.url); } catch (e) {} });
+  })());
 });
-
-// ♻️ ACTIVATE — eski keshlarni O‘CHIRISH
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
-      )
-    )
-  );
-  self.clients.claim();
-});
-
-// 🌐 FETCH
-self.addEventListener('fetch', event => {
-  const req = event.request;
-
-  // ❗ CSS / JS doim NETWORK
-  if (req.url.includes('.css') || req.url.includes('.js')) {
-    event.respondWith(fetch(req));
-    return;
-  }
-
-  // 📄 HTML — avval network, bo‘lmasa cache
-  if (req.headers.get('accept')?.includes('text/html')) {
-    event.respondWith(
-      fetch(req)
-        .then(res => {
-          const resClone = res.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(req, resClone));
-          return res;
-        })
-        .catch(() => caches.match(req))
-    );
-    return;
-  }
-
-  // 🗂 Boshqa fayllar
-  event.respondWith(
-    caches.match(req).then(cached => cached || fetch(req))
-  );
-});
+// обработчика fetch нет: все запросы идут напрямую в сеть
