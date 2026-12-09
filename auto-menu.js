@@ -25,7 +25,9 @@
   function langBlock(){ return '<div class="divider"></div><div class="langrow" role="group" aria-label="'+t("lang","Tilni tanlash")+'">'+langPills()+'</div>'; }
   (function injectLight(){
     var nav=document.getElementById("dropdown-menu");
-    if(!nav||nav.querySelector("[data-lang]"))return;
+    if(!nav)return;
+    var ex=nav.querySelectorAll("[data-lang]");
+    if(ex.length){ ex.forEach(function(a){ var on=a.getAttribute("data-lang")===CUR; a.classList.toggle("is-active",on); if(on)a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current"); }); return; }
     if(!document.getElementById("lang-switch-style")){ var st=document.createElement("style"); st.id="lang-switch-style"; st.textContent="#dropdown-menu .langrow{display:flex;gap:.35rem;flex-wrap:wrap;padding:.6rem .9rem}#dropdown-menu .langpill{font:600 .72rem/1 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;color:#8f8f9c;padding:.45rem .6rem;border-radius:8px;border:1px solid rgba(255,255,255,.08)}#dropdown-menu .langpill.is-active{background:#c8ff3d;color:#0e0e14;border-color:transparent}"; document.head.appendChild(st); }
     nav.insertAdjacentHTML("beforeend", langBlock());
   })();
