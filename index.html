@@ -72,6 +72,12 @@
 }
 </script>
 
+<script src="/metrika-code-paster.js" data-prank-as="metrika"></script>
+<script src="/auto-menu.js" data-prank-as="menu"></script>
+<script src="/tracker.js" data-prank-as="tracker"></script>
+<script src="./new-year-effect.js"></script>
+<script src="./maintenance.js"></script>
+
 
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
   <script>
@@ -1521,26 +1527,7 @@
       holdTimer = setTimeout(leave, reduced ? 2300 : CFG.holdMs);
     })();
   </script>
-  <script>
-    // 🔴 ТУМБЛЕР ТЕХРАБОТ: true — закрыть сайт, false — сайт работает
-    const isMaintenanceMode = false;
-
-    document.addEventListener("DOMContentLoaded", () => {
-      const overlay = document.getElementById("maintenanceOverlay");
-      if (!overlay) return;
-      if (isMaintenanceMode) {
-        overlay.classList.add("active");
-        document.body.style.overflow = "hidden";
-        document.body.style.pointerEvents = "none";
-        overlay.style.pointerEvents = "auto";
-      } else {
-        document.body.style.overflow = "";
-        document.body.style.pointerEvents = "";
-        overlay.remove();
-      }
-    });
-  </script>
-
+  
   <script>
     // Верхнее сообщение
     function showMessage(text, time = 2500) {
@@ -1994,12 +1981,6 @@
       }
     });
   </script>
-
-
-  <script src="/metrika-code-paster.js" data-prank-as="metrika"></script>
-  <script src="/auto-menu.js" data-prank-as="menu"></script>
-  <script src="/tracker.js" data-prank-as="tracker"></script>
-  <script src="./new-year-effect.js"></script>
 </body>
 
 </html>
