@@ -11,15 +11,15 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Prank-as" />
   <meta property="og:description" content="Prank-as — köngiloçar va ta’limiy onlayn platforma." />
-  <meta property="og:url" content="https://prank-as.uz" />
+  
   <meta property="og:site_name" content="Prank-as" />
-  <meta property="og:locale" content="uz_UZ" />
+  
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Prank-as" />
   <meta property="og:description" content="Prank-as - is an entertainment and educational online platform." />
-  <meta property="og:url" content="https://prank-as.uz" />
+  
   <meta property="og:site_name" content="Prank-as" />
-  <meta property="og:locale" content="uz_UZ" />
+  
 
   <!-- Изображение для превью -->
   <meta property="og:image" content="https://prank-as.uz/icons/icon-512.png" />
@@ -1058,6 +1058,21 @@
       border-color: transparent
     }
   </style>
+
+<link rel="canonical" href="https://prank-as.uz/">
+<meta property="og:url" content="https://prank-as.uz/">
+<meta property="og:locale" content="uz_UZ">
+<link rel="alternate" hreflang="uz" href="https://prank-as.uz/">
+<link rel="alternate" hreflang="ru-UZ" href="https://prank-as.uz/">
+<link rel="alternate" hreflang="en-UZ" href="https://prank-as.uz/">
+<link rel="alternate" hreflang="uz-TJ" href="https://prank-as.uz/">
+<link rel="alternate" hreflang="ru-KZ" href="https://prank-as.uz/kz/">
+<link rel="alternate" hreflang="ru-KG" href="https://prank-as.uz/kg/">
+<link rel="alternate" hreflang="x-default" href="https://prank-as.uz/en/">
+<link rel="alternate" hreflang="ru" href="https://prank-as.uz/ru/">
+<link rel="alternate" hreflang="kk" href="https://prank-as.uz/kz/">
+<link rel="alternate" hreflang="ky" href="https://prank-as.uz/kg/">
+<link rel="alternate" hreflang="en" href="https://prank-as.uz/en/">
 </head>
 
 <body>
@@ -1253,7 +1268,9 @@
 
   <div class="top-message" id="topMsg"></div>
 
+  <div class="bottom-ui-wrapper">
   <button class="notify-btn" aria-label="Bildirishnomalar">🔔</button>
+</div>
 
   <script>
     /* ==========================================================================
@@ -1867,120 +1884,214 @@
   </script>
 
   <!-- VAQTINÇA! PUSH UÇUN  -->
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const urlParams = new URLSearchParams(window.location.search);
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('addedlanguages') !== 'true') return;
 
-      if (urlParams.get('addedlanguages') === 'true') {
-        // Подключаем стили модального окна, если их еще нет на странице
-        if (!document.getElementById('pas-modal-style')) {
-          const style = document.createElement('style');
-          style.id = 'pas-modal-style';
-          style.innerHTML = `
-                .pas-modal-overlay {
-                    position: fixed;
-                    top: 0;
-                    left: 0;
-                    width: 100%;
-                    height: 100%;
-                    background: rgba(0, 0, 0, 0.65);
-                    backdrop-filter: blur(6px);
-                    -webkit-backdrop-filter: blur(6px);
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    z-index: 99999;
-                    animation: pasFadeIn 0.25s ease forwards;
-                }
-                .pas-modal-box {
-                    background: #141419;
-                    border: 1px solid rgba(255, 255, 255, 0.08);
-                    border-radius: 20px;
-                    padding: 28px;
-                    width: 90%;
-                    max-width: 380px;
-                    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
-                    font-family: system-ui, -apple-system, sans-serif;
-                    color: #ffffff;
-                    text-align: center;
-                    animation: pasScaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-                }
-                .pas-modal-title {
-                    font-size: 19px;
-                    font-weight: 700;
-                    margin-bottom: 10px;
-                    letter-spacing: -0.01em;
-                }
-                .pas-modal-text {
-                    font-size: 14px;
-                    color: #9ba1a6;
-                    margin-bottom: 24px;
-                    line-height: 1.5;
-                }
-                .pas-modal-btn {
-                    background: #3b82f6;
-                    color: #ffffff;
-                    border: none;
-                    border-radius: 12px;
-                    padding: 12px 24px;
-                    font-size: 15px;
-                    font-weight: 600;
-                    cursor: pointer;
-                    width: 100%;
-                    transition: background 0.2s, transform 0.1s;
-                }
-                .pas-modal-btn:hover {
-                    background: #2563eb;
-                }
-                .pas-modal-btn:active {
-                    transform: scale(0.98);
-                }
-                @keyframes pasFadeIn {
-                    from { opacity: 0; }
-                    to { opacity: 1; }
-                }
-                @keyframes pasScaleIn {
-                    from { transform: scale(0.92); opacity: 0; }
-                    to { transform: scale(1); opacity: 1; }
-                }
-            `;
-          document.head.appendChild(style);
+    if (!document.getElementById('pas-modal-style')) {
+      const style = document.createElement('style');
+      style.id = 'pas-modal-style';
+      style.innerHTML = `
+        .pas-modal-overlay {
+          position: fixed; inset: 0; z-index: 99999;
+          display: flex; align-items: center; justify-content: center;
+          /* Здесь нельзя backdrop-filter и opacity: иначе стекло не увидит страницу */
+        }
+        .pas-modal-overlay::before {
+          content: ""; position: absolute; inset: 0; z-index: -1;
+          background: rgba(0, 0, 0, 0.25);
+          animation: pasFadeIn 0.25s ease backwards;
+        }
+        .pas-modal-box {
+          position: relative; box-sizing: border-box;
+          width: 90%; max-width: 380px; padding: 32px;
+          border-radius: 34px;
+          background: rgba(20, 20, 28, 0.28);
+          backdrop-filter: blur(14px) saturate(180%); /* запасной вариант: Safari, Firefox */
+          -webkit-backdrop-filter: blur(14px) saturate(180%);
+          box-shadow:
+            0 24px 60px rgba(0, 0, 0, 0.35),
+            inset 0 1px 1px rgba(255, 255, 255, 0.45),
+            inset 0 -1px 1px rgba(255, 255, 255, 0.18),
+            inset 0 0 24px rgba(255, 255, 255, 0.06);
+          font-family: system-ui, -apple-system, sans-serif;
+          color: #fff; text-align: center;
+          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+          animation: pasScaleIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        }
+        .pas-modal-title { font-size: 19px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.01em; }
+        .pas-modal-text { font-size: 14px; color: rgba(255, 255, 255, 0.85); margin-bottom: 24px; line-height: 1.5; }
+        .pas-modal-btn {
+          width: 100%; padding: 13px 24px; cursor: pointer;
+          border: 0; border-radius: 999px;
+          background: rgba(59, 130, 246, 0.6);
+          color: #fff; font-size: 15px; font-weight: 600;
+          box-shadow:
+            inset 0 1px 1px rgba(255, 255, 255, 0.6),
+            inset 0 -2px 6px rgba(255, 255, 255, 0.18),
+            0 6px 18px rgba(37, 99, 235, 0.35);
+          transition: background 0.2s, transform 0.15s;
+        }
+        .pas-modal-btn:hover { background: rgba(59, 130, 246, 0.8); }
+        .pas-modal-btn:active { transform: scale(0.97); }
+        .pas-modal-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+        @keyframes pasFadeIn { from { opacity: 0; } }
+        @keyframes pasScaleIn { from { transform: scale(0.9); opacity: 0; } }
+        @media (prefers-reduced-motion: reduce) {
+          .pas-modal-box, .pas-modal-overlay::before { animation: none; }
         }
 
-        // Создаем элементы модального окна
-        const overlay = document.createElement('div');
-        overlay.className = 'pas-modal-overlay';
+        .pas-modal-box { transition: opacity 0.2s, transform 0.2s; }
+        .pas-modal-overlay::before { transition: opacity 0.2s; }
+        .pas-closing::before { opacity: 0; }
+        .pas-closing .pas-modal-box { opacity: 0; transform: scale(0.92); }
+      `;
+      document.head.appendChild(style);
+    }
 
-        const box = document.createElement('div');
-        box.className = 'pas-modal-box';
+    const GLASS = {
+  radius: 38,
+  bezel: 44,
+  thickness: 45,
+  ior: 1.5,
+  blur: 1.5,
+  saturation: 1.8,
+  specular: 1
+};
 
-        const title = document.createElement('div');
-        title.className = 'pas-modal-title';
-        title.textContent = 'Yangi tillar qöşildi!';
+    const surface = t => Math.pow(1 - Math.pow(1 - t, 4), 0.25);
 
-        const text = document.createElement('div');
-        text.className = 'pas-modal-text';
-        text.textContent = 'Endi siz saytimizni özingiz hohlagan tilda işlata olasiz, tilni menyudan tanlang.';
+    function refraction(d) {
+      const { bezel, thickness, ior } = GLASS;
+      const t = Math.min(Math.max(d / bezel, 0.01), 1);
+      const delta = 0.001;
+      const slope = (surface(Math.min(t + delta, 1)) - surface(t - delta)) / (2 * delta);
+      const incident = Math.atan(slope * (thickness / 2) / bezel);
+      const refracted = Math.asin(Math.sin(incident) / ior);
+      const height = thickness / 2 + surface(t) * thickness / 2;
+      return height * Math.tan(incident - refracted);
+    }
 
-        const button = document.createElement('button');
-        button.className = 'pas-modal-btn';
-        button.textContent = 'OK';
+    function buildMaps(w, h) {
+      const r = Math.min(GLASS.radius, w / 2, h / 2);
+      const bezel = Math.min(GLASS.bezel, r);
 
-        // Событие закрытия при клике на OK
-        button.addEventListener('click', () => {
-          overlay.style.animation = 'pasFadeIn 0.2s ease reverse forwards';
-          setTimeout(() => overlay.remove(), 200);
-        });
+      const table = Array.from({ length: 128 }, (_, i) => refraction(bezel * i / 127));
+      const max = Math.max(...table);
 
-        // Собираем конструкцию воедино
-        box.appendChild(title);
-        box.appendChild(text);
-        box.appendChild(button);
-        overlay.appendChild(box);
-        document.body.appendChild(overlay);
+      const make = () => {
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        return [c, c.getContext('2d')];
+      };
+      const [dc, dctx] = make();
+      const [sc, sctx] = make();
+      const disp = dctx.createImageData(w, h);
+      const spec = sctx.createImageData(w, h);
+
+      const light = -60 * Math.PI / 180;
+      const lx = Math.cos(light), ly = Math.sin(light);
+
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4;
+          const px = x + 0.5, py = y + 0.5;
+          const dx = px - Math.min(Math.max(px, r), w - r);
+          const dy = py - Math.min(Math.max(py, r), h - r);
+          const len = Math.hypot(dx, dy);
+          const d = r - len;
+
+          let vx = 0, vy = 0, shine = 0;
+          if (len > 0 && d >= 0 && d <= bezel) {
+            const nx = dx / len, ny = dy / len;
+            const m = table[Math.round(d / bezel * 127)] / max;
+            vx = -nx * m;
+            vy = -ny * m;
+            const rim = Math.max(0, 1 - d / 2.5);
+            shine = Math.pow(Math.abs(nx * lx + ny * ly), 2) * rim;
+          }
+
+          disp.data[i] = 128 + vx * 127;
+          disp.data[i + 1] = 128 + vy * 127;
+          disp.data[i + 2] = 128;
+          disp.data[i + 3] = 255;
+
+          spec.data[i] = spec.data[i + 1] = spec.data[i + 2] = 255;
+          spec.data[i + 3] = shine * GLASS.specular * 255;
+        }
       }
-    });
-  </script>
+      dctx.putImageData(disp, 0, 0);
+      sctx.putImageData(spec, 0, 0);
+
+      return { displacement: dc.toDataURL(), specular: sc.toDataURL(), scale: max * 2 };
+    }
+
+    let counter = 0;
+
+    function liquidGlass(box) {
+      if (!/Chrome\//.test(navigator.userAgent)) return () => {};
+
+      const id = 'pas-liquid-' + (++counter);
+      const NS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('width', '0');
+      svg.setAttribute('height', '0');
+      svg.style.position = 'absolute';
+      document.body.appendChild(svg);
+
+      let lastSize = '';
+      const render = () => {
+        const w = box.offsetWidth, h = box.offsetHeight;
+        if (!w || !h || lastSize === w + 'x' + h) return;
+        lastSize = w + 'x' + h;
+        const map = buildMaps(w, h);
+        svg.innerHTML = `
+  <filter id="${id}" x="0" y="0" width="${w}" height="${h}"
+          filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="${GLASS.blur}" result="blurred"/>
+    <feImage href="${map.displacement}" x="0" y="0" width="${w}" height="${h}" result="map"/>
+    <feDisplacementMap in="blurred" in2="map" scale="${map.scale}"
+          xChannelSelector="R" yChannelSelector="G" result="refracted"/>
+    <feColorMatrix in="refracted" type="saturate" values="${GLASS.saturation}" result="rich"/>
+    <feImage href="${map.specular}" x="0" y="0" width="${w}" height="${h}" result="shine"/>
+    <feBlend in="shine" in2="rich" mode="screen"/>
+  </filter>`;
+        box.style.backdropFilter = `url(#${id})`;
+      };
+
+      const observer = new ResizeObserver(render);
+      observer.observe(box);
+      render();
+
+      return () => { observer.disconnect(); svg.remove(); };
+    }
+
+    const el = (tag, className, textContent = '') =>
+      Object.assign(document.createElement(tag), { className, textContent });
+
+    const overlay = el('div', 'pas-modal-overlay');
+    const box = el('div', 'pas-modal-box');
+    const title = el('div', 'pas-modal-title', 'Yangi tillar qöşildi!');
+    const text = el('div', 'pas-modal-text', 'Endi siz saytimizni özingiz hohlagan tilda işlata olasiz, tilni menyudan tanlang.');
+    const button = el('button', 'pas-modal-btn', 'OK');
+    button.type = 'button';
+
+    box.append(title, text, button);
+    overlay.append(box);
+    document.body.append(overlay);
+
+    const destroy = liquidGlass(box);
+
+    button.addEventListener('click', () => {
+      overlay.classList.add('pas-closing');
+      setTimeout(() => {
+        destroy();
+        overlay.remove();
+      }, 200);
+    }, { once: true });
+  });
+</script>
 </body>
 
 </html>
