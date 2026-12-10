@@ -1,4 +1,10 @@
 (function () {
+  /* === РЕЖИМ ПРИЛОЖЕНИЯ ===
+     Воркер отдаёт ссылки с ?isthisapp=true. В WebView меню не нужно,
+     поэтому выходим до всей инициализации: ни кнопки-гамбургера,
+     ни панели, ни языковых пилюль, ни слушателей установки PWA. */
+  if (new URLSearchParams(location.search).get("isthisapp") === "true") return;
+
   /* === ДОБАВЛЕНО: языковые кнопки. === */
   const BCP = { uz:"uz", ru:"ru", kz:"kk", kg:"ky", en:"en" };
   const LANGS = [ {code:"uz",label:"O'z"},{code:"ru",label:"Ru"},{code:"kz",label:"Kz"},{code:"kg",label:"Kg"},{code:"en",label:"En"} ];
