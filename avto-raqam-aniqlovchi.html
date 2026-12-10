@@ -1,1050 +1,403 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Avtoraqam aniqlovchi - SI & Informer</title>
-    <noscript><style>html{display:none !important}</style></noscript>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="/reg-checker.js"></script>
-  
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f1f5f9; /* Slate 100 for a professional neutral background */
-        }
-
-        .loader {
-            border: 2px solid #cbd5e1;
-            border-radius: 50%;
-            border-top: 2px solid #334155;
-            width: 16px;
-            height: 16px;
-            animation: spin 1s linear infinite;
-            display: inline-block;
-            vertical-align: middle;
-        }
-        @font-face {
-    font-family: "FE";
-    src: url("/media/FE.TTF") format("truetype");
-}
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        /* O'zbekiston davlat raqami Informeri - Professional Look */
-        .uz-plate-informer {
-            display: inline-flex;
-            align-items: center;
-            background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
-            border: 1px solid #0f172a;
-            border-radius: 4px;
-            padding: 2px 6px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,1);
-            user-select: none;
-            height: 42px;
-            min-width: 0;
-            width: fit-content;
-            max-width: 100%;
-            box-sizing: border-box;
-        }
-
-        .uz-plate-region {
-            font-family: "FE", sans-serif;
-            font-weight: 600;
-            font-size: 18px;
-            line-height: 1;
-            color: #0f172a;
-            padding-right: 8px;
-            border-right: 1.5px solid #94a3b8;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 80%;
-            letter-spacing: 0.5px;
-            white-space: nowrap;
-        }
-
-        .uz-plate-number {
-            font-family: 'Oswald', sans-serif;
-            font-weight: 600;
-            font-size: 22px;
-            line-height: 1;
-            color: #0f172a;
-            padding: 0 10px;
-            flex-grow: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            white-space: nowrap;
-        }
-
-        .uz-plate-flag-box {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding-left: 6px;
-            height: 100%;
-            flex-shrink: 0;
-        }
-
-        .uz-plate-uz {
-            color: #0f172a;
-            font-weight: 700;
-            font-size: 9px;
-            line-height: 1;
-            margin-top: 2px;
-            font-family: 'Inter', sans-serif;
-            letter-spacing: 0.5px;
-        }
-
-        /* Xalqaro davlat raqamlari Informeri - Professional Look */
-        .intl-plate-informer {
-            display: inline-flex;
-            align-items: center;
-            background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
-            border: 1px solid #0f172a;
-            border-radius: 4px;
-            padding: 3px 12px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,1);
-            height: 42px;
-            max-width: 100%;
-            user-select: none;
-        }
-
-        .intl-plate-flag {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding-right: 10px;
-            margin-right: 10px;
-            border-right: 1.5px solid #94a3b8;
-            height: 80%;
-        }
-
-        .intl-plate-code {
-            font-family: 'Inter', sans-serif;
-            font-size: 9px;
-            font-weight: 700;
-            color: #0f172a;
-            margin-top: 3px;
-            letter-spacing: 0.5px;
-        }
-
-        .intl-plate-number {
-            font-family: 'Oswald', sans-serif;
-            font-weight: 600;
-            font-size: 22px;
-            line-height: 1;
-            color: #0f172a;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        #modal-img-wrapper {
-            cursor: grab;
-            user-select: none;
-            touch-action: none;
-        }
-        #modal-img-wrapper:active {
-            cursor: grabbing;
-        }
-
-        .action-btn:focus-visible,
-        button:focus-visible,
-        label:focus-within {
-            outline: 2px solid #0f172a;
-            outline-offset: 2px;
-        }
-
-        @media (max-width: 767px) {
-            .touch-target {
-                min-height: 44px;
-                min-width: 44px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>License Plate Detector - AI &amp; Informer</title>
+<noscript><style>html{display:none !important}</style></noscript>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="/reg-checker.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="canonical" href="https://prank-as.uz/en/avto-raqam-aniqlovchi">
+<meta property="og:url" content="https://prank-as.uz/en/avto-raqam-aniqlovchi">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" hreflang="uz" href="https://prank-as.uz/avto-raqam-aniqlovchi">
+<link rel="alternate" hreflang="uz-TJ" href="https://prank-as.uz/avto-raqam-aniqlovchi">
+<link rel="alternate" hreflang="ru" href="https://prank-as.uz/ru/avto-raqam-aniqlovchi">
+<link rel="alternate" hreflang="ru-UZ" href="https://prank-as.uz/ru/avto-raqam-aniqlovchi">
+<link rel="alternate" hreflang="ru-KZ" href="https://prank-as.uz/kz/avto-raqam-aniqlovchi">
+<link rel="alternate" hreflang="ru-KG" href="https://prank-as.uz/kg/avto-raqam-aniqlovchi">
+<link rel="alternate" hreflang="kk" href="https://prank-as.uz/kz/avto-raqam-aniqlovchi">
+<link rel="alternate" hreflang="ky" href="https://prank-as.uz/kg/avto-raqam-aniqlovchi">
+<link rel="alternate" hreflang="en" href="https://prank-as.uz/en/avto-raqam-aniqlovchi">
+<link rel="alternate" hreflang="en-UZ" href="https://prank-as.uz/en/avto-raqam-aniqlovchi">
+<link rel="alternate" hreflang="x-default" href="https://prank-as.uz/en/avto-raqam-aniqlovchi">
+<style>
+@font-face{font-family:"FE";src:url("/media/FE.TTF") format("truetype")}
+body{font-family:'Inter',sans-serif;background:#f1f5f9}
+.loader{display:inline-block;width:16px;height:16px;border:2px solid #cbd5e1;border-top-color:#334155;border-radius:50%;animation:spin 1s linear infinite;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.plate{display:inline-flex;align-items:center;height:42px;max-width:100%;padding:2px 8px;background:linear-gradient(#fff,#e2e8f0);border:1px solid #0f172a;border-radius:4px;box-shadow:0 2px 4px rgba(0,0,0,.1);color:#0f172a;white-space:nowrap;user-select:none}
+.plate-side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:80%;font-size:9px;font-weight:700}
+.plate-region{font:600 18px/1 "FE",sans-serif;padding-right:8px;border-right:1.5px solid #94a3b8}
+.plate-number{font:600 22px/1 'Oswald',sans-serif;letter-spacing:1.5px;padding:0 10px;text-transform:uppercase}
+.tool{width:36px;height:36px;border-radius:6px}.tool:hover{background:#334155}
+#modal-img-wrapper{cursor:grab;user-select:none;touch-action:none}
+button:focus-visible,label:focus-within{outline:2px solid #0f172a;outline-offset:2px}
+@media(max-width:767px){.touch-target{min-height:44px;min-width:44px}}
+</style>
 </head>
 <body class="min-h-screen text-slate-800 p-3 sm:p-4 md:p-8">
+<div class="max-w-6xl mx-auto space-y-5">
+  <header class="card p-5 sm:p-8 text-center">
+    <h1 class="text-xl sm:text-3xl font-bold text-slate-900 mb-3"><i class="fa-solid fa-expand mr-2" aria-hidden="true"></i>License Plate Detector Scanner
+      <span class="text-xs bg-slate-800 text-white px-2.5 py-1 rounded-md uppercase align-middle">International AI</span></h1>
+    <p class="text-sm sm:text-base text-slate-500">Detects vehicle license plates from all countries around the world (except India) and highlights their location in the image.</p>
+  </header>
 
-    <div class="max-w-6xl mx-auto space-y-5 md:space-y-6">
-        
-        <!-- Header -->
-        <div class="bg-white rounded-xl shadow-sm p-5 sm:p-8 text-center border border-slate-200">
-            <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 mb-3 flex flex-wrap items-center justify-center gap-2.5">
-                <i class="fa-solid fa-expand text-slate-700" aria-hidden="true"></i>
-                <span>Avtoraqam aniqlovchi skaner</span>
-                <span class="text-[10px] sm:text-xs bg-slate-800 text-white px-2.5 py-1 rounded-md uppercase font-semibold tracking-wider">Xalqaro SI</span>
-            </h1>
-            <p class="text-sm sm:text-base text-slate-500 max-w-2xl mx-auto">
-                Dunyoning barcha mamlakatlari (Hindistondan tashqari) avtotransport raqamlarini aniqlaydi va rasmda joylashuvini belgilaydi.
-            </p>
-        </div>
+  <div class="card p-5 sm:p-6">
+    <p class="text-sm font-semibold text-slate-700 mb-3">Upload images (multiple car photos supported)</p>
+    <label id="dropzone" class="flex flex-col items-center justify-center w-full h-40 border-2 border-slate-300 border-dashed rounded-lg cursor-pointer bg-slate-50 hover:bg-slate-100 text-center px-4">
+      <i class="fa-solid fa-arrow-up-from-bracket text-2xl text-slate-600 mb-3" aria-hidden="true"></i>
+      <span class="text-sm text-slate-700 font-medium">Drop images here, paste, or click to select.</span>
+      <span class="text-xs text-slate-400">PNG, JPG, WEBP. Up to 8MB each.</span>
+      <input id="image-upload" type="file" class="sr-only" accept="image/*" multiple>
+    </label>
+    <p id="upload-error" class="text-sm text-red-600 mt-3 hidden font-medium" role="alert"></p>
+  </div>
 
-        <!-- Upload Section -->
-        <div class="bg-white rounded-xl shadow-sm p-5 sm:p-6 border border-slate-200">
-            <label class="block text-sm font-semibold text-slate-700 mb-3" for="image-upload">Rasmlarni yuklash (bir nechta avto rasm qo'llab-quvvatlanadi)</label>
-            <div class="flex items-center justify-center w-full">
-                <label id="dropzone" for="image-upload" class="flex flex-col items-center justify-center w-full h-36 sm:h-40 border-2 border-slate-300 border-dashed rounded-lg cursor-pointer bg-slate-50 hover:bg-slate-100 active:bg-slate-200 transition-colors group">
-                    <div class="flex flex-col items-center justify-center pt-5 pb-6 px-4 text-center">
-                        <div class="w-12 h-12 bg-white rounded-full shadow-sm flex items-center justify-center mb-3 group-hover:scale-105 transition-transform border border-slate-200">
-                            <i class="fa-solid fa-arrow-up-from-bracket text-lg text-slate-600" aria-hidden="true"></i>
-                        </div>
-                        <p class="mb-1 text-sm text-slate-700 font-medium">Rasmlarni shu yerga tashlang yoki tanlash uchun bosing.</p>
-                        <p class="text-xs text-slate-400">PNG, JPG, WEBP. Har biri 8MB gacha.</p>
-                    </div>
-                   <input id="image-upload" type="file" class="hidden" accept="image/*" multiple />
-                </label>
-            </div>
-            <p id="upload-error" class="text-sm text-red-600 mt-3 hidden font-medium" role="alert"></p>
-        </div>
-
-        <!-- Results Dashboard -->
-        <div id="dashboard" class="space-y-4 hidden">
-            <div class="bg-white rounded-xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
-                <div>
-                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Natijalar</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 font-medium" id="stats-counter" aria-live="polite">0 ta avtomobil aniqlandi</p>
-                </div>
-                <button onclick="clearAll()" class="touch-target px-4 py-2 bg-white border border-slate-300 hover:bg-slate-50 active:bg-slate-100 text-slate-700 text-sm font-semibold rounded-lg transition-colors flex items-center gap-2 shadow-sm">
-                    <i class="fa-solid fa-trash-can text-slate-400"></i>
-                    <span>Hammasini tozalash</span>
-                </button>
-            </div>
-
-            <!-- Avtomobillar panellari ro'yxati (Katta kartalar) -->
-            <div id="cars-grid" class="grid grid-cols-1 gap-5" aria-live="polite">
-                <!-- Dynamic Car Cards -->
-            </div>
-        </div>
+  <div id="dashboard" class="space-y-4 hidden">
+    <div class="card p-4 flex items-center justify-between gap-3">
+      <div><h2 class="font-bold">Results</h2><p id="stats-counter" class="text-sm text-slate-500" aria-live="polite"></p></div>
+      <button onclick="clearAll()" class="touch-target px-4 py-2 border border-slate-300 rounded-lg text-sm font-semibold hover:bg-slate-50"><i class="fa-solid fa-trash-can mr-2"></i>Clear all</button>
     </div>
+    <div id="cars-grid" class="space-y-5"></div>
+  </div>
+</div>
 
-    <!-- Image Zoom Modal -->
-    <div id="image-modal" class="fixed inset-0 bg-slate-900/95 backdrop-blur-sm z-50 flex flex-col items-center justify-center hidden opacity-0 transition-opacity duration-300" role="dialog" aria-modal="true" aria-label="Rasm prevyusi">
-        <div class="absolute top-3 left-3 right-3 sm:top-5 sm:left-5 sm:right-5 flex justify-between items-center z-20 px-1 sm:px-2">
-            <div class="text-white/90 text-xs sm:text-sm font-medium bg-black/40 px-3 py-1.5 rounded-md backdrop-blur hidden sm:block border border-white/10">
-                <span id="zoom-level-text">100%</span> | G'ildirak/pinch orqali kattalashtiring
-            </div>
-            <div class="text-white/90 text-xs font-medium bg-black/40 px-3 py-1.5 rounded-md backdrop-blur sm:hidden border border-white/10">
-                <span id="zoom-level-text-mobile">100%</span>
-            </div>
-            <div class="flex items-center gap-1 sm:gap-1.5 bg-slate-800 text-white p-1 rounded-lg border border-slate-700 shadow-xl">
-                <button onclick="changeZoom(0.25)" class="touch-target w-9 h-9 rounded-md hover:bg-slate-700 active:bg-slate-600 flex items-center justify-center text-sm transition-colors" title="Kattalashtirish (+)">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                </button>
-                <button onclick="changeZoom(-0.25)" class="touch-target w-9 h-9 rounded-md hover:bg-slate-700 active:bg-slate-600 flex items-center justify-center text-sm transition-colors" title="Kichiklashtirish (-)">
-                    <i class="fa-solid fa-minus" aria-hidden="true"></i>
-                </button>
-                <button onclick="resetZoom()" class="touch-target w-9 h-9 rounded-md hover:bg-slate-700 active:bg-slate-600 flex items-center justify-center text-sm transition-colors" title="Dastlabki holat">
-                    <i class="fa-solid fa-compress" aria-hidden="true"></i>
-                </button>
-                <div class="w-px h-5 bg-slate-600 mx-1"></div>
-                <button onclick="closeImageModal()" class="touch-target w-9 h-9 rounded-md hover:bg-red-500 active:bg-red-600 flex items-center justify-center text-white text-sm transition-colors" title="Yopish (ESC)">
-                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-                </button>
-            </div>
-        </div>
+<div id="image-modal" class="fixed inset-0 bg-slate-900/95 z-50 hidden flex items-center justify-center p-4 overflow-hidden" role="dialog" aria-modal="true" aria-label="Image preview">
+  <div class="absolute top-3 right-3 z-20 flex items-center gap-1 bg-slate-800 text-white p-1 rounded-lg">
+    <span id="zoom-text" class="text-xs px-2">100%</span>
+    <button onclick="changeZoom(0.25)" class="tool touch-target" aria-label="Zoom in"><i class="fa-solid fa-plus"></i></button>
+    <button onclick="changeZoom(-0.25)" class="tool touch-target" aria-label="Zoom out"><i class="fa-solid fa-minus"></i></button>
+    <button onclick="resetZoom()" class="tool touch-target" aria-label="Original size"><i class="fa-solid fa-compress"></i></button>
+    <button onclick="closeImageModal()" class="tool touch-target" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div id="modal-img-wrapper" class="relative inline-block leading-none">
+    <img id="modal-img" alt="Preview" draggable="false" class="max-w-[92vw] max-h-[80vh] rounded-lg">
+    <div id="modal-box-overlay"></div>
+  </div>
+</div>
 
-        <div class="w-full h-full flex items-center justify-center p-4 sm:p-6 overflow-hidden" onclick="handleModalBackdropClick(event)">
-            <div id="modal-img-wrapper" class="relative max-w-full max-h-full transition-transform duration-75">
-                <img id="modal-img" src="" alt="Prevyu" class="max-w-[92vw] max-h-[80vh] sm:max-w-[90vw] sm:max-h-[85vh] object-contain rounded-lg shadow-2xl pointer-events-auto border border-white/10" />
-                <div id="modal-box-overlay"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 sm:left-auto sm:right-6 sm:-translate-x-0 bg-slate-900 text-white px-5 py-3.5 rounded-lg shadow-xl transform translate-y-24 opacity-0 transition-all duration-300 flex items-center gap-3 z-50 min-w-[200px]" role="status">
-        <i class="fa-solid fa-circle-check text-emerald-400 text-lg" aria-hidden="true"></i>
-        <span id="toast-msg" class="font-medium text-sm">Nusxalandi</span>
-    </div>
+<div id="toast" class="fixed bottom-6 right-6 bg-slate-900 text-white px-5 py-3 rounded-lg text-sm translate-y-24 opacity-0 transition-all z-50 pointer-events-none" role="status"></div>
 
 <script>
-    // ====== SOZLAMALAR ======
-    const WORKER_URL = "https://avtoraqam-aniqlovchi-si-api.jafaras.uz";
-    const APP_SECRET = "asammidamminahehewokawokahehe"; 
+const WORKER_URL = 'https://avtoraqam-aniqlovchi-si-api.jafaras.uz';
+const MAX_FILE_BYTES = 8 * 1024 * 1024;
+const MAX_DIMENSION = 1600;
+const CONCURRENCY = 3;
+const REGIONS = {
+  '01': 'Tashkent city', '10': 'Tashkent region', '20': 'Sirdaryo', '25': 'Jizzakh', '30': 'Samarkand',
+  '40': 'Fergana', '50': 'Namangan', '60': 'Andijan', '70': 'Qashqadaryo', '75': 'Surxondaryo',
+  '80': 'Bukhara', '85': 'Navoiy', '90': 'Xorazm', '95': 'Karakalpakstan'
+};
+const $ = (id) => document.getElementById(id);
 
-    const MAX_FILE_BYTES = 8 * 1024 * 1024; // 8 MB
-    const MAX_UPLOAD_DIMENSION = 1600; // px
-    const CONCURRENCY_LIMIT = 3;
+let items = [];
+let nextId = 1;
+let active = 0;
+const queue = [];
 
-    const uploadInput = document.getElementById('image-upload');
-    const dashboard = document.getElementById('dashboard');
-    const carsGrid = document.getElementById('cars-grid');
-    const statsCounter = document.getElementById('stats-counter');
-    const uploadError = document.getElementById('upload-error');
+const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g,
+  (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-    const validUzRegions = ['01', '10', '20', '25', '30', '40', '50', '60', '70', '75', '80', '85', '90', '95'];
+const isPending = (item) => item.status === 'queued' || item.status === 'processing';
 
-    let scanResults = [];
-
-    function escapeHtml(str) {
-        const div = document.createElement('div');
-        div.textContent = String(str ?? '');
-        return div.innerHTML;
-    }
-
-    // Flag SVG generation API (FlagCDN)
-    function getCountryFlag(code) {
-        if (!code || String(code).toUpperCase().trim() === 'INT') {
-            return '<i class="fa-solid fa-globe text-slate-400 text-xl"></i>';
-        }
-        const clean = String(code).toLowerCase().trim();
-        // SVG flag rendering with fallback
-        return `<img src="https://flagcdn.com/${clean}.svg" class="w-8 h-5 sm:w-10 sm:h-6 object-cover rounded-[2px] shadow-sm border border-slate-200 bg-slate-100" alt="${code.toUpperCase()}" onerror="this.outerHTML='<i class=\\'fa-solid fa-flag text-slate-400 text-xl\\'></i>'">`;
-    }
-
-    // ---------- Fayllarni yuklash ----------
-    // ---------- Fayllarni yuklash (tanlash / paste / drop) ----------
-const dropzone = document.getElementById('dropzone');
-
-function isSupportedImage(file) {
-    // Ba'zi brauzerlar HEIC uchun bo'sh type beradi, shuning uchun kengaytmani ham tekshiramiz
-    const okType = ['image/png', 'image/jpeg', 'image/webp', 'image/heic', 'image/heif'].includes(file.type);
-    const okExt = /\.(png|jpe?g|webp|heic|heif)$/i.test(file.name || '');
-    return okType || okExt;
+function showError(text) {
+  $('upload-error').textContent = text;
+  $('upload-error').classList.toggle('hidden', !text);
 }
 
-async function handleFiles(files) {
-    files = Array.from(files || []);
-    if (files.length === 0) return;
-
-    uploadError.classList.add('hidden');
-
-    const validFiles = [];
-    const rejected = [];
-    for (const file of files) {
-        if (!isSupportedImage(file)) {
-            rejected.push(`${file.name || 'rasm'} (noto'g'ri format)`);
-            continue;
-        }
-        if (file.size > MAX_FILE_BYTES) {
-            rejected.push(`${file.name || 'rasm'} (hajmi 8MB dan katta)`);
-            continue;
-        }
-        validFiles.push(file);
-    }
-
-    if (rejected.length) {
-        uploadError.textContent = `Ba'zi fayllar yuklanmadi: ${rejected.join(', ')}`;
-        uploadError.classList.remove('hidden');
-    }
-    if (validFiles.length === 0) return;
-
-    dashboard.classList.remove('hidden');
-
-    const jobs = [];
-    for (const file of validFiles) {
-        try {
-            const previewUrl = await fileToDataURL(file);
-            const resized = await resizeImageForUpload(file, MAX_UPLOAD_DIMENSION);
-
-            const itemIndex = scanResults.length;
-            scanResults.push({
-                file: file.name || 'clipboard-image.png',
-                image: previewUrl,
-                status: 'queued',
-                plate: '---',
-                rawPlate: '---',
-                country: 'Aniqlanmoqda...',
-                countryCode: 'UZ',
-                type: '-',
-                region: '-',
-                box_2d: null
-            });
-            jobs.push({ index: itemIndex, base64: resized.base64, mimeType: resized.mimeType });
-        } catch (err) {
-            console.error(err);
-            rejected.push(`${file.name || 'rasm'} (o'qib bo'lmadi)`);
-            uploadError.textContent = `Ba'zi fayllar yuklanmadi: ${rejected.join(', ')}`;
-            uploadError.classList.remove('hidden');
-        }
-    }
-
-    if (jobs.length === 0) return;
-    renderResults();
-    runWithConcurrencyLimit(jobs, CONCURRENCY_LIMIT, (job) => processImageWithAI(job.base64, job.mimeType, job.index));
+/* ---------- Upload ---------- */
+// Декодирует файл один раз: та же сжатая копия идёт и в превью, и на сервер
+function prepareImage(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const scale = Math.min(1, MAX_DIMENSION / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      resolve({ image: canvas.toDataURL('image/jpeg', 0.85), width: canvas.width, height: canvas.height });
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Decode failed')); };
+    img.src = url;
+  });
 }
 
-// 1) Oddiy tanlash
-uploadInput.addEventListener('change', async (e) => {
-    const files = Array.from(e.target.files);
-    uploadInput.value = '';          // avval nusxa olamiz, keyin tozalaymiz
-    await handleFiles(files);
+async function handleFiles(fileList) {
+  const rejected = [];
+  showError('');
+  for (const file of Array.from(fileList || [])) {
+    const name = file.name || 'image';
+    if (!/^image\/(png|jpeg|webp|heic|heif)$/.test(file.type) && !/\.(png|jpe?g|webp|heic|heif)$/i.test(name)) {
+      rejected.push(`${name} (unsupported format)`);
+    } else if (file.size > MAX_FILE_BYTES) {
+      rejected.push(`${name} (larger than 8MB)`);
+    } else {
+      try {
+        const item = { id: nextId++, file: name, ...(await prepareImage(file)), status: 'queued', plate: '---', raw: '---', country: 'Detecting...', code: '', type: '-', region: '-', box: null, uz: null };
+        items.push(item);
+        queue.push(item);
+        render();
+        pump();
+      } catch {
+        rejected.push(`${name} (could not be read)`);
+      }
+    }
+  }
+  if (rejected.length) showError(`Some files were not uploaded: ${rejected.join(', ')}`);
+}
+
+// Общая очередь: не больше CONCURRENCY запросов, сколько бы раз ни добавляли файлы
+function pump() {
+  while (active < CONCURRENCY && queue.length) {
+    const item = queue.shift();
+    if (!items.includes(item)) continue;
+    active++;
+    item.status = 'processing';
+    render();
+    recognize(item).finally(() => { active--; render(); pump(); });
+  }
+}
+
+/* ---------- Recognition ---------- */
+async function recognize(item) {
+  try {
+    const response = await fetch(WORKER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ imageBase64: item.image.split(',')[1], mimeType: 'image/jpeg', lang: document.documentElement.lang }),
+      signal: AbortSignal.timeout(60000)
+    });
+    const result = await response.json().catch(() => null);
+    if (!response.ok) throw new Error(result?.error?.message || result?.error || `HTTP ${response.status}`);
+
+    const text = result?.steps?.find((s) => s.type === 'model_output')?.content?.find((c) => c.type === 'text')?.text;
+    if (result?.status !== 'completed' || !text) throw new Error('Could not get a response');
+    const ai = JSON.parse(text.replace(/^\s*```(?:json)?|```\s*$/g, ''));
+
+    if (ai.isIndia) {
+      Object.assign(item, { status: 'india', plate: 'Indian plate', country: 'India', code: 'IN' });
+    } else if (ai.found && ai.plateText) {
+      const code = String(ai.countryCode || '').toUpperCase();
+      const uz = code === 'UZ' ? parseUzPlate(ai.plateText) : null;
+      Object.assign(item, {
+        status: 'success',
+        plate: uz ? uz.formatted : String(ai.formattedPlate || ai.plateText),
+        raw: ai.plateText,
+        country: ai.country || 'Unknown',
+        code: /^[A-Z]{2}$/.test(code) ? code : '',
+        type: ai.vehicleType || '-',
+        region: uz ? uz.region : (ai.region || 'Unknown'),
+        box: ai.box_2d,
+        uz
+      });
+    } else {
+      Object.assign(item, { status: 'notfound', plate: 'Plate not found', country: 'Unknown' });
+    }
+  } catch (error) {
+    console.error(error);
+    const message = error.name === 'TimeoutError' ? 'The request timed out' : error.message;
+    Object.assign(item, { status: 'error', plate: message || 'Connection error', country: 'Unknown' });
+  }
+}
+
+function parseUzPlate(rawText) {
+  let clean = String(rawText).toUpperCase().replace(/[^A-Z0-9]/g, '');
+  clean = clean.slice(0, 2).replace(/O/g, '0').replace(/I/g, '1') + clean.slice(2);
+  const match = clean.match(/^(\d{2})([A-Z])(\d{3})([A-Z]{2})$/) || clean.match(/^(\d{2})(\d{3})([A-Z]{3})$/);
+  if (!match || !REGIONS[match[1]]) return null;
+  const [, code, ...parts] = match;
+  return { code, number: parts.join(' '), formatted: `${code} ${parts.join(' ')}`, region: `${code} - ${REGIONS[code]}` };
+}
+
+/* ---------- Rendering ---------- */
+// box = [ymin, xmin, ymax, xmax] по шкале 0..1000
+function boxHtml(item) {
+  const box = item.box;
+  if (!Array.isArray(box) || box.length !== 4 || !box.every(Number.isFinite)) return '';
+  const [y1, x1, y2, x2] = box.map((v) => Math.min(1000, Math.max(0, v)) / 10);
+  return `<div class="absolute border-2 border-emerald-400 bg-emerald-400/20 rounded pointer-events-none" style="top:${y1}%;left:${x1}%;height:${Math.max(2, y2 - y1)}%;width:${Math.max(2, x2 - x1)}%">
+    <span class="absolute -top-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] leading-none font-bold px-2 py-1 rounded whitespace-nowrap">${escapeHtml(item.plate)}</span></div>`;
+}
+
+const flag = (code, cls) => code
+  ? `<img src="https://flagcdn.com/${code.toLowerCase()}.svg" class="${cls}" alt="${code}" onerror="this.style.display='none'">`
+  : '<i class="fa-solid fa-globe text-slate-400"></i>';
+
+function badge(status) {
+  const [style, label] = {
+    queued: ['bg-slate-100 text-slate-700', 'In line...'],
+    processing: ['bg-slate-100 text-slate-700', '<span class="loader"></span> Analyzing...'],
+    success: ['bg-emerald-50 text-emerald-700', 'Detected'],
+    india: ['bg-amber-50 text-amber-700', 'India (restricted)'],
+    notfound: ['bg-slate-100 text-slate-600', 'Not found'],
+    error: ['bg-red-50 text-red-600', 'Error']
+  }[status];
+  return `<span class="px-3 py-1 rounded-md text-xs font-semibold ${style}">${label}</span>`;
+}
+
+function informer(item) {
+  if (isPending(item)) return '<span class="loader"></span>';
+  if (item.status !== 'success') return `<span class="font-mono font-bold text-sm text-slate-500">${escapeHtml(item.plate)}</span>`;
+  if (item.uz) {
+    return `<div class="plate"><div class="plate-region">${item.uz.code}</div><div class="plate-number">${item.uz.number}</div>
+      <div class="plate-side"><svg class="w-5 h-3" viewBox="0 0 50 25" aria-hidden="true"><path fill="#0099b5" d="M0 0h50v8H0z"/><path fill="#ce1126" d="M0 8h50v9H0z"/><path fill="#fff" d="M0 9h50v7H0z"/><path fill="#1eb53a" d="M0 17h50v8H0z"/><circle fill="#fff" cx="7" cy="4" r="2.5"/><circle fill="#0099b5" cx="8.3" cy="4" r="2"/></svg>UZ</div></div>`;
+  }
+  return `<div class="plate"><div class="plate-side pr-2 border-r border-slate-400">${flag(item.code, 'w-6 h-3.5 object-cover')}${item.code || 'INT'}</div><div class="plate-number">${escapeHtml(item.plate)}</div></div>`;
+}
+
+const detail = (label, value) => `<div class="p-3 rounded-lg border border-slate-200"><span class="block text-xs text-slate-400 font-semibold">${label}</span><span class="block font-medium truncate mt-1" title="${escapeHtml(value)}">${escapeHtml(value || '-')}</span></div>`;
+
+function cardHtml(item) {
+  // рамка позиционируется относительно самого фото, а не блока 4:3
+  const fit = item.width / item.height >= 4 / 3 ? 'width:100%' : 'height:100%';
+  const info = item.status === 'india'
+    ? '<p class="p-4 bg-amber-50 border border-amber-200 rounded-lg text-amber-900 text-sm">Indian plates are not supported. Plates from all other countries are recognized.</p>'
+    : `<div class="p-5 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-center min-h-[80px]">${informer(item)}</div>
+       <div class="grid grid-cols-2 gap-3 text-sm">${detail('Country', item.country)}${detail('Vehicle type', item.type)}${detail('Region', item.region)}${detail('Raw text', item.raw)}</div>`;
+  return `<article class="card overflow-hidden">
+    <div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center gap-3">
+      ${flag(item.code, 'w-9 h-6 object-cover rounded-sm')}
+      <div class="min-w-0 flex-1"><h3 class="font-semibold truncate">${escapeHtml(item.country)}</h3><p class="text-xs text-slate-500 truncate">${escapeHtml(item.file)}</p></div>
+      ${badge(item.status)}
+      <button onclick="removeCard(${item.id})" class="w-8 h-8 shrink-0 rounded-md border border-slate-200 bg-white text-slate-400 hover:text-red-500" aria-label="Remove"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="p-4 grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="w-full aspect-[4/3] bg-slate-900 rounded-lg overflow-hidden flex items-center justify-center">
+        <div class="relative cursor-zoom-in" style="aspect-ratio:${item.width}/${item.height};${fit}" onclick="openImageModal(${item.id})">
+          <img src="${item.image}" class="w-full h-full" alt="${escapeHtml(item.file)}">${boxHtml(item)}
+        </div>
+      </div>
+      <div class="flex flex-col justify-between gap-4 min-w-0">${info}
+        <button onclick="copyPlate(${item.id})" ${item.status === 'success' ? '' : 'disabled'} class="w-full py-2.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-sm font-semibold disabled:bg-slate-100 disabled:text-slate-400"><i class="fa-regular fa-copy mr-2"></i>Copy plate number</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function render() {
+  $('dashboard').classList.toggle('hidden', items.length === 0);
+  $('cars-grid').innerHTML = items.map(cardHtml).join('');
+  $('stats-counter').textContent = `${items.filter((i) => !isPending(i)).length} of ${items.length} images analyzed`;
+}
+
+function removeCard(id) { items = items.filter((i) => i.id !== id); render(); }
+function clearAll() { items = []; queue.length = 0; showError(''); render(); }
+
+/* ---------- Modal zoom ---------- */
+const modal = $('image-modal');
+const wrapper = $('modal-img-wrapper');
+let zoom = 1, x = 0, y = 0, drag = null, pinch = null;
+
+function updateTransform() {
+  wrapper.style.transform = `translate(${x}px,${y}px) scale(${zoom})`;
+  $('zoom-text').textContent = `${Math.round(zoom * 100)}%`;
+}
+function changeZoom(delta) {
+  zoom = Math.min(4, Math.max(0.5, zoom + delta));
+  if (zoom <= 1) x = y = 0;
+  updateTransform();
+}
+function resetZoom() { zoom = 1; x = y = 0; updateTransform(); }
+
+function openImageModal(id) {
+  const item = items.find((i) => i.id === id);
+  if (!item) return;
+  $('modal-img').src = item.image;
+  $('modal-box-overlay').innerHTML = boxHtml(item);
+  resetZoom();
+  modal.classList.remove('hidden');
+}
+function closeImageModal() { modal.classList.add('hidden'); drag = pinch = null; }
+
+modal.addEventListener('click', (e) => { if (e.target === modal) closeImageModal(); });
+modal.addEventListener('wheel', (e) => { e.preventDefault(); changeZoom(e.deltaY < 0 ? 0.2 : -0.2); }, { passive: false });
+
+// Pointer Events: мышь, перо и палец в одном обработчике
+const pointers = new Map();
+const distance = () => { const [a, b] = [...pointers.values()]; return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); };
+
+wrapper.addEventListener('pointerdown', (e) => {
+  wrapper.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, e);
+  if (pointers.size === 2) { pinch = distance(); drag = null; }
+  else if (zoom > 1) drag = { x: e.clientX - x, y: e.clientY - y };
 });
+wrapper.addEventListener('pointermove', (e) => {
+  if (!pointers.has(e.pointerId)) return;
+  pointers.set(e.pointerId, e);
+  if (pointers.size === 2 && pinch) {
+    const now = distance();
+    changeZoom((now - pinch) / 200);
+    pinch = now;
+  } else if (drag) {
+    x = e.clientX - drag.x;
+    y = e.clientY - drag.y;
+    updateTransform();
+  }
+});
+for (const type of ['pointerup', 'pointercancel']) {
+  wrapper.addEventListener(type, (e) => { pointers.delete(e.pointerId); drag = pinch = null; });
+}
 
-// 2) Ctrl/Cmd + V
+/* ---------- Events ---------- */
+$('image-upload').addEventListener('change', (e) => {
+  const files = Array.from(e.target.files);
+  e.target.value = '';
+  handleFiles(files);
+});
 document.addEventListener('paste', (e) => {
-    const items = e.clipboardData?.items;
-    if (!items) return;
-    const files = [];
-    for (const item of items) {
-        if (item.kind === 'file' && item.type.startsWith('image/')) {
-            const f = item.getAsFile();
-            if (f) files.push(f);
-        }
-    }
-    if (files.length) {
-        e.preventDefault();
-        handleFiles(files);
-        showToast(`${files.length} ta rasm qo'shildi`);
-    }
+  const files = Array.from(e.clipboardData?.files || []).filter((f) => f.type.startsWith('image/'));
+  if (!files.length) return;
+  e.preventDefault();
+  handleFiles(files);
 });
 
-// 3) Drag & Drop (butun sahifaga tashlash mumkin)
 let dragDepth = 0;
-const dragOnClasses = ['border-slate-700', 'bg-slate-100'];
-
-function hasFiles(e) {
-    return Array.from(e.dataTransfer?.types || []).includes('Files');
-}
-
-window.addEventListener('dragenter', (e) => {
-    if (!hasFiles(e)) return;
+const highlight = (on) => ['border-slate-700', 'bg-slate-100'].forEach((c) => $('dropzone').classList.toggle(c, on));
+for (const type of ['dragenter', 'dragover', 'dragleave', 'drop']) {
+  window.addEventListener(type, (e) => {
+    if (!e.dataTransfer?.types.includes('Files')) return;
     e.preventDefault();
-    dragDepth++;
-    dropzone.classList.add(...dragOnClasses);
-});
-window.addEventListener('dragover', (e) => {
-    if (!hasFiles(e)) return;
-    e.preventDefault();                       // kerak, aks holda drop ishlamaydi
-    e.dataTransfer.dropEffect = 'copy';
-});
-window.addEventListener('dragleave', (e) => {
-    if (!hasFiles(e)) return;
-    dragDepth = Math.max(0, dragDepth - 1);
-    if (dragDepth === 0) dropzone.classList.remove(...dragOnClasses);
-});
-window.addEventListener('drop', (e) => {
-    if (!hasFiles(e)) return;
-    e.preventDefault();                       // brauzer rasmni alohida ochib yubormasin
-    dragDepth = 0;
-    dropzone.classList.remove(...dragOnClasses);
-    handleFiles(e.dataTransfer.files);
-});
-
-    function fileToDataURL(file) {
-        return new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = (e) => resolve(e.target.result);
-            reader.onerror = () => reject(new Error('Faylni o\'qib bo\'lmadi'));
-            reader.readAsDataURL(file);
-        });
-    }
-
-    function resizeImageForUpload(file, maxDimension) {
-        return new Promise((resolve, reject) => {
-            const img = new Image();
-            const url = URL.createObjectURL(file);
-            img.onload = () => {
-                let { width, height } = img;
-                if (width > maxDimension || height > maxDimension) {
-                    const scale = maxDimension / Math.max(width, height);
-                    width = Math.round(width * scale);
-                    height = Math.round(height * scale);
-                }
-                const canvas = document.createElement('canvas');
-                canvas.width = width;
-                canvas.height = height;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0, width, height);
-                URL.revokeObjectURL(url);
-
-                const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
-                resolve({
-                    base64: dataUrl.split(',')[1],
-                    mimeType: 'image/jpeg',
-                });
-            };
-            img.onerror = () => {
-                URL.revokeObjectURL(url);
-                reject(new Error('Rasmni qayta ishlab bo\'lmadi'));
-            };
-            img.src = url;
-        });
-    }
-
-    async function runWithConcurrencyLimit(items, limit, worker) {
-        let cursor = 0;
-        const runners = new Array(Math.min(limit, items.length)).fill(null).map(async () => {
-            while (cursor < items.length) {
-                const item = items[cursor++];
-                scanResults[item.index].status = 'processing';
-                renderResults();
-                await worker(item);
-            }
-        });
-        await Promise.all(runners);
-    }
-
-    // ---------- SI orqali raqam va Bounding Box aniqlash ----------
-    async function processImageWithAI(base64Data, mimeType, index) {
-        try {
-            const headers = { 'Content-Type': 'application/json' };
-            if (APP_SECRET) headers['X-App-Secret'] = APP_SECRET;
-
-            const response = await fetch(WORKER_URL, {
-                method: 'POST',
-                headers,
-                body: JSON.stringify({ imageBase64: base64Data, mimeType }),
-            });
-
-            const result = await response.json().catch(() => null);
-
-            if (!response.ok) {
-                let msg = `HTTP ${response.status}`;
-                if (typeof result?.error === 'string') msg = result.error;
-                else if (result?.error?.message) msg = result.error.message;
-                throw new Error(msg);
-            }
-
-            if (result?.status === 'completed' && Array.isArray(result.steps)) {
-                const modelStep = result.steps.find(s => s.type === 'model_output');
-                const textBlock = modelStep?.content?.find(c => c.type === 'text');
-
-                if (textBlock?.text) {
-                    const aiData = JSON.parse(textBlock.text);
-
-                    // Hindiston raqamlari rad etiladi
-                    if (aiData.isIndia) {
-                        scanResults[index] = {
-                            ...scanResults[index],
-                            status: 'india_rejected',
-                            plate: 'Hindiston raqami',
-                            country: 'Hindiston',
-                            countryCode: 'IN',
-                            type: 'Hindiston avtomobili',
-                            region: 'Hindiston',
-                            box_2d: null
-                        };
-                    } else if (aiData.found && aiData.plateText) {
-                        let parsedUz = null;
-                        if ((aiData.countryCode || '').toUpperCase() === 'UZ') {
-                            parsedUz = parseUzbekPlate(aiData.plateText);
-                        }
-
-                        scanResults[index] = {
-                            ...scanResults[index],
-                            status: 'success',
-                            plate: parsedUz && parsedUz.valid ? parsedUz.formatted : (aiData.formattedPlate || aiData.plateText),
-                            rawPlate: aiData.plateText,
-                            country: aiData.country || 'O\'zbekiston',
-                            countryCode: (aiData.countryCode || 'UZ').toUpperCase(),
-                            type: aiData.vehicleType || 'Yengil avtomobil',
-                            region: parsedUz && parsedUz.valid ? parsedUz.region : (aiData.region || 'Noma\'lum'),
-                            parsedUz: parsedUz,
-                            box_2d: Array.isArray(aiData.box_2d) && aiData.box_2d.length === 4 ? aiData.box_2d : null,
-                        };
-                    } else {
-                        scanResults[index].status = 'notfound';
-                        scanResults[index].plate = 'Raqam topilmadi';
-                        scanResults[index].country = 'Noma\'lum';
-                    }
-                } else {
-                    scanResults[index].status = 'error';
-                    scanResults[index].plate = 'Javob olina olmadi';
-                }
-            } else {
-                scanResults[index].status = 'error';
-                scanResults[index].plate = result?.errors?.[0]?.message || 'Server xatoligi';
-            }
-        } catch (error) {
-            console.error('ALPR Engine Error:', error);
-            scanResults[index].status = 'error';
-            scanResults[index].plate = error.message || 'Aloqada xatolik yuz berdi';
-        }
-
-        renderResults();
-    }
-
-    function parseUzbekPlate(rawText) {
-        let clean = String(rawText).toUpperCase().replace(/[^A-Z0-9]/g, '');
-
-        if (clean.length >= 2) {
-            let start = clean.substring(0, 2).replace(/O/g, '0').replace(/I/g, '1');
-            clean = start + clean.substring(2);
-        }
-
-        let result = {
-            valid: false,
-            type: 'Nomalum',
-            formatted: clean || 'XATOLIK',
-            region: 'Nomalum',
-            regionCode: '01',
-            numberPart: clean,
-        };
-
-        if (!clean || clean.length < 8) return result;
-
-        const physRegex = /^([0-9]{2})([A-HJ-Z])([0-9]{3})([A-HJ-Z]{2})$/;
-        const legalRegex = /^([0-9]{2})([0-9]{3})([A-HJ-Z]{3})$/;
-
-        if (physRegex.test(clean)) {
-            const match = clean.match(physRegex);
-            const reg = match[1];
-            if (validUzRegions.includes(reg)) {
-                result.valid = true;
-                result.type = 'Jis. shaxs';
-                result.region = getUzRegionName(reg);
-                result.regionCode = match[1];
-                result.numberPart = `${match[2]} ${match[3]} ${match[4]}`;
-                result.formatted = `${match[1]} ${match[2]} ${match[3]} ${match[4]}`;
-            }
-        } else if (legalRegex.test(clean)) {
-            const match = clean.match(legalRegex);
-            const reg = match[1];
-            if (validUzRegions.includes(reg)) {
-                result.valid = true;
-                result.type = 'Yur. shaxs';
-                result.region = getUzRegionName(reg);
-                result.regionCode = match[1];
-                result.numberPart = `${match[2]} ${match[3]}`;
-                result.formatted = `${match[1]} ${match[2]} ${match[3]}`;
-            }
-        }
-
-        return result;
-    }
-
-    function getUzRegionName(code) {
-        const map = {
-            '01': 'Toshkent shahri', '10': 'Toshkent viloyati', '20': 'Sirdaryo',
-            '25': 'Jizzax', '30': 'Samarqand', '40': 'Farg\'ona',
-            '50': 'Namangan', '60': 'Andijon', '70': 'Qashqadaryo',
-            '75': 'Surxondaryo', '80': 'Buxoro', '85': 'Navoiy',
-            '90': 'Xorazm', '95': 'Qoraqalpog\'iston',
-        };
-        return `${code} - ${map[code] || 'Viloyat'}`;
-    }
-
-    // Bounding box koordinatalarini foizga aylantirish (0..1000 shkaladan 0..100% ga)
-    function getBoxPercent(box) {
-        if (!Array.isArray(box) || box.length !== 4) return null;
-        let [ymin, xmin, ymax, xmax] = box;
-
-        if (ymax <= 1 && xmax <= 1) {
-            ymin *= 1000; xmin *= 1000; ymax *= 1000; xmax *= 1000;
-        } else if (ymax <= 100 && xmax <= 100 && ymax > 1) {
-            ymin *= 10; xmin *= 10; ymax *= 10; xmax *= 10;
-        }
-
-        const top = ymin / 10;
-        const left = xmin / 10;
-        const height = Math.max(2, (ymax - ymin) / 10);
-        const width = Math.max(2, (xmax - xmin) / 10);
-
-        return { top, left, height, width };
-    }
-
-    function renderBoundingBoxHTML(box, label = '') {
-        const coords = getBoxPercent(box);
-        if (!coords) return '';
-
-        return `
-            <div class="absolute border-2 border-emerald-400 bg-emerald-400/20 shadow-[0_0_15px_rgba(52,211,153,0.3)] rounded transition-all duration-300 pointer-events-none z-10"
-                 style="top: ${coords.top}%; left: ${coords.left}%; height: ${coords.height}%; width: ${coords.width}%;">
-                <!-- HUD burchaklar -->
-                <div class="absolute -top-1 -left-1 w-2 h-2 border-t-2 border-l-2 border-emerald-500"></div>
-                <div class="absolute -top-1 -right-1 w-2 h-2 border-t-2 border-r-2 border-emerald-500"></div>
-                <div class="absolute -bottom-1 -left-1 w-2 h-2 border-b-2 border-l-2 border-emerald-500"></div>
-                <div class="absolute -bottom-1 -right-1 w-2 h-2 border-b-2 border-r-2 border-emerald-500"></div>
-                
-                ${label ? `
-                    <div class="absolute -top-7 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-bold px-2.5 py-1 rounded shadow-md whitespace-nowrap flex items-center gap-1.5 border border-slate-700">
-                        <i class="fa-solid fa-crosshairs text-[9px] text-emerald-400"></i>
-                        <span class="tracking-wider uppercase">${escapeHtml(label)}</span>
-                    </div>
-                ` : ''}
-            </div>
-        `;
-    }
-
-    function getStatusBadge(item) {
-        if (item.status === 'processing' || item.status === 'queued') {
-            const label = item.status === 'queued' ? 'Navbatda...' : 'SI Tahlil etmoqda...';
-            return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200"><span class="loader"></span> ${label}</span>`;
-        }
-        if (item.status === 'success') {
-            return `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"><i class="fa-solid fa-circle-check"></i> Aniqlandi</span>`;
-        }
-        if (item.status === 'india_rejected') {
-            return `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200"><i class="fa-solid fa-ban"></i> Hindiston (Cheklangan)</span>`;
-        }
-        if (item.status === 'notfound') {
-            return `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-md text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200"><i class="fa-solid fa-circle-question"></i> Topilmadi</span>`;
-        }
-        return `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-md text-xs font-semibold bg-red-50 text-red-600 border border-red-200"><i class="fa-solid fa-triangle-exclamation"></i> Xatolik</span>`;
-    }
-
-    function renderInformer(item) {
-        if (item.status === 'processing' || item.status === 'queued') {
-            return `<span class="text-xs text-slate-500 font-medium flex items-center gap-2"><span class="loader"></span> Aniqlanmoqda...</span>`;
-        }
-
-        if (item.status === 'india_rejected') {
-            return `<span class="text-xs font-medium text-amber-800 bg-amber-100 px-4 py-2 rounded-md border border-amber-300">⚠️ Hindiston raqamlari qo'llab-quvvatlanmaydi</span>`;
-        }
-
-        if (item.status === 'error' || item.status === 'notfound') {
-            return `<span class="text-xs font-mono font-bold text-slate-500 bg-slate-100 px-4 py-2 rounded-md border border-slate-200">${escapeHtml(item.plate)}</span>`;
-        }
-
-        // Agar O'zbekiston raqami bo'lsa (Keep precise custom SVG for the UZ plate graphic):
-        if (item.countryCode === 'UZ' && item.parsedUz && item.parsedUz.valid) {
-            const regionCode = escapeHtml(item.parsedUz.regionCode || '01');
-            const numberPart = escapeHtml(item.parsedUz.numberPart || 'A 123 AA');
-
-            return `
-                <div class="uz-plate-informer">
-                    <div class="uz-plate-region">${regionCode}</div>
-                    <div class="uz-plate-number">${numberPart}</div>
-                    <div class="uz-plate-flag-box">
-                        <svg class="w-5 h-3 rounded-[1px] shadow-sm border border-slate-200" viewBox="0 0 50 25" aria-hidden="true">
-                            <rect width="50" height="8" fill="#0099b5"/>
-                            <rect y="8" width="50" height="1" fill="#ce1126"/>
-                            <rect y="9" width="50" height="7" fill="#ffffff"/>
-                            <rect y="16" width="50" height="1" fill="#ce1126"/>
-                            <rect y="17" width="50" height="8" fill="#1eb53a"/>
-                            <circle cx="7" cy="4" r="2.5" fill="#ffffff"/>
-                            <circle cx="8.3" cy="4" r="2" fill="#0099b5"/>
-                            <circle cx="13" cy="2" r="0.6" fill="#ffffff"/>
-                            <circle cx="15" cy="2" r="0.6" fill="#ffffff"/>
-                            <circle cx="17" cy="2" r="0.6" fill="#ffffff"/>
-                        </svg>
-                        <span class="uz-plate-uz">UZ</span>
-                    </div>
-                </div>
-            `;
-        }
-
-        const intlFlagUrl = item.countryCode ? `https://flagcdn.com/${item.countryCode.toLowerCase()}.svg` : '';
-        const imgTag = intlFlagUrl 
-            ? `<img src="${intlFlagUrl}" class="w-6 h-auto max-h-[14px] border border-slate-300 rounded-[1px] shadow-sm mb-1 object-cover" onerror="this.style.display='none'">` 
-            : '';
-
-        // Boshqa barcha xalqaro mamlakatlar uchun informer:
-        return `
-            <div class="intl-plate-informer">
-                <div class="intl-plate-flag">
-                    ${imgTag}
-                    <span class="intl-plate-code">${escapeHtml(item.countryCode || 'INT')}</span>
-                </div>
-                <div class="intl-plate-number">${escapeHtml(item.plate)}</div>
-            </div>
-        `;
-    }
-
-    // ---------- Katta kartalar (Oynalar) rendering ----------
-    function renderResults() {
-        const htmlCards = [];
-
-        scanResults.forEach((item, index) => {
-            const canCopy = item.status === 'success';
-
-            htmlCards.push(`
-                <div class="bg-white rounded-xl border border-slate-200 shadow-sm transition-shadow overflow-hidden flex flex-col group">
-                    <!-- Karta Sarlavhasi / Oyna tepasi -->
-                    <div class="p-4 sm:px-5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-3.5 min-w-0">
-                            <div class="shrink-0 flex items-center justify-center">
-                                ${getCountryFlag(item.countryCode)}
-                            </div>
-                            <div class="min-w-0">
-                                <h3 class="font-semibold text-slate-900 text-sm sm:text-base truncate tracking-tight">${escapeHtml(item.country || 'Avtotransport')}</h3>
-                                <p class="text-[11px] sm:text-xs text-slate-500 font-medium truncate mt-0.5">${escapeHtml(item.file)}</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-2.5 shrink-0">
-                            ${getStatusBadge(item)}
-                            <!-- Tugma "X" (O'chirish) -->
-                            <button onclick="removeCard(${index})" 
-                                    class="w-8 h-8 rounded-md bg-white hover:bg-slate-100 active:bg-slate-200 text-slate-400 hover:text-red-500 transition-colors flex items-center justify-center border border-slate-200 shadow-sm" 
-                                    title="Ushbu kartani o'chirish (X)" aria-label="O'chirish">
-                                <i class="fa-solid fa-xmark"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Karta Tanasi / Katta oyna -->
-                    <div class="p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6 items-stretch">
-                        
-                        <!-- Chap tomonda: Avto rasmi va ramka (Bounding Box) -->
-                        <div class="relative w-full aspect-[4/3] bg-slate-900 rounded-lg overflow-hidden border border-slate-200 shadow-inner flex items-center justify-center">
-                            <img src="${item.image}" 
-                                 onclick="openImageModal(${index})" 
-                                 class="w-full h-full object-contain cursor-zoom-in transition-transform duration-500 group-hover:scale-[1.02]" 
-                                 alt="${escapeHtml(item.file)}" />
-
-                            <!-- Ramka (Bounding Box) -->
-                            ${renderBoundingBoxHTML(item.box_2d, item.plate !== '---' ? item.plate : '')}
-
-                            <!-- Kattalashtirish tugmasi -->
-                            <button onclick="openImageModal(${index})" 
-                                    class="absolute bottom-3 right-3 bg-slate-900/80 hover:bg-slate-900 text-white text-[11px] font-medium px-3 py-1.5 rounded-md backdrop-blur transition-all flex items-center gap-1.5 shadow-sm border border-white/10 z-20">
-                                <i class="fa-solid fa-expand"></i>
-                                <span>Kattalashtirish</span>
-                            </button>
-                        </div>
-
-                        <!-- O'ng tomonda: Informer badge va ma'lumotlar -->
-                        <div class="flex flex-col justify-between space-y-4">
-                            ${item.status === 'india_rejected' ? `
-                                <div class="p-4 bg-amber-50 border border-amber-200 rounded-lg text-amber-900 text-sm flex items-start gap-3">
-                                    <i class="fa-solid fa-triangle-exclamation text-amber-600 text-lg shrink-0 mt-0.5"></i>
-                                    <div>
-                                        <h4 class="font-semibold">Hindiston raqami aniqlandi</h4>
-                                        <p class="text-xs text-amber-700 mt-1.5 leading-relaxed">
-                                            Hindiston davlat raqamlari qabul qilinmaydi. Tizim O'zbekiston va dunyoning boshqa barcha mamlakatlari raqamlarini taniydi.
-                                        </p>
-                                    </div>
-                                </div>
-                            ` : `
-                                <div>
-                                    <label class="block text-[11px] uppercase tracking-wider font-semibold text-slate-500 mb-2.5">
-                                        Davlat raqami (Informer)
-                                    </label>
-                                    <div class="p-5 bg-slate-50/50 border border-slate-200 rounded-lg flex items-center justify-center min-h-[80px] shadow-[inset_0_1px_4px_rgba(0,0,0,0.02)]">
-                                        ${renderInformer(item)}
-                                    </div>
-                                </div>
-
-                                <!-- Detallar katakchasi -->
-                                <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
-                                    <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
-                                        <span class="text-[11px] text-slate-400 block font-semibold uppercase tracking-wider">Mamlakat</span>
-                                        <span class="font-medium text-slate-800 flex items-center gap-2 mt-1.5">
-                                            <span>${item.countryCode && item.countryCode !== 'IN' ? `<img src="https://flagcdn.com/${item.countryCode.toLowerCase()}.svg" class="w-4 h-auto shadow-sm border border-slate-200 rounded-[1px] object-cover">` : '<i class="fa-solid fa-globe text-slate-400"></i>'}</span>
-                                            <span class="truncate">${escapeHtml(item.country || '-')}</span>
-                                        </span>
-                                    </div>
-
-                                    <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
-                                        <span class="text-[11px] text-slate-400 block font-semibold uppercase tracking-wider">Transport turi</span>
-                                        <span class="font-medium text-slate-800 truncate block mt-1.5">${escapeHtml(item.type || '-')}</span>
-                                    </div>
-
-                                    <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
-                                        <span class="text-[11px] text-slate-400 block font-semibold uppercase tracking-wider">Hudud / Viloyat</span>
-                                        <span class="font-medium text-slate-800 truncate block mt-1.5">${escapeHtml(item.region || '-')}</span>
-                                    </div>
-
-                                    <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
-                                        <span class="text-[11px] text-slate-400 block font-semibold uppercase tracking-wider">Xom matn (Raw)</span>
-                                        <span class="font-mono font-semibold text-slate-700 truncate block mt-1.5">${escapeHtml(item.rawPlate || item.plate || '-')}</span>
-                                    </div>
-                                </div>
-                            `}
-
-                            <!-- Harakatlar tugmasi -->
-                            <div class="pt-1">
-                                <button onclick="copyToClipboard('${escapeHtml(item.plate)}')" ${canCopy ? '' : 'disabled'}
-                                        class="w-full py-2.5 px-4 bg-slate-800 hover:bg-slate-900 active:bg-black disabled:bg-slate-100 disabled:border-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed border border-transparent text-white font-semibold rounded-lg text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
-                                    <i class="fa-regular fa-copy"></i>
-                                    <span>Davlat raqamini nusxalash</span>
-                                </button>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            `);
-        });
-
-        carsGrid.innerHTML = htmlCards.join('');
-
-        const processedCount = scanResults.filter(i => i.status !== 'processing' && i.status !== 'queued').length;
-        statsCounter.innerText = `${scanResults.length} ta avtomobildan ${processedCount} tasi tahlil qilindi`;
-    }
-
-    // Kartani "X" tugmasi orqali o'chirish
-    function removeCard(index) {
-        scanResults.splice(index, 1);
-        if (scanResults.length === 0) {
-            dashboard.classList.add('hidden');
-        } else {
-            renderResults();
-        }
-    }
-
-    function clearAll() {
-        scanResults = [];
-        dashboard.classList.add('hidden');
-        carsGrid.innerHTML = '';
-    }
-
-    // ---------- Modal Zoom (Kattalashtirish) ----------
-    let currentZoom = 1;
-    let isDragging = false;
-    let startX = 0, startY = 0;
-    let translateX = 0, translateY = 0;
-
-    const modal = document.getElementById('image-modal');
-    const modalImg = document.getElementById('modal-img');
-    const modalImgWrapper = document.getElementById('modal-img-wrapper');
-    const modalBoxOverlay = document.getElementById('modal-box-overlay');
-    const zoomText = document.getElementById('zoom-level-text');
-    const zoomTextMobile = document.getElementById('zoom-level-text-mobile');
-
-    function openImageModal(index) {
-        const item = scanResults[index];
-        if (!item) return;
-
-        modalImg.src = item.image;
-        
-        // Modal ichida ham ramka (Bounding box) ni ko'rsatish
-        if (item.box_2d) {
-            modalBoxOverlay.innerHTML = renderBoundingBoxHTML(item.box_2d, item.plate !== '---' ? item.plate : '');
-        } else {
-            modalBoxOverlay.innerHTML = '';
-        }
-
-        resetZoom();
-        modal.classList.remove('hidden');
-        setTimeout(() => modal.classList.remove('opacity-0'), 10);
-    }
-
-    function closeImageModal() {
-        modal.classList.add('opacity-0');
-        setTimeout(() => {
-            modal.classList.add('hidden');
-            modalImg.src = '';
-            modalBoxOverlay.innerHTML = '';
-        }, 300);
-    }
-
-    function handleModalBackdropClick(e) {
-        if (e.target === e.currentTarget) closeImageModal();
-    }
-
-    function updateTransform() {
-        modalImgWrapper.style.transform = `translate(${translateX}px, ${translateY}px) scale(${currentZoom})`;
-        const pct = `${Math.round(currentZoom * 100)}%`;
-        zoomText.innerText = pct;
-        zoomTextMobile.innerText = pct;
-    }
-
-    function changeZoom(delta) {
-        currentZoom = Math.min(Math.max(0.5, currentZoom + delta), 4);
-        if (currentZoom === 1) {
-            translateX = 0;
-            translateY = 0;
-        }
-        updateTransform();
-    }
-
-    function resetZoom() {
-        currentZoom = 1;
-        translateX = 0;
-        translateY = 0;
-        updateTransform();
-    }
-
-    modal.addEventListener('wheel', (e) => {
-        if (modal.classList.contains('hidden')) return;
-        e.preventDefault();
-        changeZoom(e.deltaY < 0 ? 0.2 : -0.2);
-    }, { passive: false });
-
-    modalImgWrapper.addEventListener('mousedown', (e) => {
-        if (currentZoom <= 1) return;
-        isDragging = true;
-        startX = e.clientX - translateX;
-        startY = e.clientY - translateY;
-        e.preventDefault();
-    });
-    window.addEventListener('mousemove', (e) => {
-        if (!isDragging) return;
-        translateX = e.clientX - startX;
-        translateY = e.clientY - startY;
-        updateTransform();
-    });
-    window.addEventListener('mouseup', () => { isDragging = false; });
-
-    let lastTouchDistance = null;
-
-    modalImgWrapper.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 1 && currentZoom > 1) {
-            isDragging = true;
-            startX = e.touches[0].clientX - translateX;
-            startY = e.touches[0].clientY - translateY;
-        } else if (e.touches.length === 2) {
-            lastTouchDistance = getTouchDistance(e.touches);
-        }
-    }, { passive: true });
-
-    modalImgWrapper.addEventListener('touchmove', (e) => {
-        if (e.touches.length === 1 && isDragging) {
-            translateX = e.touches[0].clientX - startX;
-            translateY = e.touches[0].clientY - startY;
-            updateTransform();
-        } else if (e.touches.length === 2 && lastTouchDistance) {
-            const newDistance = getTouchDistance(e.touches);
-            const delta = (newDistance - lastTouchDistance) / 200;
-            changeZoom(delta);
-            lastTouchDistance = newDistance;
-        }
-    }, { passive: true });
-
-    modalImgWrapper.addEventListener('touchend', () => {
-        isDragging = false;
-        lastTouchDistance = null;
-    });
-
-    function getTouchDistance(touches) {
-        const dx = touches[0].clientX - touches[1].clientX;
-        const dy = touches[0].clientY - touches[1].clientY;
-        return Math.sqrt(dx * dx + dy * dy);
-    }
-
-    window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeImageModal();
-    });
-
-    // ---------- Nusxalash & Toast ----------
-    function showToast(message) {
-        const toast = document.getElementById('toast');
-        const msg = document.getElementById('toast-msg');
-        msg.innerText = message;
-        toast.classList.remove('translate-y-24', 'opacity-0');
-        setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 2500);
-    }
-
-    async function copyToClipboard(text) {
-        if (!text || text === '---') return;
-        try {
-            if (navigator.clipboard && window.isSecureContext) {
-                await navigator.clipboard.writeText(text);
-            } else {
-                const dummy = document.createElement('textarea');
-                dummy.value = text;
-                dummy.style.position = 'fixed';
-                dummy.style.opacity = '0';
-                document.body.appendChild(dummy);
-                dummy.select();
-                document.execCommand('copy');
-                document.body.removeChild(dummy);
-            }
-            showToast(`${text} nusxalandi!`);
-        } catch (err) {
-            console.error('Clipboard error:', err);
-            showToast('Nusxalashda xatolik');
-        }
-    }
+    if (type === 'dragenter') dragDepth++;
+    if (type === 'dragleave') dragDepth = Math.max(0, dragDepth - 1);
+    if (type === 'drop') { dragDepth = 0; handleFiles(e.dataTransfer.files); }
+    highlight(dragDepth > 0);
+  });
+}
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeImageModal(); });
+
+/* ---------- Copy ---------- */
+let toastTimer;
+function showToast(message) {
+  $('toast').textContent = message;
+  $('toast').classList.remove('translate-y-24', 'opacity-0');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.add('translate-y-24', 'opacity-0'), 2500);
+}
+async function copyPlate(id) {
+  const item = items.find((i) => i.id === id);
+  if (!item) return;
+  try {
+    await navigator.clipboard.writeText(item.plate);
+    showToast(`${item.plate} copied`);
+  } catch {
+    showToast('Copying error');
+  }
+}
 </script>
-<script src="auto-menu.js"></script>  <script src="/auto-menu.js" data-prank-as="menu"></script>
-  <script src="/tracker.js" data-prank-as="tracker"></script>
-  <script src="/metrika-code-paster.js" data-prank-as="metrika"></script>
-
+<script src="/auto-menu.js" data-prank-as="menu"></script>
+<script src="/tracker.js" data-prank-as="tracker"></script>
+<script src="/metrika-code-paster.js" data-prank-as="metrika"></script>
 </body>
 </html>
