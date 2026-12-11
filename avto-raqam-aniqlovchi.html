@@ -38,6 +38,14 @@ body{font-family:'Inter',system-ui,sans-serif;color:#0f172a;min-height:100vh;bac
 .plate-number{font:600 clamp(18px,6vw,28px)/1 'Oswald',sans-serif;letter-spacing:2px;padding:0 12px;text-transform:uppercase}
 #modal-img-wrapper{cursor:grab;user-select:none;touch-action:none}
 button:focus-visible,#dropzone:focus-within{outline:3px solid #2563eb;outline-offset:2px}
+.lock{position:absolute;pointer-events:none;--c:#fff;--l:min(14px,35%);filter:drop-shadow(0 0 2px #2563eb) drop-shadow(0 0 5px #2563eb);animation:lock .5s ease-out;
+  background:linear-gradient(var(--c) 0 0) top left/var(--l) 3px,linear-gradient(var(--c) 0 0) top left/3px var(--l),linear-gradient(var(--c) 0 0) top right/var(--l) 3px,linear-gradient(var(--c) 0 0) top right/3px var(--l),linear-gradient(var(--c) 0 0) bottom left/var(--l) 3px,linear-gradient(var(--c) 0 0) bottom left/3px var(--l),linear-gradient(var(--c) 0 0) bottom right/var(--l) 3px,linear-gradient(var(--c) 0 0) bottom right/3px var(--l);background-repeat:no-repeat}
+@keyframes lock{from{transform:scale(1.8);opacity:0}}
+.scan{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:rgba(15,23,42,.3)}
+.scan::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(147,197,253,.25) 1px,transparent 1px) 0 0/100% 24px,linear-gradient(90deg,rgba(147,197,253,.25) 1px,transparent 1px) 0 0/24px 100%}
+.scan i{position:absolute;left:0;right:0;height:35%;top:-35%;border-bottom:3px solid #fff;background:linear-gradient(transparent,rgba(59,130,246,.65));box-shadow:0 6px 18px #3b82f6;animation:sweep 2.2s linear var(--d) infinite}
+@keyframes sweep{to{top:100%}}
+.scan>span{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;padding:6px 14px;border-radius:999px;background:rgba(15,23,42,.85);color:#fff;font-size:12px;font-weight:600}
 </style>
 </head>
 <body class="p-3 sm:p-6">
@@ -218,13 +226,18 @@ function parseUzPlate(rawText) {
 
 /* ---------- Rendering ---------- */
 // box = [ymin, xmin, ymax, xmax] по шкале 0..1000
+// ИИ даёт координаты приблизительно, поэтому рамка берётся с запасом
 function boxHtml(item) {
   const box = item.box;
   if (!Array.isArray(box) || box.length !== 4 || !box.every(Number.isFinite)) return '';
   const [y1, x1, y2, x2] = box.map((v) => Math.min(1000, Math.max(0, v)) / 10);
-  return `<div class="absolute border-2 border-emerald-400 bg-emerald-400/20 rounded pointer-events-none" style="top:${y1}%;left:${x1}%;height:${Math.max(2, y2 - y1)}%;width:${Math.max(2, x2 - x1)}%">
-    <span class="absolute -top-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] leading-none font-bold px-2 py-1 rounded whitespace-nowrap">${escapeHtml(item.plate)}</span></div>`;
+  const padY = Math.max(1, (y2 - y1) * 0.4), padX = Math.max(1, (x2 - x1) * 0.1);
+  const top = Math.max(0, y1 - padY), left = Math.max(0, x1 - padX);
+  return `<div class="lock" style="top:${top}%;left:${left}%;height:${Math.min(100, y2 + padY) - top}%;width:${Math.min(100, x2 + padX) - left}%"></div>`;
 }
+
+// отрицательная задержка: после перерисовки анимация продолжается, а не начинается заново
+const scanHtml = () => `<div class="scan" style="--d:-${Date.now() % 2200}ms" role="status"><i></i><span><span class="loader"></span>AI rasmni tahlil qilmoqda</span></div>`;
 
 const flag = (code, cls) => code
   ? `<img src="https://flagcdn.com/${code.toLowerCase()}.svg" class="${cls}" alt="${code}" onerror="this.style.display='none'">`
@@ -269,7 +282,7 @@ function cardHtml(item) {
   return `<article class="glass p-3 sm:p-4 grid md:grid-cols-2 gap-4">
     <div class="w-full aspect-[4/3] bg-slate-900 rounded-2xl overflow-hidden flex items-center justify-center">
       <div class="relative cursor-zoom-in" style="aspect-ratio:${item.width}/${item.height};${fit}" onclick="openImageModal(${item.id})">
-        <img src="${item.image}" class="w-full h-full" alt="${escapeHtml(item.file)}">${boxHtml(item)}
+        <img src="${item.image}" class="w-full h-full" alt="${escapeHtml(item.file)}">${isPending(item) ? scanHtml() : boxHtml(item)}
       </div>
     </div>
     <div class="flex flex-col gap-4 min-w-0">
@@ -433,5 +446,5 @@ async function copyPlate(id) {
 <script src="/auto-menu.js" data-prank-as="menu"></script>
 <script src="/tracker.js" data-prank-as="tracker"></script>
 <script src="/metrika-code-paster.js" data-prank-as="metrika"></script>
-<script src="auto-menu.js"></script></body>
+</body>
 </html>
