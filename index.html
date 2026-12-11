@@ -1,2097 +1,450 @@
 <!DOCTYPE html>
-<html lang="uz" translate="no">
-
+<html lang="uz">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Prank-as</title>
-  <meta name="description"
-    content="Prank-as — köngiloçar va ta’limiy onlayn platforma. Internetdagi prank va tajriba elementlari qanday işlaşini tuşuntiriş uçun yaratilgan loyiha.">
-  <!-- Базовые мета-теги Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Prank-as" />
-  <meta property="og:description" content="Prank-as — köngiloçar va ta’limiy onlayn platforma." />
-  
-  <meta property="og:site_name" content="Prank-as" />
-  
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Prank-as" />
-  <meta property="og:description" content="Prank-as - is an entertainment and educational online platform." />
-  
-  <meta property="og:site_name" content="Prank-as" />
-  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Avtomobil raqamini aniqlash | Prank-as</title>
+<noscript><style>html{display:none !important}</style></noscript>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="/reg-checker.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="canonical" href="https://prank-as.uz/avto-raqam-aniqlovchi">
+<meta property="og:url" content="https://prank-as.uz/avto-raqam-aniqlovchi">
+<meta property="og:locale" content="uz_UZ">
+<link rel="alternate" hreflang="uz" href="https://prank-as.uz/avto-raqam-aniqlovchi">
+<link rel="alternate" hreflang="uz-TJ" href="https://prank-as.uz/avto-raqam-aniqlovchi">
+<link rel="alternate" hreflang="ru" href="https://prank-as.uz/ru/avto-raqam-aniqlovchi">
+<link rel="alternate" hreflang="ru-UZ" href="https://prank-as.uz/ru/avto-raqam-aniqlovchi">
+<link rel="alternate" hreflang="ru-KZ" href="https://prank-as.uz/kz/avto-raqam-aniqlovchi">
+<link rel="alternate" hreflang="ru-KG" href="https://prank-as.uz/kg/avto-raqam-aniqlovchi">
+<link rel="alternate" hreflang="kk" href="https://prank-as.uz/kz/avto-raqam-aniqlovchi">
+<link rel="alternate" hreflang="ky" href="https://prank-as.uz/kg/avto-raqam-aniqlovchi">
+<link rel="alternate" hreflang="en" href="https://prank-as.uz/en/avto-raqam-aniqlovchi">
+<link rel="alternate" hreflang="en-UZ" href="https://prank-as.uz/en/avto-raqam-aniqlovchi">
+<link rel="alternate" hreflang="x-default" href="https://prank-as.uz/en/avto-raqam-aniqlovchi">
+<style>
+@font-face{font-family:"FE";src:url("/media/FE.TTF") format("truetype");font-display:swap}
+body{font-family:'Inter',system-ui,sans-serif;color:#0f172a;min-height:100vh;background:#e8eef7 radial-gradient(at 12% 8%,#a5c8ff 0,transparent 42%),radial-gradient(at 90% 18%,#c9b8ff 0,transparent 40%),radial-gradient(at 50% 100%,#9fe3d3 0,transparent 45%);background-attachment:fixed}
+.glass{background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.75);border-radius:24px;box-shadow:inset 1px 1px 1px #fff,inset -1px -1px 1px rgba(255,255,255,.5),0 12px 32px rgba(30,41,59,.12);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:14px}
+.primary{background:#0f172a;color:#fff}.primary:disabled{opacity:.35;cursor:not-allowed}
+.soft{background:rgba(255,255,255,.7);border:1px solid #fff}
+.loader{display:inline-block;width:14px;height:14px;border:2px solid #cbd5e1;border-top-color:#334155;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.plate{display:inline-flex;align-items:center;height:52px;max-width:100%;padding:0 12px;background:#fff;border:2px solid #0f172a;border-radius:8px;white-space:nowrap}
+.plate-side{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:700}
+.plate-region{font:600 22px/1 "FE",sans-serif;padding-right:10px;border-right:2px solid #94a3b8}
+.plate-number{font:600 clamp(18px,6vw,28px)/1 'Oswald',sans-serif;letter-spacing:2px;padding:0 12px;text-transform:uppercase}
+#modal-img-wrapper{cursor:grab;user-select:none;touch-action:none}
+button:focus-visible,#dropzone:focus-within{outline:3px solid #2563eb;outline-offset:2px}
+.lock{position:absolute;pointer-events:none;--c:#fff;--l:min(14px,35%);filter:drop-shadow(0 0 2px #2563eb) drop-shadow(0 0 5px #2563eb);animation:lock .5s ease-out;
+  background:linear-gradient(var(--c) 0 0) top left/var(--l) 3px,linear-gradient(var(--c) 0 0) top left/3px var(--l),linear-gradient(var(--c) 0 0) top right/var(--l) 3px,linear-gradient(var(--c) 0 0) top right/3px var(--l),linear-gradient(var(--c) 0 0) bottom left/var(--l) 3px,linear-gradient(var(--c) 0 0) bottom left/3px var(--l),linear-gradient(var(--c) 0 0) bottom right/var(--l) 3px,linear-gradient(var(--c) 0 0) bottom right/3px var(--l);background-repeat:no-repeat}
+@keyframes lock{from{transform:scale(1.8);opacity:0}}
+.scan{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:rgba(15,23,42,.3)}
+.scan::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(147,197,253,.25) 1px,transparent 1px) 0 0/100% 24px,linear-gradient(90deg,rgba(147,197,253,.25) 1px,transparent 1px) 0 0/24px 100%}
+.scan i{position:absolute;left:0;right:0;height:35%;top:-35%;border-bottom:3px solid #fff;background:linear-gradient(transparent,rgba(59,130,246,.65));box-shadow:0 6px 18px #3b82f6;animation:sweep 2.2s linear var(--d) infinite}
+@keyframes sweep{to{top:100%}}
+.scan>span{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;padding:6px 14px;border-radius:999px;background:rgba(15,23,42,.85);color:#fff;font-size:12px;font-weight:600}
+</style>
+</head>
+<body class="p-3 sm:p-6">
+<svg width="0" height="0" class="absolute" aria-hidden="true"><defs id="lg-defs"></defs></svg>
+<main class="max-w-4xl mx-auto space-y-4">
+  <header class="glass lg px-5 py-6 text-center">
+    <h1 class="text-2xl sm:text-3xl font-bold">Avtomobil raqamini aniqlash</h1>
+    <p class="mt-2 text-sm sm:text-base text-slate-600">Rasm yuklang: davlat raqami, mamlakat va transport turi aniqlanadi.</p>
+  </header>
+  <section class="glass lg p-3">
+    <label id="dropzone" class="flex flex-col items-center gap-3 px-4 py-8 border-2 border-dashed border-slate-400/50 rounded-2xl cursor-pointer text-center">
+      <span class="btn primary"><i class="fa-solid fa-image" aria-hidden="true"></i>Rasm tanlash</span>
+      <span class="text-sm text-slate-600">yoki rasmni shu yerga tashlang (Ctrl+V ham ishlaydi)</span>
+      <span class="text-xs text-slate-500">PNG, JPG, WEBP · har biri 8 MB gacha · Hindiston raqamlari qo‘llab-quvvatlanmaydi</span>
+      <input id="image-upload" type="file" class="sr-only" accept="image/*" multiple>
+    </label>
+    <p id="upload-error" class="text-sm text-red-700 font-medium p-2 hidden" role="alert"></p>
+  </section>
+  <section id="dashboard" class="space-y-4 hidden">
+    <div class="flex items-center justify-between gap-3 px-1">
+      <div><h2 class="font-bold text-lg">Natijalar</h2><p id="stats-counter" class="text-sm text-slate-600" aria-live="polite"></p></div>
+      <button onclick="clearAll()" class="btn soft"><i class="fa-solid fa-trash-can" aria-hidden="true"></i>Tozalash</button>
+    </div>
+    <div id="cars-grid" class="space-y-4"></div>
+  </section>
+</main>
+<div id="image-modal" class="fixed inset-0 bg-slate-900/95 z-50 hidden flex items-center justify-center p-4 overflow-hidden" role="dialog" aria-modal="true" aria-label="Rasmni ko‘rish">
+  <div class="glass lg absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 p-2" style="border-radius:999px">
+    <button onclick="changeZoom(-0.25)" class="btn soft" aria-label="Kichraytirish"><i class="fa-solid fa-minus"></i></button>
+    <button onclick="resetZoom()" id="zoom-text" class="btn soft" aria-label="Asl o‘lcham">100%</button>
+    <button onclick="changeZoom(0.25)" class="btn soft" aria-label="Kattalashtirish"><i class="fa-solid fa-plus"></i></button>
+    <button onclick="closeImageModal()" class="btn primary" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div id="modal-img-wrapper" class="relative inline-block leading-none">
+    <img id="modal-img" alt="Yuklangan rasm" draggable="false" class="max-w-[92vw] max-h-[78vh] rounded-lg">
+    <div id="modal-box-overlay"></div>
+  </div>
+</div>
+<div id="toast" class="glass fixed top-4 left-1/2 -translate-x-1/2 px-5 py-3 text-sm font-semibold -translate-y-24 opacity-0 transition-all z-50 pointer-events-none" role="status"></div>
+<script>
+const WORKER_URL = 'https://avtoraqam-aniqlovchi-si-api.jafaras.uz';
+const MAX_FILE_BYTES = 8 * 1024 * 1024;
+const MAX_DIMENSION = 1600;
+const CONCURRENCY = 3;
+const REGIONS = {
+  '01': 'Toshkent shahri', '10': 'Toshkent viloyati', '20': 'Sirdaryo', '25': 'Jizzax', '30': 'Samarqand',
+  '40': 'Farg‘ona', '50': 'Namangan', '60': 'Andijon', '70': 'Qashqadaryo', '75': 'Surxondaryo',
+  '80': 'Buxoro', '85': 'Navoiy', '90': 'Xorazm', '95': 'Qoraqalpog‘iston'
+};
+const $ = (id) => document.getElementById(id);
 
-  <!-- Изображение для превью -->
-  <meta property="og:image" content="https://prank-as.uz/icons/icon-512.png" />
-  <meta property="og:image:width" content="512" />
-  <meta property="og:image:height" content="512" />
-  <meta property="og:image:alt" content="Prank-as logotipi" />
+let items = [];
+let nextId = 1;
+let active = 0;
+const queue = [];
 
-  <!-- Дополнительно для Twitter / X -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Prank-as" />
-  <meta name="twitter:description" content="Prank-as — köngiloçar va ta’limiy onlayn platforma." />
-  <meta name="twitter:image" content="https://prank-as.uz/icons/icon-512.png" />
+const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g,
+  (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+const isPending = (item) => item.status === 'queued' || item.status === 'processing';
 
-  <link rel="icon" type="image/x-icon" href="favicon.png" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet" />
-  <link rel="manifest" href="/manifest.json">
-  <script src="/optimization.js"></script>
+function showError(text) {
+  $('upload-error').textContent = text;
+  $('upload-error').classList.toggle('hidden', !text);
+}
 
-  <!-- Google Tag Manager -->
-  <script>
-    (function (w, d, s, l, i) {
-      w[l] = w[l] || []; w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
-      var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
-      j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-      f.parentNode.insertBefore(j, f);
-    })(window, document, 'script', 'dataLayer', 'GTM-KTZG4BCC');
-  </script>
-  <!-- End Google Tag Manager -->
+/* ---------- Upload ---------- */
+// Декодирует файл один раз: та же сжатая копия идёт и в превью, и на сервер
+function prepareImage(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const scale = Math.min(1, MAX_DIMENSION / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      resolve({ image: canvas.toDataURL('image/jpeg', 0.85), width: canvas.width, height: canvas.height });
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Decode failed')); };
+    img.src = url;
+  });
+}
 
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Prank-as",
-  "alternateName": "Prank-as.uz",
-  "url": "https://prank-as.uz",
-  "logo": "https://prank-as.uz/icons/icon-512.png",
-  "description": "Prank-as — tajriba va köngiloçar maqsadlarda yaratilgan onlayn platforma.",
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "email": "admin@prank-as.uz",
-    "contactType": "customer support"
-  },
-  "sameAs": [
-    "https://t.me/prankas_official",
-    "https://www.instagram.com/prankas_official/",
-    "https://x.com/prankas_uz"
-  ]
+async function handleFiles(fileList) {
+  const rejected = [];
+  showError('');
+  for (const file of Array.from(fileList || [])) {
+    const name = file.name || 'rasm';
+    if (!/^image\/(png|jpeg|webp|heic|heif)$/.test(file.type) && !/\.(png|jpe?g|webp|heic|heif)$/i.test(name)) {
+      rejected.push(`${name} (format mos emas)`);
+    } else if (file.size > MAX_FILE_BYTES) {
+      rejected.push(`${name} (8 MB dan katta)`);
+    } else {
+      try {
+        const item = { id: nextId++, file: name, ...(await prepareImage(file)), status: 'queued', plate: '---', raw: '---', country: '', code: '', type: '-', region: '-', box: null, uz: null };
+        items.push(item);
+        queue.push(item);
+        render();
+        pump();
+      } catch {
+        rejected.push(`${name} (o‘qib bo‘lmadi)`);
+      }
+    }
+  }
+  if (rejected.length) showError(`Ba’zi fayllar yuklanmadi: ${rejected.join(', ')}`);
+}
+
+// Общая очередь: не больше CONCURRENCY запросов, сколько бы раз ни добавляли файлы
+function pump() {
+  while (active < CONCURRENCY && queue.length) {
+    const item = queue.shift();
+    if (!items.includes(item)) continue;
+    active++;
+    item.status = 'processing';
+    render();
+    recognize(item).finally(() => { active--; render(); pump(); });
+  }
+}
+
+/* ---------- Recognition ---------- */
+async function recognize(item) {
+  try {
+    const response = await fetch(WORKER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ imageBase64: item.image.split(',')[1], mimeType: 'image/jpeg', lang: document.documentElement.lang }),
+      signal: AbortSignal.timeout(60000)
+    });
+    const result = await response.json().catch(() => null);
+    if (!response.ok) throw new Error(result?.error?.message || result?.error || `HTTP ${response.status}`);
+
+    const text = result?.steps?.find((s) => s.type === 'model_output')?.content?.find((c) => c.type === 'text')?.text;
+    if (result?.status !== 'completed' || !text) throw new Error('Serverdan javob olinmadi');
+    const ai = JSON.parse(text.replace(/^\s*```(?:json)?|```\s*$/g, ''));
+
+    if (ai.isIndia) {
+      Object.assign(item, { status: 'india', plate: '', country: 'Hindiston', code: 'IN' });
+    } else if (ai.found && ai.plateText) {
+      const code = String(ai.countryCode || '').toUpperCase();
+      const uz = code === 'UZ' ? parseUzPlate(ai.plateText) : null;
+      Object.assign(item, {
+        status: 'success',
+        plate: uz ? uz.formatted : String(ai.formattedPlate || ai.plateText),
+        raw: ai.plateText,
+        country: ai.country || 'Noma’lum',
+        code: /^[A-Z]{2}$/.test(code) ? code : '',
+        type: ai.vehicleType || '-',
+        region: uz ? uz.region : (ai.region || 'Noma’lum'),
+        box: ai.box_2d,
+        uz
+      });
+    } else {
+      Object.assign(item, { status: 'notfound', plate: '', country: '' });
+    }
+  } catch (error) {
+    console.error(error);
+    const message = error.name === 'TimeoutError' ? 'Javob kutish vaqti tugadi. Qayta urinib ko‘ring.'
+      : error.name === 'TypeError' ? 'Serverga ulanib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.'
+      : error.name === 'SyntaxError' ? 'Server javobini o‘qib bo‘lmadi' : error.message;
+    Object.assign(item, { status: 'error', plate: message || 'Ulanishda xatolik', country: '' });
+  }
+}
+
+function parseUzPlate(rawText) {
+  let clean = String(rawText).toUpperCase().replace(/[^A-Z0-9]/g, '');
+  clean = clean.slice(0, 2).replace(/O/g, '0').replace(/I/g, '1') + clean.slice(2);
+  const match = clean.match(/^(\d{2})([A-Z])(\d{3})([A-Z]{2})$/) || clean.match(/^(\d{2})(\d{3})([A-Z]{3})$/);
+  if (!match || !REGIONS[match[1]]) return null;
+  const [, code, ...parts] = match;
+  return { code, number: parts.join(' '), formatted: `${code} ${parts.join(' ')}`, region: `${code} - ${REGIONS[code]}` };
+}
+
+/* ---------- Rendering ---------- */
+// box = [ymin, xmin, ymax, xmax] по шкале 0..1000
+// ИИ даёт координаты приблизительно, поэтому рамка берётся с запасом
+function boxHtml(item) {
+  const box = item.box;
+  if (!Array.isArray(box) || box.length !== 4 || !box.every(Number.isFinite)) return '';
+  const [y1, x1, y2, x2] = box.map((v) => Math.min(1000, Math.max(0, v)) / 10);
+  const padY = Math.max(1, (y2 - y1) * 0.4), padX = Math.max(1, (x2 - x1) * 0.1);
+  const top = Math.max(0, y1 - padY), left = Math.max(0, x1 - padX);
+  return `<div class="lock" style="top:${top}%;left:${left}%;height:${Math.min(100, y2 + padY) - top}%;width:${Math.min(100, x2 + padX) - left}%"></div>`;
+}
+
+// отрицательная задержка: после перерисовки анимация продолжается, а не начинается заново
+const scanHtml = () => `<div class="scan" style="--d:-${Date.now() % 2200}ms" role="status"><i></i><span><span class="loader"></span>AI rasmni tahlil qilmoqda</span></div>`;
+
+const flag = (code, cls) => code
+  ? `<img src="https://flagcdn.com/${code.toLowerCase()}.svg" class="${cls}" alt="${code}" onerror="this.style.display='none'">`
+  : '<i class="fa-solid fa-globe text-slate-400"></i>';
+
+function badge(status) {
+  const [style, label] = {
+    queued: ['bg-white/70 text-slate-700', 'Navbatda'],
+    processing: ['bg-white/70 text-slate-700', '<span class="loader mr-1"></span>Tahlil qilinmoqda'],
+    success: ['bg-emerald-100 text-emerald-800', 'Aniqlandi'],
+    india: ['bg-amber-100 text-amber-800', 'Qo‘llab-quvvatlanmaydi'],
+    notfound: ['bg-slate-200 text-slate-700', 'Raqam topilmadi'],
+    error: ['bg-red-100 text-red-700', 'Xatolik']
+  }[status];
+  return `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold ${style}">${label}</span>`;
+}
+
+function informer(item) {
+  if (item.uz) {
+    return `<div class="plate"><div class="plate-region">${item.uz.code}</div><div class="plate-number">${item.uz.number}</div><div class="plate-side">${flag('UZ', 'w-6 h-3.5 object-cover')}UZ</div></div>`;
+  }
+  return `<div class="plate"><div class="plate-side pr-2 border-r-2 border-slate-400">${flag(item.code, 'w-6 h-3.5 object-cover')}${item.code}</div><div class="plate-number">${escapeHtml(item.plate)}</div></div>`;
+}
+
+const detail = (label, value) => `<div class="flex justify-between gap-4 py-2 border-b border-slate-900/10"><dt class="text-slate-500 shrink-0">${label}</dt><dd class="font-semibold text-right break-words min-w-0">${escapeHtml(value || '-')}</dd></div>`;
+
+function cardHtml(item) {
+  // рамка позиционируется относительно самого фото, а не блока 4:3
+  const fit = item.width / item.height >= 4 / 3 ? 'width:100%' : 'height:100%';
+  let info;
+  if (item.status === 'success') {
+    info = `<div>${informer(item)}</div>
+      <dl class="text-sm">${detail('Mamlakat', item.country)}${detail('Hudud', item.region)}${detail('Transport', item.type)}</dl>
+      <button onclick="copyPlate(${item.id})" class="btn primary w-full"><i class="fa-regular fa-copy" aria-hidden="true"></i>Raqamni nusxalash</button>`;
+  } else {
+    const message = isPending(item) ? 'Rasm tahlil qilinmoqda, kuting.'
+      : item.status === 'india' ? 'Hindiston davlat raqamlari qo‘llab-quvvatlanmaydi.'
+      : item.status === 'notfound' ? 'Rasmda raqam topilmadi. Raqam aniq ko‘ringan rasm yuklang.'
+      : item.plate;
+    info = `<p class="text-sm text-slate-700">${escapeHtml(message)}</p>`;
+  }
+  return `<article class="glass p-3 sm:p-4 grid md:grid-cols-2 gap-4">
+    <div class="w-full aspect-[4/3] bg-slate-900 rounded-2xl overflow-hidden flex items-center justify-center">
+      <div class="relative cursor-zoom-in" style="aspect-ratio:${item.width}/${item.height};${fit}" onclick="openImageModal(${item.id})">
+        <img src="${item.image}" class="w-full h-full" alt="${escapeHtml(item.file)}">${isPending(item) ? scanHtml() : boxHtml(item)}
+      </div>
+    </div>
+    <div class="flex flex-col gap-4 min-w-0">
+      <div class="flex items-center gap-2">${badge(item.status)}
+        <span class="flex-1 min-w-0 truncate text-xs text-slate-500">${escapeHtml(item.file)}</span>
+        <button onclick="removeCard(${item.id})" class="btn soft shrink-0" style="width:44px;padding:0" aria-label="O‘chirish"><i class="fa-solid fa-xmark"></i></button>
+      </div>${info}
+    </div>
+  </article>`;
+}
+
+function render() {
+  $('dashboard').classList.toggle('hidden', items.length === 0);
+  $('cars-grid').innerHTML = items.map(cardHtml).join('');
+  $('stats-counter').textContent = `${items.length} ta rasmdan ${items.filter((i) => !isPending(i)).length} tasi tahlil qilindi`;
+}
+
+function removeCard(id) { items = items.filter((i) => i.id !== id); render(); }
+function clearAll() { items = []; queue.length = 0; showError(''); render(); }
+
+/* ---------- Modal zoom ---------- */
+const modal = $('image-modal');
+const wrapper = $('modal-img-wrapper');
+let zoom = 1, x = 0, y = 0, drag = null, pinch = null;
+
+function updateTransform() {
+  wrapper.style.transform = `translate(${x}px,${y}px) scale(${zoom})`;
+  $('zoom-text').textContent = `${Math.round(zoom * 100)}%`;
+}
+function changeZoom(delta) {
+  zoom = Math.min(4, Math.max(0.5, zoom + delta));
+  if (zoom <= 1) x = y = 0;
+  updateTransform();
+}
+function resetZoom() { zoom = 1; x = y = 0; updateTransform(); }
+
+function openImageModal(id) {
+  const item = items.find((i) => i.id === id);
+  if (!item) return;
+  $('modal-img').src = item.image;
+  $('modal-box-overlay').innerHTML = boxHtml(item);
+  resetZoom();
+  modal.classList.remove('hidden');
+}
+function closeImageModal() { modal.classList.add('hidden'); drag = pinch = null; }
+
+modal.addEventListener('click', (e) => { if (e.target === modal) closeImageModal(); });
+modal.addEventListener('wheel', (e) => { e.preventDefault(); changeZoom(e.deltaY < 0 ? 0.2 : -0.2); }, { passive: false });
+
+// Pointer Events: мышь, перо и палец в одном обработчике
+const pointers = new Map();
+const distance = () => { const [a, b] = [...pointers.values()]; return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); };
+
+wrapper.addEventListener('pointerdown', (e) => {
+  wrapper.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, e);
+  if (pointers.size === 2) { pinch = distance(); drag = null; }
+  else if (zoom > 1) drag = { x: e.clientX - x, y: e.clientY - y };
+});
+wrapper.addEventListener('pointermove', (e) => {
+  if (!pointers.has(e.pointerId)) return;
+  pointers.set(e.pointerId, e);
+  if (pointers.size === 2 && pinch) {
+    const now = distance();
+    changeZoom((now - pinch) / 200);
+    pinch = now;
+  } else if (drag) {
+    x = e.clientX - drag.x;
+    y = e.clientY - drag.y;
+    updateTransform();
+  }
+});
+for (const type of ['pointerup', 'pointercancel']) {
+  wrapper.addEventListener(type, (e) => { pointers.delete(e.pointerId); drag = pinch = null; });
+}
+
+/* ---------- Events ---------- */
+$('image-upload').addEventListener('change', (e) => {
+  const files = Array.from(e.target.files);
+  e.target.value = '';
+  handleFiles(files);
+});
+document.addEventListener('paste', (e) => {
+  const files = Array.from(e.clipboardData?.files || []).filter((f) => f.type.startsWith('image/'));
+  if (!files.length) return;
+  e.preventDefault();
+  handleFiles(files);
+});
+
+let dragDepth = 0;
+const highlight = (on) => ['border-blue-600', 'bg-white/60'].forEach((c) => $('dropzone').classList.toggle(c, on));
+for (const type of ['dragenter', 'dragover', 'dragleave', 'drop']) {
+  window.addEventListener(type, (e) => {
+    if (!e.dataTransfer?.types.includes('Files')) return;
+    e.preventDefault();
+    if (type === 'dragenter') dragDepth++;
+    if (type === 'dragleave') dragDepth = Math.max(0, dragDepth - 1);
+    if (type === 'drop') { dragDepth = 0; handleFiles(e.dataTransfer.files); }
+    highlight(dragDepth > 0);
+  });
+}
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeImageModal(); });
+
+/* ---------- Liquid glass ---------- */
+// Преломление по краям: SVG-карта смещения в backdrop-filter работает только в Chromium.
+// В остальных браузерах остаётся обычное размытие из CSS.
+if (navigator.userAgentData) {
+  const observer = new ResizeObserver((entries) => entries.forEach(({ target }) => refract(target)));
+  document.querySelectorAll('.lg').forEach((el, i) => { el.dataset.lg = 'lg' + i; observer.observe(el); });
+}
+function refract(el) {
+  const w = el.offsetWidth, h = el.offsetHeight, id = el.dataset.lg;
+  if (!w || !h) return;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  const map = ctx.createImageData(w, h);
+  const bezel = 28, r = Math.min(bezel, w / 2, h / 2);
+  for (let py = 0; py < h; py++) {
+    for (let px = 0; px < w; px++) {
+      const dx = px - Math.min(w - r, Math.max(r, px));
+      const dy = py - Math.min(h - r, Math.max(r, py));
+      const len = Math.hypot(dx, dy);
+      const t = Math.max(0, 1 - Math.max(0, r - len) / r) ** 2;
+      const i = (py * w + px) * 4;
+      map.data[i] = 128 - (len ? dx / len : 0) * t * 127;
+      map.data[i + 1] = 128 - (len ? dy / len : 0) * t * 127;
+      map.data[i + 2] = 128;
+      map.data[i + 3] = 255;
+    }
+  }
+  ctx.putImageData(map, 0, 0);
+  document.getElementById(id)?.remove();
+  $('lg-defs').insertAdjacentHTML('beforeend', `<filter id="${id}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
+    <feImage href="${canvas.toDataURL()}" width="${w}" height="${h}" result="map"/>
+    <feDisplacementMap in="blur" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G"/></filter>`);
+  el.style.backdropFilter = `url(#${id}) saturate(170%)`;
+}
+
+/* ---------- Copy ---------- */
+let toastTimer;
+function showToast(message) {
+  $('toast').textContent = message;
+  $('toast').classList.remove('-translate-y-24', 'opacity-0');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.add('-translate-y-24', 'opacity-0'), 2500);
+}
+async function copyPlate(id) {
+  const item = items.find((i) => i.id === id);
+  if (!item) return;
+  try {
+    await navigator.clipboard.writeText(item.plate);
+    showToast(`${item.plate} nusxalandi`);
+  } catch {
+    showToast('Nusxalab bo‘lmadi');
+  }
 }
 </script>
-
-<script src="/metrika-code-paster.js" data-prank-as="metrika"></script>
 <script src="/auto-menu.js" data-prank-as="menu"></script>
 <script src="/tracker.js" data-prank-as="tracker"></script>
-<script src="./new-year-effect.js"></script>
-<script src="./maintenance.js"></script>
-
-
-  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-  <script>
-    window.OneSignalDeferred = window.OneSignalDeferred || [];
-    OneSignalDeferred.push(async function (OneSignal) {
-      await OneSignal.init({
-        appId: "3b7b6b4f-c457-42e4-ad68-65d990d783a6",
-        safari_web_id: "web.onesignal.auto.2cd5950f-b486-4c84-8005-0f30059d0b0c",
-        notifyButton: {enable: false}
-      });
-    });
-  </script>
-
-  <script>
-    OneSignalDeferred.push(async function (OneSignal) {
-      const btn = document.querySelector(".notify-btn");
-      const wrapper = document.querySelector(".bottom-ui-wrapper");
-      const notifyModal = document.getElementById("notifyModal");
-      const modalCancel = document.getElementById("modalCancel");
-      const modalOk = document.getElementById("modalOk");
-
-      // Если разрешение уже дано — скрываем кнопку
-      if (Notification.permission === "granted" && wrapper) wrapper.style.display = "none";
-      else if (wrapper) wrapper.style.display = "flex";
-
-      if (btn) btn.onclick = (e) => {e.preventDefault(); if (notifyModal) notifyModal.classList.add("show");};
-      if (modalCancel) modalCancel.onclick = () => {if (notifyModal) notifyModal.classList.remove("show");};
-      if (notifyModal) notifyModal.onclick = (e) => {if (e.target === notifyModal) notifyModal.classList.remove("show");};
-
-      if (modalOk) {
-        modalOk.onclick = async () => {
-          if (notifyModal) notifyModal.classList.remove("show");
-          try {
-            await OneSignal.User.PushSubscription.optIn();
-            if (Notification.permission === "granted") {
-              if (wrapper) wrapper.style.display = "none";
-              alert("✔️ Bildirişnomalar yoqildi!");
-            } else if (Notification.permission === "denied") {
-              alert("❌ Bildirişnomalar bloklangan. Brauzer sozlamalaridan ruxsat berişingiz mumkin.");
-            }
-          } catch (err) {console.error("OneSignal optIn error:", err);}
-        };
-      }
-    });
-  </script>
-
-  <style>
-    /* ===== Global ===== */
-    @keyframes gradientBG {
-      0% {
-        background-position: 0% 50%
-      }
-
-      50% {
-        background-position: 100% 50%
-      }
-
-      100% {
-        background-position: 0% 50%
-      }
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Poppins', sans-serif;
-      line-height: 1.6;
-      color: #fff;
-      background: linear-gradient(270deg, #1f1f1f, #111, #222, #333);
-      background-size: 800% 800%;
-      animation: gradientBG 20s ease infinite;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      overflow-x: hidden;
-    }
-
-    html.menu-open {
-      overflow: hidden;
-    }
-
-    /* блокировка прокрутки при открытом меню */
-
-    /* ===== Text ===== */
-    h1 {
-      text-align: center;
-      margin-bottom: 40px;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, .7);
-      position: relative;
-      z-index: 7001;
-    }
-
-    .subtitle {
-      font-size: 16px;
-      color: #666;
-      max-width: 700px;
-      margin: 12px auto 30px;
-      line-height: 1.6;
-      text-align: center;
-      position: relative;
-      z-index: 2;
-    }
-
-    /* ===== Category tabs & swipe ===== */
-    .tabs-glow-wrapper {
-      position: relative;
-      z-index: 7001;
-      margin: 10px auto 30px;
-      display: flex;
-      justify-content: center;
-      max-width: 800px;
-      width: 100%;
-    }
-
-    .category-tabs {
-      display: flex;
-      gap: 5px;
-      background: rgba(0, 0, 0, .4);
-      padding: 8px;
-      border-radius: 16px;
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, .1);
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .cat-btn {
-      background: transparent;
-      border: none;
-      color: #ccc;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: 'Poppins', sans-serif;
-      transition: .3s;
-      font-size: 15px;
-      position: relative;
-    }
-
-    .cat-btn:hover {
-      background: rgba(255, 255, 255, .1);
-      color: #fff;
-    }
-
-    .cat-btn.active {
-      background: #fff;
-      color: #111;
-      box-shadow: 0 0 25px rgba(255, 255, 255, .8);
-    }
-
-    .cat-btn.has-new::after {
-      content: '';
-      position: absolute;
-      top: -2px;
-      right: -4px;
-      width: 12px;
-      height: 12px;
-      background: #FF4500;
-      border-radius: 50%;
-      border: 2px solid rgba(0, 0, 0, .4);
-      box-shadow: 0 0 8px rgba(255, 69, 0, .8);
-      animation: pulseDot 2s infinite;
-    }
-
-    @keyframes pulseDot {
-      0% {
-        transform: scale(.95);
-        box-shadow: 0 0 0 0 rgba(255, 69, 0, .7);
-      }
-
-      70% {
-        transform: scale(1);
-        box-shadow: 0 0 0 6px rgba(255, 69, 0, 0);
-      }
-
-      100% {
-        transform: scale(.95);
-        box-shadow: 0 0 0 0 rgba(255, 69, 0, 0);
-      }
-    }
-
-    .swipe-glow-wrapper {
-      position: relative;
-      z-index: 7001;
-      max-width: 800px;
-      margin: 0 auto 40px;
-      width: 100%;
-    }
-
-    .swipe-viewport {
-      width: 100%;
-      overflow-x: hidden;
-      padding: 15px 0;
-    }
-
-    .swipe-container {
-      display: flex;
-      width: 100%;
-      transition: transform .25s cubic-bezier(.25, 1, .5, 1);
-      will-change: transform, filter;
-    }
-
-    @keyframes motionBlur {
-      0% {
-        filter: blur(0)
-      }
-
-      50% {
-        filter: blur(4px)
-      }
-
-      100% {
-        filter: blur(0)
-      }
-    }
-
-    .swipe-container.is-blur {
-      animation: motionBlur .25s ease-in-out;
-    }
-
-    .swipe-slide {
-      min-width: 100%;
-      padding: 0 5px;
-    }
-
-    .button-container {
-      display: grid;
-      gap: 15px;
-      width: 100%;
-      position: relative;
-      z-index: 7001;
-    }
-
-    @media(min-width:768px) {
-      .button-container {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media(min-width:1200px) {
-      .button-container {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    /* ===== Buttons ===== */
-    .btn {
-      display: block;
-      padding: 16px 20px;
-      background: rgba(255, 255, 255, .1);
-      border: 2px solid rgba(255, 255, 255, .5);
-      border-radius: 8px;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 600;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, .3);
-      transition: all .3s;
-      opacity: 0;
-      transform: translateY(20px);
-      animation: moveBtn .5s ease forwards;
-      position: relative;
-    }
-
-    .btn:hover {
-      transform: translateY(-4px) scale(1.05);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, .4);
-      background: rgba(255, 255, 255, .95);
-      color: #111;
-    }
-
-    @keyframes moveBtn {
-      from {
-        transform: translateY(20px);
-        opacity: 0
-      }
-
-      to {
-        transform: translateY(0);
-        opacity: 1
-      }
-    }
-
-    .btn.new {
-      background: linear-gradient(45deg, #FFD700, #FFC107);
-      color: #111;
-      z-index: 20;
-      animation: pulse 1.5s infinite alternate, moveBtn .5s ease forwards;
-    }
-
-    @keyframes pulse {
-      0% {
-        transform: translateY(0) scale(1)
-      }
-
-      50% {
-        transform: translateY(-5px) scale(1.05)
-      }
-
-      100% {
-        transform: translateY(0) scale(1)
-      }
-    }
-
-    .btn .tag {
-      position: absolute;
-      top: -10px;
-      right: -10px;
-      background: #FF4500;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 500;
-      padding: 2px 10px;
-      border-radius: 6px;
-      animation: smoothMove 1.5s ease-in-out infinite;
-    }
-
-    @keyframes smoothMove {
-      0% {
-        transform: translateY(0)
-      }
-
-      50% {
-        transform: translateY(-4px)
-      }
-
-      100% {
-        transform: translateY(0)
-      }
-    }
-
-    /* ===== Hamburger button ===== */
-    .top-left-menu-toggle {
-      position: fixed;
-      top: 15px;
-      left: 15px;
-      background: rgba(255, 255, 255, .15);
-      border: none;
-      border-radius: 12px;
-      padding: 10px 12px;
-      cursor: pointer;
-      z-index: 99999;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, .4);
-      backdrop-filter: blur(6px);
-      transition: .3s;
-      width: 48px;
-      height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .top-left-menu-toggle:hover {
-      background: rgba(255, 255, 255, .35);
-      transform: scale(1.1);
-    }
-
-    .top-left-menu-toggle svg {
-      width: 26px;
-      height: 26px;
-    }
-
-    /* ===== Drawer menu ===== */
-    .menu-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, .55);
-      backdrop-filter: blur(3px);
-      -webkit-backdrop-filter: blur(3px);
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity .3s ease, visibility 0s linear .3s;
-      z-index: 100010;
-    }
-
-    .menu-overlay.show {
-      opacity: 1;
-      visibility: visible;
-      transition: opacity .3s ease;
-    }
-
-    .dropdown-menu-small {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 100vh;
-      height: 100dvh;
-      width: 80%;
-      max-width: 300px;
-      background: rgba(20, 20, 20, .97);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-right: 1px solid rgba(255, 255, 255, .08);
-      box-shadow: 8px 0 30px rgba(0, 0, 0, .6);
-      padding: calc(20px + env(safe-area-inset-top, 0px)) 14px calc(20px + env(safe-area-inset-bottom, 0px));
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      -webkit-overflow-scrolling: touch;
-      transform: translateX(-100%);
-      visibility: hidden;
-      transition: transform .3s cubic-bezier(.25, 1, .5, 1), visibility 0s linear .3s;
-      z-index: 100011;
-    }
-
-    .dropdown-menu-small.show {
-      transform: translateX(0);
-      visibility: visible;
-      transition: transform .3s cubic-bezier(.25, 1, .5, 1);
-    }
-
-    .menu-title {
-      font-size: 20px;
-      font-weight: 700;
-      padding: 4px 12px 14px;
-      margin-bottom: 6px;
-      border-bottom: 1px solid rgba(255, 255, 255, .1);
-    }
-
-    .dropdown-menu-small a {
-      color: #fff;
-      font-weight: 600;
-      font-size: 15px;
-      text-decoration: none;
-      padding: 13px 12px;
-      border-radius: 10px;
-      transition: background .2s;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .dropdown-menu-small a[hidden] {
-      display: none;
-    }
-
-    .dropdown-menu-small a:hover,
-    .dropdown-menu-small a:focus-visible {
-      background: rgba(255, 255, 255, .12);
-      outline: none;
-    }
-
-    .menu-divider {
-      height: 1px;
-      background: rgba(255, 255, 255, .1);
-      margin: 8px 6px;
-      flex-shrink: 0;
-    }
-
-    @media (prefers-reduced-motion:reduce) {
-
-      .dropdown-menu-small,
-      .menu-overlay {
-        transition: none;
-      }
-    }
-
-    /* ===== Top message / top bar ===== */
-    .top-message {
-      position: fixed;
-      top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #222;
-      color: #fff;
-      padding: 10px 20px;
-      border-radius: 10px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, .3);
-      z-index: 99999;
-      opacity: 0;
-      transition: opacity .4s ease;
-      font-size: 14px;
-      pointer-events: none;
-    }
-
-    .top-message.show {
-      opacity: 1;
-    }
-
-    .top-bar {
-      position: fixed;
-      top: 10px;
-      right: 15px;
-      z-index: 9999;
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .top-bar-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .desktop-clock {
-      font-size: 16px;
-      background: rgba(0, 0, 0, .4);
-      padding: 6px 12px;
-      border-radius: 8px;
-      backdrop-filter: blur(6px);
-      font-weight: 600;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, .4);
-      display: none;
-    }
-
-    @media (min-width:768px) {
-      .desktop-clock {
-        display: block;
-      }
-    }
-
-    .user-icon {
-      text-decoration: none;
-      background: rgba(255, 255, 255, .1);
-      color: #fff;
-      width: 44px;
-      height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, .3);
-      transition: .3s;
-      border: 1px solid rgba(255, 255, 255, .2);
-      backdrop-filter: blur(5px);
-      overflow: hidden;
-    }
-
-    .user-icon:hover {
-      transform: scale(1.1);
-      background: #2563eb;
-      border-color: #3b82f6;
-    }
-
-    .user-icon svg {
-      width: 22px;
-      height: 22px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .user-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-    }
-
-    /* ===== Notification button ===== */
-    .bottom-ui-wrapper {
-      position: relative;
-      bottom: 15px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 100000;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      pointer-events: none;
-    }
-
-    .bottom-ui-wrapper>* {
-      pointer-events: auto;
-    }
-
-    .notify-btn {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      border: none;
-      font-size: 26px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      background: linear-gradient(135deg, #ff9900, #ff4500);
-      color: #fff;
-      box-shadow: 0 6px 15px rgba(255, 69, 0, .4), inset 0 -3px 6px rgba(0, 0, 0, .15);
-      transition: transform .3s cubic-bezier(.175, .885, .32, 1.275), box-shadow .3s ease;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .notify-btn:hover,
-    .notify-btn:focus {
-      transform: scale(1.12);
-      box-shadow: 0 8px 25px rgba(255, 69, 0, .6), inset 0 -3px 6px rgba(0, 0, 0, .15);
-      outline: none;
-    }
-
-    /* ===== Season FX ===== */
-    .season-fx,
-    .snow {
-      pointer-events: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      z-index: 1;
-    }
-
-    .snowflake {
-      position: absolute;
-      top: -10px;
-      color: #fff;
-      opacity: .7;
-      font-size: 8px;
-      animation: fall linear infinite;
-    }
-
-    @keyframes fall {
-      to {
-        transform: translateY(105vh);
-      }
-    }
-
-    .season-leaf {
-      position: absolute;
-      top: -40px;
-      width: 14px;
-      height: 10px;
-      border-radius: 80% 20% 80% 20%;
-      opacity: .85;
-      animation: leafFall linear forwards;
-    }
-
-    @keyframes leafFall {
-      from {
-        transform: translate3d(var(--x0), -40px, 0) rotate(var(--r0))
-      }
-
-      to {
-        transform: translate3d(var(--x1), 110vh, 0) rotate(var(--r1))
-      }
-    }
-
-    .summer-pollen {
-      position: absolute;
-      top: -30px;
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      opacity: .35;
-      filter: blur(.6px);
-      animation: pollenFall linear forwards;
-    }
-
-    @keyframes pollenFall {
-      from {
-        transform: translate3d(var(--x0), -30px, 0)
-      }
-
-      to {
-        transform: translate3d(var(--x1), 110vh, 0)
-      }
-    }
-
-    /* ===== Notify modal ===== */
-    .custom-modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, .6);
-      backdrop-filter: blur(8px);
-      z-index: 999999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .3s ease;
-      padding: 20px;
-    }
-
-    .custom-modal-overlay.show {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .custom-modal-box {
-      background: rgba(25, 25, 25, .95);
-      border: 1px solid rgba(255, 255, 255, .15);
-      border-radius: 20px;
-      padding: 30px;
-      max-width: 360px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, .8), 0 0 20px rgba(255, 153, 0, .2);
-      transform: translateY(20px) scale(.95);
-      transition: transform .3s cubic-bezier(.175, .885, .32, 1.275);
-    }
-
-    .custom-modal-overlay.show .custom-modal-box {
-      transform: translateY(0) scale(1);
-    }
-
-    .custom-modal-icon {
-      font-size: 42px;
-      margin-bottom: 15px;
-      display: inline-block;
-      animation: modalBellPulse 2s infinite;
-    }
-
-    @keyframes modalBellPulse {
-
-      0%,
-      100% {
-        transform: rotate(0)
-      }
-
-      20% {
-        transform: rotate(14deg)
-      }
-
-      40% {
-        transform: rotate(-14deg)
-      }
-
-      60% {
-        transform: rotate(7deg)
-      }
-
-      80% {
-        transform: rotate(-7deg)
-      }
-    }
-
-    .custom-modal-title {
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .custom-modal-desc {
-      font-size: 14px;
-      color: #bbb;
-      margin-bottom: 25px;
-      line-height: 1.5;
-    }
-
-    .custom-modal-buttons {
-      display: flex;
-      gap: 12px;
-    }
-
-    .custom-modal-btn {
-      flex: 1;
-      padding: 12px;
-      border-radius: 12px;
-      border: none;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      transition: .2s;
-      font-family: 'Poppins', sans-serif;
-    }
-
-    .custom-modal-btn.cancel {
-      background: rgba(255, 255, 255, .08);
-      color: #ccc;
-    }
-
-    .custom-modal-btn.cancel:hover {
-      background: rgba(255, 255, 255, .15);
-      color: #fff;
-    }
-
-    .custom-modal-btn.ok {
-      background: linear-gradient(135deg, #ff9900, #ff4500);
-      color: #fff;
-      box-shadow: 0 4px 15px rgba(255, 69, 0, .4);
-    }
-
-    .custom-modal-btn.ok:hover {
-      transform: scale(1.03);
-      box-shadow: 0 6px 20px rgba(255, 69, 0, .6);
-    }
-
-    /* ===== Maintenance screen ===== */
-    .maintenance-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      background: rgba(10, 10, 10, .85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      z-index: 999999;
-      display: none;
-      justify-content: center;
-      align-items: center;
-      opacity: 0;
-      transition: opacity .3s ease;
-      padding: 20px;
-    }
-
-    .maintenance-overlay.active {
-      display: flex;
-      opacity: 1;
-    }
-
-    .maintenance-card {
-      background: rgba(25, 25, 25, .6);
-      border: 1px solid rgba(255, 255, 255, .05);
-      border-radius: 16px;
-      padding: 50px 40px;
-      max-width: 460px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 30px 60px rgba(0, 0, 0, .7);
-    }
-
-    .maintenance-icon {
-      color: #fff;
-      font-size: 80px;
-      font-weight: 800;
-      margin-bottom: 5px;
-      line-height: 1;
-      letter-spacing: 2px;
-    }
-
-    .maintenance-title {
-      color: #fff;
-      font-size: 22px;
-      font-weight: 600;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .maintenance-desc {
-      color: #888;
-      font-size: 15px;
-      line-height: 1.6;
-    }
-
-    /* ===== Info section ===== */
-    .info-section {
-      max-width: 900px;
-      margin: 50px auto;
-      background: rgba(0, 0, 0, .4);
-      padding: 25px;
-      border-radius: 12px;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 8px 25px rgba(0, 0, 0, .4);
-      position: relative;
-      z-index: 2;
-    }
-
-    .info-section h2 {
-      margin-bottom: 20px;
-      font-size: 28px;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .info-section h3 {
-      margin-top: 25px;
-    }
-
-    .info-section p {
-      margin-bottom: 15px;
-    }
-
-    /* ===== VIP кнопки (новый дизайн) ===== */
-    @keyframes vipShine {
-      from {
-        background-position: 100% 0, 0 0, 0 0;
-      }
-
-      to {
-        background-position: 0% 0, 0 0, 0 0;
-      }
-    }
-
-    .btn.vip {
-      color: #ffe9a8;
-      border: 2px solid transparent;
-      /* 1 слой — блик, 2 слой — тёмная подложка, 3 слой — золотая рамка */
-      background-image:
-        linear-gradient(110deg, transparent 35%, rgba(255, 226, 140, .28) 50%, transparent 65%),
-        linear-gradient(145deg, rgba(44, 34, 10, .96), rgba(18, 14, 6, .96)),
-        linear-gradient(135deg, #fff1a8 0%, #f5b700 45%, #b8741a 100%);
-      background-size: 250% 100%, 100% 100%, 100% 100%;
-      background-repeat: no-repeat;
-      background-origin: padding-box, padding-box, border-box;
-      background-clip: padding-box, padding-box, border-box;
-      background-position: 100% 0, 0 0, 0 0;
-      box-shadow: 0 4px 18px rgba(255, 200, 50, .18), inset 0 0 14px rgba(255, 200, 50, .08);
-      text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
-      animation: moveBtn .5s ease forwards, vipShine 3.6s linear infinite;
-    }
-
-    .btn.vip:hover {
-      color: #1a1200;
-      text-shadow: none;
-      background: linear-gradient(135deg, #fff1a8, #ffc933 50%, #f59e0b);
-      box-shadow: 0 10px 28px rgba(255, 190, 40, .45);
-    }
-
-    /* VIP + YANGI вместе: пульсация остаётся, дизайн VIP сохраняется */
-    .btn.new.vip {
-      color: #ffe9a8;
-      animation: pulse 1.5s infinite alternate, moveBtn .5s ease forwards, vipShine 3.6s linear infinite;
-    }
-
-    .btn.new.vip:hover {
-      color: #1a1200;
-    }
-
-    /* Бейдж VIP слева сверху (YANGI остаётся справа на своём месте) */
-    .btn.vip .vip-badge {
-      position: absolute;
-      top: -11px;
-      left: 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: linear-gradient(135deg, #fff1a8, #f5b700 60%, #d98a00);
-      color: #2a1a00;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: .5px;
-      padding: 2px 9px 2px 7px;
-      border-radius: 6px;
-      box-shadow: 0 2px 10px rgba(255, 200, 50, .55);
-      text-shadow: none;
-      z-index: 25;
-    }
-
-    .btn.vip .vip-badge svg {
-      width: 12px;
-      height: 12px;
-      fill: currentColor;
-    }
-
-    #dropdown-menu .langrow {
-      display: flex;
-      gap: .35rem;
-      flex-wrap: wrap;
-      padding: .6rem .9rem
-    }
-
-    #dropdown-menu .langpill {
-      font: 600 .72rem/1 system-ui, sans-serif;
-      letter-spacing: .05em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: #8f8f9c;
-      padding: .45rem .6rem;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, .08);
-      transition: color .15s, background .15s
-    }
-
-    #dropdown-menu .langpill:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, .06)
-    }
-
-    #dropdown-menu .langpill.is-active {
-      background: #c8ff3d;
-      color: #0e0e14;
-      border-color: transparent
-    }
-  </style>
-
-<link rel="canonical" href="https://prank-as.uz/">
-<meta property="og:url" content="https://prank-as.uz/">
-<meta property="og:locale" content="uz_UZ">
-<link rel="alternate" hreflang="uz" href="https://prank-as.uz/">
-<link rel="alternate" hreflang="ru-UZ" href="https://prank-as.uz/">
-<link rel="alternate" hreflang="en-UZ" href="https://prank-as.uz/">
-<link rel="alternate" hreflang="uz-TJ" href="https://prank-as.uz/">
-<link rel="alternate" hreflang="ru-KZ" href="https://prank-as.uz/kz/">
-<link rel="alternate" hreflang="ru-KG" href="https://prank-as.uz/kg/">
-<link rel="alternate" hreflang="x-default" href="https://prank-as.uz/en/">
-<link rel="alternate" hreflang="ru" href="https://prank-as.uz/ru/">
-<link rel="alternate" hreflang="kk" href="https://prank-as.uz/kz/">
-<link rel="alternate" hreflang="ky" href="https://prank-as.uz/kg/">
-<link rel="alternate" hreflang="en" href="https://prank-as.uz/en/">
-</head>
-
-<body>
-
-  <!-- Техработы -->
-  <div class="maintenance-overlay" id="maintenanceOverlay">
-    <div class="maintenance-card">
-      <div class="maintenance-icon">503</div>
-      <h2 class="maintenance-title">Texnik işlar olib borilmoqda</h2>
-      <p class="maintenance-desc">Platforma vaqtinça işlamayapti. Biz tizimni yangilayapmiz.<br>Bir neça kunda qaytamiz.
-      </p>
-    </div>
-  </div>
-
-  <!-- Plus Tasdiqlash Oynasi -->
-  <div class="custom-modal-overlay" id="vipModal">
-    <div class="custom-modal-box">
-      <div class="custom-modal-title">Plus</div>
-      <div class="custom-modal-desc">Bu funksiyadan foydalaniş uçun röyxatdan öting yoki kiring.</div>
-      <div class="custom-modal-buttons">
-        <button class="custom-modal-btn cancel" id="vipModalCancel">Bekor qiliş</button>
-        <button class="custom-modal-btn ok" id="vipModalOk">Davom etiş</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Bildirishnoma tasdiqlash oynasi -->
-  <div class="custom-modal-overlay" id="notifyModal">
-    <div class="custom-modal-box">
-      <div class="custom-modal-icon">🔔</div>
-      <div class="custom-modal-title">Bildirişnomalar yoqilsinmi?</div>
-      <div class="custom-modal-desc">Yangiliklardan xabardor böliş uçun.</div>
-      <div class="custom-modal-buttons">
-        <button class="custom-modal-btn cancel" id="modalCancel">Bekor qiliş</button>
-        <button class="custom-modal-btn ok" id="modalOk">OK</button>
-      </div>
-    </div>
-  </div>
-
-  <audio id="clickSound" preload="auto">
-    <source src="/media/click.mp3" type="audio/mpeg">
-  </audio>
-  <audio id="errorSound" preload="auto">
-    <source src="/media/error.mp3" type="audio/mpeg">
-  </audio>
-
-  <header class="top-bar">
-    <div class="top-bar-right">
-      <div class="desktop-clock" id="desktopClock">Hozir...</div>
-      <a href="/auth" class="user-icon" id="userIcon" title="Kiriş">
-        <svg viewBox="0 0 24 24">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-          <circle cx="12" cy="7" r="4"></circle>
-        </svg>
-      </a>
-    </div>
-  </header>
-
-  <h1>Prank-as orqali döstlaringiz bilan hazillaşing!</h1>
-  <p class="subtitle">Prank-as — tajriba va köngiloçar maqsadlarda yaratilgan onlayn platforma. <br><strong>Sayt
-      yangilandi!</strong></p>
-
-  <div class="tabs-glow-wrapper">
-    <div class="category-tabs">
-      <button class="cat-btn active" data-index="0">Pranklar</button>
-      <button class="cat-btn" data-index="1">Instrumentlar</button>
-      <button class="cat-btn" data-index="2">Boşqa</button>
-    </div>
-  </div>
-
-  <div class="swipe-glow-wrapper">
-    <div class="swipe-viewport">
-      <div class="swipe-container" id="swipeContainer">
-
-        <div class="swipe-slide">
-          <div class="button-container">
-            <a class="btn" href="/soxta-parol-aniqlovchi">Soxta parol aniqlovçi</a>
-            <a class="btn" href="/soxta-balans-aniqlovchi">Soxta balans aniqlovçi</a>
-            <a class="btn" href="/soxta-ulanish-sistemasi">Soxta ulaniş sistemasi</a>
-            <a class="btn" href="/soxta-uyin-bank-kartasi">Soxta öyin bank kartasi</a>
-            <a class="btn" href="/soxta-wifi-parol-aniqlovchi">Soxta Wi-Fi parol aniqlovçi</a>
-            <a class="btn vip" href="/soxta-wifi-parol-joylashuv-aniqlovchi">Soxta Wi-Fi pa rol aniqlovçi PRO</a>
-            <a class="btn" href="/soxta-joylashuv-aniqlovchi">Soxta joylaşuv aniqlovçi</a>
-            <a class="btn" href="/soxta-random-yashash-joyi">Soxta random yaşaş joyi</a>
-            <a class="btn" href="/soxta-shaxs-aniqlovchi">Soxta şaxs aniqlovçi</a>
-          </div>
-        </div>
-
-        <div class="swipe-slide">
-          <div class="button-container">
-            <a class="btn" href="/ovoz-olchovchi">Ovoz ölchovchi</a>
-            <a class="btn" href="/tekst-ovoz">Tekst → Ovoz</a>
-            <a class="btn" href="/ai-kamera">Aqlli kamera</a>
-            <a class="btn" href="/kuzatuv-kamerasi">Kuzatuv kamerasi (telefon orqali)</a>
-            <a class="btn" href="/kolgin">Kolgin - harakat trekeri</a>
-            <a class="btn new vip" href="/avto-raqam-aniqlovchi">Avtoraqam aniqlovçi - SI</a>
-          </div>
-        </div>
-
-        <div class="swipe-slide">
-          <div class="button-container">
-            <a class="btn" href="/avtoraqam-rasm-generatori">Avtoraqam rasm generatori</a>
-            <a class="btn" href="/oyin-barabani">Öyin barabani</a>
-            <a class="btn" href="/musiqa-zarba-kuzatuvchi">Musiqa pleyeri</a>
-            <a class="btn" href="/avtomobil-yoli">Avtomobil yöli</a>
-            <a class="btn" href="/mening-honam">"Mening xonam"</a>
-            <a class="btn" href="/rangligradient">Rangli sensor</a>
-            <a class="btn vip" href="/3d-qol-boshqaruvi">3D Şakl boşqaruvi</a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-  <p class="subtitle">Vaqti-vaqti bilan yangilanib turadigan faktlar:</p>
-
-  <section class="info-section">
-    <h2>👤 Saytda Röyxatdan Ötişning 10 ta Afzalligi</h2>
-    <p>Saytda röyxatdan ötiş va şaxsiy profil oçiş nima uçun kerak? Quyida sizga şaxsiy akkauntning asosiy qulayliklari
-      va afzalliklarini keltirib ötamiz.</p>
-
-    <h3>1️⃣ Şaxsiy profil va qulaylik</h3>
-    <p>Röyxatdan ötiş saytda özingizning şaxsiy makoningizni yaratiş imkonini beradi. Bu orqali interfeys va barça
-      imkoniyatlar aynan sizning xohişingizga moslaşadi.</p>
-    <h3>2️⃣ Xavfsiz va işonçli kiriş</h3>
-    <p>Zamonaviy şifrlaş texnologiyalari ma'lumotlaringizning maxfiyligini va şaxsiy sahifangiz begona şaxslardan
-      himoyalanganini kafolatlaydi.</p>
-    <h3>3️⃣ Qurilmalararo sinxronizatsiya</h3>
-    <p>Istalgan qurilmadan — xoh telefon, xoh kompyuterdan kiring, barça şaxsiy sozlamalaringiz va ma'lumotlaringiz
-      doimo özingiz bilan birga böladi.</p>
-    <h3>4️⃣ Tezkor avtorizatsiya (OAuth)</h3>
-    <p>Har safar murakkab formalar töldiriş yoki uzun parollar yodda saqlaş şart emas — Google yoki Telegram orqali
-      birgina tugma bosiş bilan tezda kiriş mumkin.</p>
-    <h3>5️⃣ Faollik va vaqtni kuzatiş</h3>
-    <p>Tizim saytda qança vaqt ötkazganingizni va qaysi qiziqarli bölimlardan köproq foydalanganingizni qulay tarzda
-      hisoblab borişga yordam beradi.</p>
-    <h3>6️⃣ Maxsus xabarnomalar va yangiliklar</h3>
-    <p>Saytda yangi pranklar, qiziqarli funksiyalar yoki özgarişlar paydo bölganda, ulardan birinçilardan bölib xabardor
-      böliş imkoniyati yaratiladi.</p>
-    <h3>7️⃣ Botlar va spamdan himoya</h3>
-    <p>Röyxatdan ötiş tizimi platformani turli xil avtomatlaştirilgan spam-hujumlar va soxta akkauntlardan toza saqlaşga
-      xizmat qiladi.</p>
-    <h3>8️⃣ Kelgusidagi yangi imkoniyatlar</h3>
-    <p>Saytga qöşiladigan reytinglar, yutuqlar yoki şaxsiy bonuslar tizimida öz örningizga ega böliş uçun şaxsiy akkaunt
-      muhim asos hisoblanadi.</p>
-    <h3>9️⃣ Qayta aloqa qulayligi</h3>
-    <p>Sayt ma'muriyati bilan boğlaniş, fikr-mulohazalar qoldiriş va yordam oliş jarayonlari röyxatdan ötgan
-      foydalanuvçilar uçun ança osonlaşadi.</p>
-    <h3>🔟 Töliq nazorat</h3>
-    <p>öz profilingizdagi ma'lumotlarni istalgan vaqtda özgartiriş, yangilaş yoki sozlamalarni özingizga moslab boşqariş
-      imkoniga ega bölasiz.</p>
-
-    <p style="margin-top:30px; font-weight:600;">🔚 Xulosa: şaxsiy akkaunt yaratiş platformadan yanada xavfsiz, qulay va
-      tölaqonli foydalaniş imkonini beradi.</p>
-  </section>
-
-  <!-- ===== Hamburger + Drawer ===== -->
-  <button class="top-left-menu-toggle" id="menuToggle" aria-label="Menyuni oçiş" aria-expanded="false"
-    aria-controls="dropdown-menu">
-    <svg viewBox="0 0 24 24">
-      <path d="M3 6h18M3 12h18M3 18h18" stroke="white" stroke-width="2" stroke-linecap="round" />
-    </svg>
-  </button>
-
-  <div class="menu-overlay" id="menuOverlay"></div>
-
-  <nav id="dropdown-menu" class="dropdown-menu-small" aria-label="Asosiy menyu">
-    <div class="menu-title">Prank-as</div>
-
-    <a href="/ilovani-yuklab-oliş">Ilovani örnatiş
-    </a>
-    <a href="/baholash">Fikr qoldiriş</a>
-    <a href="https://help.prank-as.uz">Yordam</a>
-    <a href="https://old.prank-as.uz">Oldingi saytga qaytiş</a>
-
-    <div class="menu-divider"></div>
-
-    <a href="/about">About</a>
-    <a href="/contact">Contact</a>
-    <a href="/disclaimer">Disclaimer</a>
-    <a href="/privacypolicy">Privacy policy</a>
-
-    <div class="menu-divider"></div>
-    <div class="langrow" role="group" aria-label="Tilni tanlash">
-      <a href="/" data-lang="uz" hreflang="uz" class="langpill is-active" aria-current="true">O'z</a>
-      <a href="/ru/" data-lang="ru" hreflang="ru" class="langpill">Ru</a>
-      <a href="/kz/" data-lang="kz" hreflang="kk" class="langpill">Kz</a>
-      <a href="/kg/" data-lang="kg" hreflang="ky" class="langpill">Kg</a>
-      <a href="/en/" data-lang="en" hreflang="en" class="langpill">En</a>
-    </div>
-  </nav>
-
-  <div class="top-message" id="topMsg"></div>
-
-  <div class="bottom-ui-wrapper">
-  <button class="notify-btn" aria-label="Bildirishnomalar">🔔</button>
-</div>
-
-  <script>
-    /* ==========================================================================
-       BAYROQ KUNI · 18-noyabr
-       --------------------------------------------------------------------------
-       Интро ко дню принятия государственного флага (18.11.1991, закон № 407-XII).
-       Флаг рисуется на canvas по официальному построению, волнуется синусоидальной
-       «тканью» и уходит вправо, стирая затемнение слева направо — сайт открывается.
-    
-       · Только 18 ноября, не чаще раза в день. Превью в любой день: ?bayroq=1
-       · Скип: клик / Esc / кнопка. prefers-reduced-motion — статичный показ.
-       · Уважает режим техработ (isMaintenanceMode) и economy-режим трафика.
-       ========================================================================== */
-    (() => {
-      'use strict';
-
-      const CFG = {
-        month: 10, day: 18,            // ноябрь (месяцы с нуля)
-        adoptedYear: 1991,
-        storageKey: 'pas:bayroq-kuni',
-        holdMs: 10000,                  // от появления до начала ухода
-        wipeMs: 950,                   // длительность стирания занавеса
-        waveSpeed: 3.0,                // скорость «ветра», рад/с
-        waveAmp: 0.10                  // амплитуда волны, доля высоты флага
-      };
-
-      /* ----- Условия показа ----- */
-      const now = new Date();
-      const forced = new URLSearchParams(location.search).get('bayroq') === '1';
-      const maintenance = typeof isMaintenanceMode !== 'undefined' && isMaintenanceMode;
-
-      if (!forced) {
-        if (now.getMonth() !== CFG.month || now.getDate() !== CFG.day) return;
-        if (maintenance) return;
-        if (navigator.connection && navigator.connection.saveData) return;
-        const stamp = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
-        try {
-          if (localStorage.getItem(CFG.storageKey) === stamp) return;
-          localStorage.setItem(CFG.storageKey, stamp);
-        } catch (_) { /* приватный режим — показываем без лимита */}
-      }
-      if (document.hidden) return;
-
-      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const years = now.getFullYear() - CFG.adoptedYear;
-
-      /* ----- Геометрия флага:官方 построение, единицы — см на полотне 250×125 -----
-         Полосы 40, каймы 2.5; полумесяц и звёзды в прямоугольнике 75×30
-         в 20 см от древка; звёзды Ø6 с шагом 12, ряды 3-4-5 прижаты вправо. */
-      const GEO = {
-        w: 250, h: 125, stripe: 40, fimb: 2.5,
-        blue: '#0099B5', white: '#FFFFFF', green: '#1EB53A', red: '#CE1126',
-        moon: {cx: 35, cy: 20, r: 15, shift: 5},
-        starR: 3,
-        stars: [[68, 8], [80, 8], [92, 8],
-        [56, 20], [68, 20], [80, 20], [92, 20],
-        [44, 32], [56, 32], [68, 32], [80, 32], [92, 32]]
-      };
-
-      function paintFlag(g, s) {
-        const band = (y, h, c) => {g.fillStyle = c; g.fillRect(0, y * s, GEO.w * s, h * s);};
-        band(0, 40, GEO.blue);
-        band(40, 2.5, GEO.red);
-        band(42.5, 40, GEO.white);
-        band(82.5, 2.5, GEO.red);
-        band(85, 40, GEO.green);
-
-        // Полумесяц: белый диск минус синий, сдвинутый к свободному краю
-        g.fillStyle = GEO.white;
-        g.beginPath(); g.arc(35 * s, 20 * s, 15 * s, 0, Math.PI * 2); g.fill();
-        g.fillStyle = GEO.blue;
-        g.beginPath(); g.arc(40 * s, 20 * s, 15 * s, 0, Math.PI * 2); g.fill();
-
-        // 12 звёзд: правильная пентаграмма, вершина вверх
-        g.fillStyle = GEO.white;
-        const inner = GEO.starR * 0.381966;
-        for (const [x, y] of GEO.stars) {
-          g.beginPath();
-          for (let i = 0; i < 10; i++) {
-            const a = -Math.PI / 2 + i * Math.PI / 5;
-            const r = (i % 2 ? inner : GEO.starR) * s;
-            i ? g.lineTo(x * s + r * Math.cos(a), y * s + r * Math.sin(a))
-              : g.moveTo(x * s + r * Math.cos(a), y * s + r * Math.sin(a));
-          }
-          g.closePath(); g.fill();
-        }
-      }
-
-      // Исходник флага в повышенном разрешении — из него нарезаются срезы волны
-      const off = document.createElement('canvas');
-      off.width = 1250; off.height = 625;
-      paintFlag(off.getContext('2d'), 5);
-
-      /* ----- Разметка и стили (изолированный префикс bk-) ----- */
-      const styleEl = document.createElement('style');
-      styleEl.textContent = `
-    .bk-overlay{position:fixed;inset:0;z-index:1000000;display:flex;align-items:center;justify-content:center;pointer-events:none;
-      background:radial-gradient(120% 90% at 12% -10%,rgba(0,153,181,.18),transparent 55%),
-                 radial-gradient(130% 100% at 88% 110%,rgba(30,181,58,.14),transparent 55%),#0a0e12;
-      opacity:0;clip-path:inset(0 0 0 0);transition:opacity .45s ease;
-      overflow:hidden;user-select:none;-webkit-user-select:none;outline:none;--bk-wipe:${CFG.wipeMs}ms}
-    .bk-overlay.is-in{opacity:1}
-    .bk-overlay.is-leaving{clip-path:inset(0 0 0 100%);
-      transition:clip-path var(--bk-wipe) cubic-bezier(.65,.05,.86,.35);will-change:clip-path}
-    .bk-stage{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px;
-      transform:translateX(-118vw);transition:transform 1s cubic-bezier(.16,1,.3,1);will-change:transform}
-    .bk-overlay.is-in .bk-stage{transform:translateX(0)}
-    .bk-overlay.is-leaving .bk-stage{transform:translateX(118vw);
-      transition:transform calc(var(--bk-wipe) - 100ms) cubic-bezier(.5,0,.75,.2)}
-    .bk-flag{display:block;filter:drop-shadow(0 26px 44px rgba(0,0,0,.55));
-      animation:bkSway 5.2s ease-in-out infinite alternate}
-    @keyframes bkSway{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
-    .bk-copy{margin-top:34px}
-    .bk-copy>*{opacity:0;transform:translateY(16px);
-      transition:opacity .55s ease,transform .55s cubic-bezier(.16,1,.3,1)}
-    .bk-overlay.is-in .bk-copy>*{opacity:1;transform:none}
-    .bk-overlay.is-in .bk-eyebrow{transition-delay:.4s}
-    .bk-overlay.is-in .bk-title{transition-delay:.55s}
-    .bk-overlay.is-in .bk-line{transition-delay:.7s}
-    .bk-overlay.is-leaving .bk-copy{opacity:0;transition:opacity .2s ease}
-    .bk-eyebrow{font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#8fd8e6}
-    .bk-title{margin:10px 0 12px;font-size:clamp(34px,7.5vw,62px);font-weight:900;line-height:1.05;
-      letter-spacing:-.02em;color:#fff;text-shadow:0 2px 24px rgba(0,153,181,.35)}
-    .bk-line{font-size:15px;line-height:1.6;color:rgba(255,255,255,.62);max-width:44ch;margin:0 auto}
-    .bk-skip{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));
-      transform:translateX(-50%);font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;
-      color:rgba(255,255,255,.75);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
-      padding:10px 22px;border-radius:999px;cursor:pointer;touch-action:manipulation;pointer-events:auto;
-      backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-      opacity:0;transition:opacity .5s ease 1.15s,background .2s ease;-webkit-tap-highlight-color:transparent}
-    .bk-overlay.is-in .bk-skip{opacity:1}
-    .bk-skip:hover{background:rgba(255,255,255,.14);color:#fff}
-    .bk-skip:focus-visible{outline:2px solid #8fd8e6;outline-offset:3px}
-    .bk-overlay.is-leaving .bk-skip{opacity:0;transition:opacity .15s ease}
-    @media (max-height:500px){
-      .bk-copy{margin-top:18px}
-      .bk-title{font-size:clamp(26px,6vw,40px)}
-      .bk-line{font-size:13px}
-    }
-    @media (prefers-reduced-motion:reduce){
-      .bk-stage,.bk-overlay.is-in .bk-stage,.bk-overlay.is-leaving .bk-stage{transform:none;transition:none}
-      .bk-flag{animation:none}
-      .bk-copy>*{transform:none}
-      .bk-overlay.is-leaving{clip-path:none;opacity:0;transition:opacity .45s ease}
-    }`;
-      document.head.appendChild(styleEl);
-
-      const overlay = document.createElement('div');
-      overlay.className = 'bk-overlay';
-      overlay.tabIndex = -1;
-      overlay.setAttribute('role', 'dialog');
-      overlay.setAttribute('aria-modal', 'true');
-      overlay.setAttribute('aria-labelledby', 'bk-title');
-      overlay.innerHTML = `
-    <div class="bk-stage">
-      <canvas class="bk-flag" aria-hidden="true"></canvas>
-      <div class="bk-copy">
-        <div class="bk-eyebrow">18-noyabr — Davlat bayroği kuni</div>
-        <h2 class="bk-title" id="bk-title">Bayroğimiz ${years} da!</h2>
-        <p class="bk-line">1991-yilning şu kunida Özbekiston öz davlat bayroğini qabul qilgan.</p>
-      </div>
-    </div>
-    <button class="bk-skip" type="button">Ötkazib yuboriş</button>`;
-
-      const canvas = overlay.querySelector('.bk-flag');
-      const ctx = canvas.getContext('2d');
-      if (!ctx) {styleEl.remove(); return;}
-
-      /* ----- Размеры canvas с учётом вьюпорта и Retina ----- */
-      const dpr = Math.min(devicePixelRatio || 1, 2);
-      let cw = 0, ch = 0, flagH = 0, amp = 0;
-
-      function fit() {
-        const byWidth = innerWidth * (innerWidth < 600 ? .84 : .62);
-        const byHeight = Math.max(230, (innerHeight - 230) / .67);
-        const w = Math.min(byWidth, 540, byHeight);
-        flagH = w / 2;
-        canvas.style.width = w + 'px';
-        canvas.style.height = flagH * 1.34 + 'px';
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(flagH * 1.34 * dpr);
-        cw = canvas.width; ch = canvas.height;
-        amp = flagH * CFG.waveAmp * dpr;
-      }
-
-      /* ----- Волна: вертикальные срезы + светотень по фазе ----- */
-      function draw(t) {
-        ctx.clearRect(0, 0, cw, ch);
-        const baseH = flagH * dpr;
-
-        if (reduced) { // статичный кадр без искажений
-          ctx.drawImage(off, 0, 0, off.width, off.height, 0, (ch - baseH) / 2, cw, baseH);
-          return;
-        }
-        const slice = Math.max(2, Math.round(2 * dpr));
-        const midY = ch / 2;
-        for (let x = 0; x < cw; x += slice) {
-          const p = x / cw;
-          const ph = p * Math.PI * 2 * 1.15 - t * CFG.waveSpeed;
-          const env = .35 + .65 * p; // у древка спокойнее, свободный край живее
-          const dy = amp * env * (.75 * Math.sin(ph) + .25 * Math.sin(ph * 2.15 + 1.7));
-          const h = baseH * (1 - .05 * env * (.5 + .5 * Math.cos(ph)));
-          const y = midY + dy - h / 2;
-          const sw = Math.min(slice + 1, cw - x);
-          const sx = p * off.width;
-          const srcW = Math.min(off.width * sw / cw, off.width - sx);
-          ctx.drawImage(off, sx, 0, srcW, off.height, x, y, sw, h);
-
-          const light = Math.cos(ph) * env;
-          if (light > .03) {
-            ctx.fillStyle = `rgba(255,255,255,${(light * .14).toFixed(3)})`;
-            ctx.fillRect(x, y, sw, h);
-          } else if (light < -.03) {
-            ctx.fillStyle = `rgba(4,18,28,${(-light * .2).toFixed(3)})`;
-            ctx.fillRect(x, y, sw, h);
-          }
-        }
-      }
-
-      /* ----- Таймлайн и события ----- */
-      let raf = 0, t0 = 0, holdTimer = 0, killTimer = 0;
-      let leaving = false, destroyed = false;
-      const prevFocus = document.activeElement;
-
-      const frame = ts => {
-        if (!t0) t0 = ts;
-        draw((ts - t0) / 1000);
-        raf = requestAnimationFrame(frame);
-      };
-
-      function destroy() {
-        if (destroyed) return;
-        destroyed = true;
-        cancelAnimationFrame(raf);
-        clearTimeout(holdTimer); clearTimeout(killTimer);
-        document.removeEventListener('keydown', onKey);
-        document.removeEventListener('visibilitychange', onVis);
-        removeEventListener('resize', onResize);
-        overlay.remove();
-        styleEl.remove();
-        document.documentElement.classList.remove('menu-open');
-        if (prevFocus && prevFocus.isConnected && prevFocus.focus) prevFocus.focus({preventScroll: true});
-      }
-
-      function leave() {
-        if (leaving || destroyed) return;
-        leaving = true;
-        clearTimeout(holdTimer);
-        overlay.classList.add('is-leaving');
-        killTimer = setTimeout(destroy, (reduced ? 450 : CFG.wipeMs) + 120);
-      }
-
-      const onKey = e => {if (e.key === 'Escape') leave();};
-      const onVis = () => {if (document.hidden) destroy();};
-      const onResize = () => {fit(); if (reduced) draw(0);};
-
-      overlay.addEventListener('pointerdown', leave);
-      document.addEventListener('keydown', onKey);
-      document.addEventListener('visibilitychange', onVis);
-      addEventListener('resize', onResize);
-
-      /* ----- Старт ----- */
-      fit();
-      document.documentElement.classList.add('menu-open'); // блокировка прокрутки, как у меню
-      document.body.appendChild(overlay);
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        overlay.classList.add('is-in');
-        overlay.focus({preventScroll: true});
-      }));
-      if (reduced) draw(0); else raf = requestAnimationFrame(frame);
-      holdTimer = setTimeout(leave, reduced ? 2300 : CFG.holdMs);
-    })();
-  </script>
-  
-  <script>
-    // Верхнее сообщение
-    function showMessage(text, time = 2500) {
-      const msg = document.getElementById('topMsg');
-      msg.textContent = text;
-      msg.classList.add('show');
-      setTimeout(() => msg.classList.remove('show'), time);
-    }
-// Service Worker
-    if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('/service-worker.js', {updateViaCache: 'none'}));
-}
-
-    // ===== Drawer menu =====
-    (() => {
-      const toggleBtn = document.getElementById('menuToggle');
-      const drawer = document.getElementById('dropdown-menu');
-      const backdrop = document.getElementById('menuOverlay');
-      const root = document.documentElement;
-
-      const isOpen = () => drawer.classList.contains('show');
-
-      function openMenu() {
-        drawer.classList.add('show');
-        backdrop.classList.add('show');
-        root.classList.add('menu-open');
-        toggleBtn.setAttribute('aria-expanded', 'true');
-        const first = drawer.querySelector('a:not([hidden])');
-        if (first) setTimeout(() => first.focus({preventScroll: true}), 50);
-      }
-
-      function closeMenu(returnFocus = true) {
-        if (!isOpen()) return;
-        drawer.classList.remove('show');
-        backdrop.classList.remove('show');
-        root.classList.remove('menu-open');
-        toggleBtn.setAttribute('aria-expanded', 'false');
-        if (returnFocus) toggleBtn.focus({preventScroll: true});
-      }
-
-      toggleBtn.addEventListener('click', () => isOpen() ? closeMenu() : openMenu());
-      backdrop.addEventListener('click', () => closeMenu());
-
-      // Клик в любой пустой зоне вне шторки и вне кнопки
-      document.addEventListener('click', (e) => {
-        if (isOpen() && !drawer.contains(e.target) && !toggleBtn.contains(e.target)) closeMenu();
-      });
-
-      document.addEventListener('keydown', (e) => {if (e.key === 'Escape') closeMenu();});
-
-      // Закрываем меню после выбора пункта
-      drawer.addEventListener('click', (e) => {
-        const link = e.target.closest('a');
-        if (link && link.id !== 'installAppBtn') closeMenu(false);
-      });
-
-      window.addEventListener('resize', () => {if (window.innerWidth >= 1200) closeMenu(false);});
-    })();
-
-    // Часы
-    function updateClock() {
-      const now = new Date();
-      const p = (n) => String(n).padStart(2, '0');
-      document.getElementById("desktopClock").textContent =
-        `${p(now.getHours())}:${p(now.getMinutes())}:${p(now.getSeconds())} | ${p(now.getDate())}:${p(now.getMonth() + 1)}:${now.getFullYear()}`;
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-
-
-    // Новые кнопки наверх + тег
-    const containers = document.querySelectorAll('.button-container');
-    containers.forEach(container => {
-      Array.from(container.querySelectorAll('.btn.new')).forEach(btn => {
-        const tag = document.createElement('span');
-        tag.className = 'tag';
-        tag.textContent = 'YANGI';
-        btn.appendChild(tag);
-        container.prepend(btn);
-      });
-    });
-
-    // Задержки анимации
-    let globalBtnIndex = 0;
-    containers.forEach(container => {
-      Array.from(container.children).forEach(btn => {
-        btn.style.animationDelay = `${globalBtnIndex * 0.1}s`;
-        globalBtnIndex++;
-      });
-    });
-
-    // Вкладки + свайп-слайды
-    const catTabs = document.querySelectorAll('.cat-btn');
-    const swipeCont = document.getElementById('swipeContainer');
-    const slides = document.querySelectorAll('.swipe-slide');
-
-    slides.forEach((slide, index) => {
-      if (slide.querySelector('.btn.new') && !catTabs[index].classList.contains('active')) {
-        catTabs[index].classList.add('has-new');
-      }
-    });
-
-    catTabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        if (tab.classList.contains('active')) return;
-        tab.classList.remove('has-new');
-        catTabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        const index = tab.getAttribute('data-index');
-        swipeCont.classList.remove('is-blur');
-        void swipeCont.offsetWidth;
-        swipeCont.classList.add('is-blur');
-        swipeCont.style.transform = `translateX(-${index * 100}%)`;
-        setTimeout(() => swipeCont.classList.remove('is-blur'), 250);
-      });
-    });
-  </script>
-
-  <!-- Авторизация через Cloudflare Worker и D1 (Вместо Supabase) -->
-  <script type="module">
-    const WORKER_URL = "https://auth.prank-as.uz";
-
-    async function checkUserSession() {
-      const token = localStorage.getItem("session_token");
-      const userIcon = document.getElementById('userIcon');
-
-      if (!token || !userIcon) return;
-
-      try {
-        const res = await fetch(`${WORKER_URL}/api/me`, {
-          method: "POST",
-          headers: {"Content-Type": "application/json"},
-          body: JSON.stringify({token})
-        });
-        const data = await res.json();
-
-        if (data.user && data.user.picture) {
-          // Успешно нашли пользователя и аватарку — ставим в правый верхний угол
-          userIcon.innerHTML = `<img src="${data.user.picture}" alt="User" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
-          userIcon.href = '/auth'; // Ссылка на страницу управления профилем/выхода
-        }
-      } catch (e) {
-        console.error("Session check error:", e);
-      }
-    }
-
-    checkUserSession();
-  </script>
-
-  <script>
-    // Звуки
-    const clickSound = document.getElementById("clickSound");
-    const errorSound = document.getElementById("errorSound");
-    clickSound.volume = 0.25;
-    errorSound.volume = 0.35;
-
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest("button, a")) return;
-      clickSound.currentTime = 0;
-      clickSound.play().catch(() => { });
-    });
-
-    function playErrorSound() {
-      errorSound.currentTime = 0;
-      errorSound.play().catch(() => { });
-    }
-
-    fetch("https://prankasapi.windowsnoutbook.workers.dev/visit").catch(() => { });
-
-    // Аватар Telegram
-    const tgAvatar = localStorage.getItem("tg_avatar");
-    const tgIcon = document.getElementById("userIcon");
-    if (tgAvatar && tgIcon) {
-      tgIcon.innerHTML = `<img src="${tgAvatar}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
-    }
-  </script>
-
-  <div class="season-fx snow"></div>
-
-  <script>
-    (() => {
-      const ENABLE_SEASON_FX = true;
-      if (!ENABLE_SEASON_FX) return;
-
-      const season = "winter"; // "winter" | "autumn" | "summer"
-      const container = document.querySelector('.snow');
-      if (!container) return;
-
-      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const rand = (a, b) => Math.random() * (b - a) + a;
-
-      function createSnow() {
-        const count = reduced ? 5 : 10;
-        for (let i = 0; i < count; i++) {
-          const flake = document.createElement("div");
-          flake.className = "snowflake";
-          flake.textContent = "❄";
-          flake.style.left = Math.random() * 100 + "vw";
-          flake.style.fontSize = (6 + Math.random() * 6) + "px";
-          flake.style.animationDuration = (6 + Math.random() * 8) + "s";
-          container.appendChild(flake);
-          setTimeout(() => flake.remove(), 15000);
-        }
-      }
-
-      function spawnLeaf() {
-        const leaf = document.createElement("div");
-        leaf.className = "season-leaf";
-        const xStart = rand(-10, 110), drift = rand(-14, 14), r0 = rand(-180, 180), r1 = r0 + rand(180, 720);
-        leaf.style.setProperty("--x0", `${xStart}vw`);
-        leaf.style.setProperty("--x1", `${xStart + drift}vw`);
-        leaf.style.setProperty("--r0", `${r0}deg`);
-        leaf.style.setProperty("--r1", `${r1}deg`);
-        const dur = rand(6500, 12000);
-        leaf.style.animationDuration = `${dur}ms`;
-        leaf.style.animationDelay = `${rand(0, 600)}ms`;
-        const hue = rand(15, 45);
-        leaf.style.background = `linear-gradient(135deg, hsla(${hue},80%,65%,.95), hsla(${hue - 10},80%,35%,.95))`;
-        leaf.style.opacity = String(rand(0.35, 0.95));
-        const scale = rand(0.8, 1.5);
-        leaf.style.width = `${14 * scale}px`;
-        leaf.style.height = `${10 * scale}px`;
-        container.appendChild(leaf);
-        setTimeout(() => leaf.remove(), dur + 1200);
-      }
-
-      function spawnPollen() {
-        const p = document.createElement("div");
-        p.className = "summer-pollen";
-        const xStart = rand(-10, 110), drift = rand(-8, 8);
-        p.style.setProperty("--x0", `${xStart}vw`);
-        p.style.setProperty("--x1", `${xStart + drift}vw`);
-        const dur = rand(9000, 16000);
-        p.style.animationDuration = `${dur}ms`;
-        p.style.animationDelay = `${rand(0, 700)}ms`;
-        const hue = rand(70, 120);
-        p.style.background = `radial-gradient(circle at 50% 60%, hsla(${hue},80%,70%,.55), hsla(${hue},80%,45%,.2))`;
-        const scale = rand(0.5, 1.1);
-        p.style.width = `${10 * scale}px`;
-        p.style.height = `${10 * scale}px`;
-        p.style.opacity = String(rand(0.18, 0.55));
-        container.appendChild(p);
-        setTimeout(() => p.remove(), dur + 1200);
-      }
-
-      let timer = null;
-      if (season === "winter") {
-        createSnow();
-        timer = setInterval(createSnow, 5000);
-      } else if (season === "autumn") {
-        const maxLeaves = reduced ? 10 : 28, every = reduced ? 900 : 480;
-        for (let i = 0; i < Math.min(10, maxLeaves); i++) spawnLeaf();
-        timer = setInterval(() => {if (container.childElementCount < maxLeaves) spawnLeaf();}, every);
-      } else if (season === "summer") {
-        const max = reduced ? 8 : 18, every = reduced ? 1000 : 650;
-        for (let i = 0; i < Math.min(8, max); i++) spawnPollen();
-        timer = setInterval(() => {if (container.childElementCount < max) spawnPollen();}, every);
-      }
-
-      document.addEventListener("visibilitychange", () => {if (document.hidden) container.innerHTML = "";});
-      window.__stopSeasonFX = () => {if (timer) clearInterval(timer); container.innerHTML = "";};
-    })();
-  </script>
-
-  <script>
-    // ===== Plus: бейджи + окно + проверка доступа =====
-    (() => {
-      const AUTH_WORKER_URL = "https://auth.prank-as.uz";
-      const vipModal = document.getElementById("vipModal");
-
-      // --- Окно Plus ---
-      function openVipModal() {
-        if (typeof playErrorSound === "function") playErrorSound();
-        vipModal.classList.add("show");
-      }
-      function closeVipModal() {
-        vipModal.classList.remove("show");
-      }
-      document.getElementById("vipModalCancel").onclick = closeVipModal;
-      document.getElementById("vipModalOk").onclick = () => {window.location.href = "/auth";};
-      vipModal.addEventListener("click", (e) => {if (e.target === vipModal) closeVipModal();});
-      document.addEventListener("keydown", (e) => {if (e.key === "Escape") closeVipModal();});
-
-      // --- Бейдж Plus ---
-      document.querySelectorAll(".button-container .btn.vip").forEach(btn => {
-        if (btn.querySelector(".vip-badge")) return;
-        const badge = document.createElement("span");
-        badge.className = "vip-badge";
-        badge.innerHTML = "Plus";
-        btn.appendChild(badge);
-      });
-
-      // --- Проверка при клике ---
-      let checking = false;
-      document.addEventListener("click", async (e) => {
-        const vipBtn = e.target.closest(".btn.vip");
-        if (!vipBtn) return;
-
-        e.preventDefault();
-        if (checking) return;
-
-        const href = vipBtn.getAttribute("href");
-        const token = localStorage.getItem("session_token");
-
-        if (!token) {openVipModal(); return;}
-
-        checking = true;
-        try {
-          const res = await fetch(`${AUTH_WORKER_URL}/api/me`, {
-            method: "POST",
-            headers: {"Content-Type": "application/json"},
-            body: JSON.stringify({token})
-          });
-          const data = await res.json();
-
-          if (data && data.user) {
-            window.location.href = href;
-            return;
-          }
-          localStorage.removeItem("session_token");
-          openVipModal();
-        } catch (err) {
-          console.error("Plus check error:", err);
-          showMessage("Server bilan aloqa yöq. Keyinroq urinib köring.");
-        } finally {
-          checking = false;
-        }
-      });
-
-      // --- Если пришли с Plus-страницы (/?login=vip), сразу показать окно ---
-      const params = new URLSearchParams(location.search);
-      if (params.get("login") === "vip") {
-        openVipModal();
-        history.replaceState(null, "", "/");
-      }
-    })();
-  </script>
-
-  <!-- VAQTINÇA! PUSH UÇUN  -->
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('addedlanguages') !== 'true') return;
-
-    if (!document.getElementById('pas-modal-style')) {
-      const style = document.createElement('style');
-      style.id = 'pas-modal-style';
-      style.innerHTML = `
-        .pas-modal-overlay {
-          position: fixed; inset: 0; z-index: 99999;
-          display: flex; align-items: center; justify-content: center;
-          /* Здесь нельзя backdrop-filter и opacity: иначе стекло не увидит страницу */
-        }
-        .pas-modal-overlay::before {
-          content: ""; position: absolute; inset: 0; z-index: -1;
-          background: rgba(0, 0, 0, 0.25);
-          animation: pasFadeIn 0.25s ease backwards;
-        }
-        .pas-modal-box {
-          position: relative; box-sizing: border-box;
-          width: 90%; max-width: 380px; padding: 32px;
-          border-radius: 34px;
-          background: rgba(20, 20, 28, 0.28);
-          backdrop-filter: blur(14px) saturate(180%); /* запасной вариант: Safari, Firefox */
-          -webkit-backdrop-filter: blur(14px) saturate(180%);
-          box-shadow:
-            0 24px 60px rgba(0, 0, 0, 0.35),
-            inset 0 1px 1px rgba(255, 255, 255, 0.45),
-            inset 0 -1px 1px rgba(255, 255, 255, 0.18),
-            inset 0 0 24px rgba(255, 255, 255, 0.06);
-          font-family: system-ui, -apple-system, sans-serif;
-          color: #fff; text-align: center;
-          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
-          animation: pasScaleIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-        }
-        .pas-modal-title { font-size: 19px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.01em; }
-        .pas-modal-text { font-size: 14px; color: rgba(255, 255, 255, 0.85); margin-bottom: 24px; line-height: 1.5; }
-        .pas-modal-btn {
-          width: 100%; padding: 13px 24px; cursor: pointer;
-          border: 0; border-radius: 999px;
-          background: rgba(59, 130, 246, 0.6);
-          color: #fff; font-size: 15px; font-weight: 600;
-          box-shadow:
-            inset 0 1px 1px rgba(255, 255, 255, 0.6),
-            inset 0 -2px 6px rgba(255, 255, 255, 0.18),
-            0 6px 18px rgba(37, 99, 235, 0.35);
-          transition: background 0.2s, transform 0.15s;
-        }
-        .pas-modal-btn:hover { background: rgba(59, 130, 246, 0.8); }
-        .pas-modal-btn:active { transform: scale(0.97); }
-        .pas-modal-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-        @keyframes pasFadeIn { from { opacity: 0; } }
-        @keyframes pasScaleIn { from { transform: scale(0.9); opacity: 0; } }
-        @media (prefers-reduced-motion: reduce) {
-          .pas-modal-box, .pas-modal-overlay::before { animation: none; }
-        }
-
-        .pas-modal-box { transition: opacity 0.2s, transform 0.2s; }
-        .pas-modal-overlay::before { transition: opacity 0.2s; }
-        .pas-closing::before { opacity: 0; }
-        .pas-closing .pas-modal-box { opacity: 0; transform: scale(0.92); }
-      `;
-      document.head.appendChild(style);
-    }
-
-    const GLASS = {
-  radius: 38,
-  bezel: 44,
-  thickness: 45,
-  ior: 1.5,
-  blur: 1.5,
-  saturation: 1.8,
-  specular: 1
-};
-
-    const surface = t => Math.pow(1 - Math.pow(1 - t, 4), 0.25);
-
-    function refraction(d) {
-      const { bezel, thickness, ior } = GLASS;
-      const t = Math.min(Math.max(d / bezel, 0.01), 1);
-      const delta = 0.001;
-      const slope = (surface(Math.min(t + delta, 1)) - surface(t - delta)) / (2 * delta);
-      const incident = Math.atan(slope * (thickness / 2) / bezel);
-      const refracted = Math.asin(Math.sin(incident) / ior);
-      const height = thickness / 2 + surface(t) * thickness / 2;
-      return height * Math.tan(incident - refracted);
-    }
-
-    function buildMaps(w, h) {
-      const r = Math.min(GLASS.radius, w / 2, h / 2);
-      const bezel = Math.min(GLASS.bezel, r);
-
-      const table = Array.from({ length: 128 }, (_, i) => refraction(bezel * i / 127));
-      const max = Math.max(...table);
-
-      const make = () => {
-        const c = document.createElement('canvas');
-        c.width = w; c.height = h;
-        return [c, c.getContext('2d')];
-      };
-      const [dc, dctx] = make();
-      const [sc, sctx] = make();
-      const disp = dctx.createImageData(w, h);
-      const spec = sctx.createImageData(w, h);
-
-      const light = -60 * Math.PI / 180;
-      const lx = Math.cos(light), ly = Math.sin(light);
-
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          const i = (y * w + x) * 4;
-          const px = x + 0.5, py = y + 0.5;
-          const dx = px - Math.min(Math.max(px, r), w - r);
-          const dy = py - Math.min(Math.max(py, r), h - r);
-          const len = Math.hypot(dx, dy);
-          const d = r - len;
-
-          let vx = 0, vy = 0, shine = 0;
-          if (len > 0 && d >= 0 && d <= bezel) {
-            const nx = dx / len, ny = dy / len;
-            const m = table[Math.round(d / bezel * 127)] / max;
-            vx = -nx * m;
-            vy = -ny * m;
-            const rim = Math.max(0, 1 - d / 2.5);
-            shine = Math.pow(Math.abs(nx * lx + ny * ly), 2) * rim;
-          }
-
-          disp.data[i] = 128 + vx * 127;
-          disp.data[i + 1] = 128 + vy * 127;
-          disp.data[i + 2] = 128;
-          disp.data[i + 3] = 255;
-
-          spec.data[i] = spec.data[i + 1] = spec.data[i + 2] = 255;
-          spec.data[i + 3] = shine * GLASS.specular * 255;
-        }
-      }
-      dctx.putImageData(disp, 0, 0);
-      sctx.putImageData(spec, 0, 0);
-
-      return { displacement: dc.toDataURL(), specular: sc.toDataURL(), scale: max * 2 };
-    }
-
-    let counter = 0;
-
-    function liquidGlass(box) {
-      if (!/Chrome\//.test(navigator.userAgent)) return () => {};
-
-      const id = 'pas-liquid-' + (++counter);
-      const NS = 'http://www.w3.org/2000/svg';
-      const svg = document.createElementNS(NS, 'svg');
-      svg.setAttribute('width', '0');
-      svg.setAttribute('height', '0');
-      svg.style.position = 'absolute';
-      document.body.appendChild(svg);
-
-      let lastSize = '';
-      const render = () => {
-        const w = box.offsetWidth, h = box.offsetHeight;
-        if (!w || !h || lastSize === w + 'x' + h) return;
-        lastSize = w + 'x' + h;
-        const map = buildMaps(w, h);
-        svg.innerHTML = `
-  <filter id="${id}" x="0" y="0" width="${w}" height="${h}"
-          filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-    <feGaussianBlur in="SourceGraphic" stdDeviation="${GLASS.blur}" result="blurred"/>
-    <feImage href="${map.displacement}" x="0" y="0" width="${w}" height="${h}" result="map"/>
-    <feDisplacementMap in="blurred" in2="map" scale="${map.scale}"
-          xChannelSelector="R" yChannelSelector="G" result="refracted"/>
-    <feColorMatrix in="refracted" type="saturate" values="${GLASS.saturation}" result="rich"/>
-    <feImage href="${map.specular}" x="0" y="0" width="${w}" height="${h}" result="shine"/>
-    <feBlend in="shine" in2="rich" mode="screen"/>
-  </filter>`;
-        box.style.backdropFilter = `url(#${id})`;
-      };
-
-      const observer = new ResizeObserver(render);
-      observer.observe(box);
-      render();
-
-      return () => { observer.disconnect(); svg.remove(); };
-    }
-
-    const el = (tag, className, textContent = '') =>
-      Object.assign(document.createElement(tag), { className, textContent });
-
-    const overlay = el('div', 'pas-modal-overlay');
-    const box = el('div', 'pas-modal-box');
-    const title = el('div', 'pas-modal-title', 'Yangi tillar qöşildi!');
-    const text = el('div', 'pas-modal-text', 'Endi siz saytimizni özingiz hohlagan tilda işlata olasiz, tilni menyudan tanlang.');
-    const button = el('button', 'pas-modal-btn', 'OK');
-    button.type = 'button';
-
-    box.append(title, text, button);
-    overlay.append(box);
-    document.body.append(overlay);
-
-    const destroy = liquidGlass(box);
-
-    button.addEventListener('click', () => {
-      overlay.classList.add('pas-closing');
-      setTimeout(() => {
-        destroy();
-        overlay.remove();
-      }, 200);
-    }, { once: true });
-  });
-</script>
+<script src="/metrika-code-paster.js" data-prank-as="metrika"></script>
 </body>
-
 </html>
