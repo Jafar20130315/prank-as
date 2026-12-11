@@ -227,17 +227,17 @@ footer a:hover{color:#fff}
 <main>
   <h1>Prank-as</h1>
   <p class="subtitle">Döstlaringizni kuldiradigan pranklar — bitta ilovada. APK faylni şu sahifadan toğridan-toğri yuklab olasiz.</p>
-  <p class="release-line">versiya <b>2.1.0</b> · 25.10.2026 · Android 7.0+ · 11.6 MB · As Projects</p>
+  <p class="release-line">versiya <b>3.0.0</b> · 11.12.2026 · Android 7.0+ · 18.9 MB · As Projects</p>
 
 
   <section class="dl-panel" aria-label="APK faylni yuklab oliş">
     <a class="dl-btn" id="dlBtn"
-       href="/android/release/prank-as-2.1.0-release.apk"
+       href="/android/release/prank-as-3.0.0-release.apk"
        download="prank-as-2.1.0-release.apk">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg>
       Yuklab oliş
     </a>
-    <p class="dl-sub">prank-as-2.1.0-release.apk</p>
+    <p class="dl-sub">prank-as-3.0.0-release.apk</p>
     <p class="dl-hint">Ilova Google Play'da yöq, şuning uçun fayl şu yerda. Boshqa saytlardan yuklamang.</p>
 
     <div class="compat" id="compatMsg" hidden>
@@ -267,12 +267,11 @@ footer a:hover{color:#fff}
   <section>
     <h2>2.1.0 versiyasidagi yangiliklar</h2>
     <ul class="changes">
-      <li>Google orqali kiriş qöşildi</li>
-      <li>Yangi interfeys va 5 xil mavzu rangi</li>
-      <li>«Plus» obuna tizimi</li>
-      <li>Qidiruv va pranklar röyxati tezlaştirildi</li>
+      <li>Google orqali kiriş amali yaxşilandi</li>
+      <li>Interfeys töliq özgartirildi</li>
+      <li>«Plus» obuna tizimi yaxşilandi</li>
       <li>Barqarorlik va xavfsizlik yaxşilandi</li>
-      <li>Tugmalar röyxati qayta tartiblandi</li>
+      <li>Mayda xatoliklar töğirlandi</li>
     </ul>
   </section>
 
@@ -280,13 +279,16 @@ footer a:hover{color:#fff}
     <h2>Ekran rasmlari</h2>
     <div class="shots">
       <figure class="shot">
-        <img src="/android/screenshots/img-1.jpg" alt="Pranklar röyxati — bosh ekran" width="360" height="760" loading="lazy" decoding="async">
+        <img src="/android/screenshots/img-4.jpg" alt="Pranklar röyxati — boş ekran" width="360" height="760" loading="lazy" decoding="async">
       </figure>
       <figure class="shot">
-        <img src="/android/screenshots/img-2.jpg" alt="Prank içidagi sozlamalar ekrani" width="360" height="760" loading="lazy" decoding="async">
+        <img src="/android/screenshots/img-5.jpg" alt="Sevimlilar ekrani" width="360" height="760" loading="lazy" decoding="async">
       </figure>
       <figure class="shot">
-        <img src="/android/screenshots/img-3.jpg" alt="Profil va mavzu ranglari ekrani" width="360" height="760" loading="lazy" decoding="async">
+        <img src="/android/screenshots/img-6.jpg" alt="Sozlamalar ekrani" width="360" height="760" loading="lazy" decoding="async">
+      </figure>
+      <figure class="shot">
+        <img src="/android/screenshots/img-7.jpg" alt="Profil ekrani" width="360" height="760" loading="lazy" decoding="async">
       </figure>
     </div>
   </section>
@@ -308,7 +310,7 @@ footer a:hover{color:#fff}
   const $ = id => document.getElementById(id);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const APK_SHA256 = 'c75b360169dfa283c15da95a2f518b0abd2c99f3c2f8ff4d5d5f602c42af53f8';
+  const APK_SHA256 = '18:F5:D3:C8:69:83:8B:81:BF:F7:09:A4:51:C1:FD:C0:A0:85:CD:16:F0:92:C7:F4:2A:70:D9:78:DC:B7:F8:58';
 
   let toastTimer = 0;
   function toast(text) {
