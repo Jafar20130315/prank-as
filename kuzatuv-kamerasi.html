@@ -106,7 +106,7 @@
         <!-- Камера -->
         <div id="step-camera" class="step-card space-y-6 text-center">
             <h2 class="text-xl font-bold text-emerald-400">Monitorga ulanish</h2>
-            <input type="text" id="peer-id-input" placeholder="000000" maxlength="6"
+            <input type="text" inputmode="numeric" id="peer-id-input" placeholder="000000" maxlength="6"
                    class="w-full text-center text-5xl font-mono p-6 bg-slate-900 border-2 border-slate-700 rounded-[2rem] focus:border-emerald-500 outline-none text-white">
             <button onclick="connectWithSecurity()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-6 rounded-[2rem] shadow-xl shadow-emerald-500/20 active:scale-[0.98] transition-all text-xl">
                 Bog'lanish
@@ -132,141 +132,191 @@
         </div>
     </div>
 
-    <script>
-        let peer;
-        let currentRole = '';
-        let password = '';
+<script>
+    const $ = id => document.getElementById(id);
+    const enc = new TextEncoder();
+    let peer, stream, timer, wakeLock, currentRole = '', password = '', done = false;
 
-        // Вспомогательная функция для хеширования (для анонимизации ID на сервере)
-        async function hashString(str) {
-            const encoder = new TextEncoder();
-            const data = encoder.encode(str + "salt_123_private"); // Соль для защиты
-            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-            const hashArray = Array.from(new Uint8Array(hashBuffer));
-            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('').substring(0, 16);
-        }
+    const hex = buf => Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+    const nonce = () => hex(crypto.getRandomValues(new Uint8Array(16)));
+    const isHex = (v, n) => typeof v === 'string' && v.length === n && /^[0-9a-f]+$/.test(v);
 
-        function showStep(id) {
-            document.querySelectorAll('.step-card').forEach(s => s.classList.remove('active'));
-            document.getElementById(id).classList.add('active');
-        }
+    // Медленное выведение ключей (PBKDF2): подбор пароля становится дорогим
+    async function deriveKeys(code, pass) {
+        const base = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits']);
+        const bits = new Uint8Array(await crypto.subtle.deriveBits(
+            { name: 'PBKDF2', hash: 'SHA-256', iterations: 300000, salt: enc.encode('prankas-cam-v2:' + code) }, base, 512));
+        const key = await crypto.subtle.importKey('raw', bits.slice(32), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
+        return { id: 'cam-' + hex(bits.slice(0, 16)), key };
+    }
+    const sign = async (key, text) => hex(await crypto.subtle.sign('HMAC', key, enc.encode(text)));
+    const verify = (key, sig, text) => isHex(sig, 64) && crypto.subtle.verify('HMAC', key,
+        new Uint8Array(sig.match(/../g).map(x => parseInt(x, 16))), enc.encode(text));
 
-        function toggleLoader(show) {
-            document.getElementById('loader').classList.toggle('hidden', !show);
-        }
+    function showStep(id) {
+        document.querySelectorAll('.step-card').forEach(s => s.classList.remove('active'));
+        $(id).classList.add('active');
+    }
+    const toggleLoader = show => $('loader').classList.toggle('hidden', !show);
 
-        function openPassModal(role) {
-            currentRole = role;
-            showStep('pass-modal');
-        }
+    function cleanup() {
+        clearTimeout(timer);
+        stream?.getTracks().forEach(t => t.stop());
+        peer?.destroy();
+        wakeLock?.release().catch(() => {});
+    }
+    function fail(message) {
+        if (done) return;
+        done = true;
+        cleanup();
+        toggleLoader(false);
+        alert(message);
+        location.reload();
+    }
+    async function keepAwake() {
+        try { wakeLock = await navigator.wakeLock?.request('screen'); } catch {}
+    }
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && wakeLock?.released) keepAwake();
+    });
+    window.addEventListener('pagehide', cleanup);
 
-        async function validateAndStart() {
-            password = document.getElementById('session-pass').value;
-            if (password.length < 4) return alert("Parol xavfsizlik uchun kamida 4 belgidan iborat bo'lishi kerak!");
-            
-            if (currentRole === 'monitor') {
-                await startMonitor();
-            } else {
-                showStep('step-camera');
+    function openPassModal(role) {
+        currentRole = role;
+        showStep('pass-modal');
+    }
+
+    async function validateAndStart() {
+        password = $('session-pass').value;
+        if (password.length < 8) return alert("Parol kamida 8 belgidan iborat bo'lishi kerak!");
+        if (!window.isSecureContext || !window.Peer) return fail("HTTPS va internet aloqasi kerak.");
+        $('session-pass').value = '';
+        if (currentRole === 'monitor') await startMonitor();
+        else showStep('step-camera');
+    }
+
+    function initPeer(id, onOpen) {
+        toggleLoader(true);
+        peer = new Peer(id, { debug: 0, config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] } });
+        peer.once('open', () => { toggleLoader(false); onOpen(); });
+        peer.on('disconnected', () => { if (!peer.destroyed) setTimeout(() => !peer.destroyed && peer.reconnect(), 2000); });
+        peer.on('error', err => {
+            // обрыв связи с сервером не должен прерывать уже идущее видео
+            if (['network', 'server-error', 'socket-error', 'socket-closed'].includes(err.type) && $('call-screen').classList.contains('active')) return;
+            fail("Ulanish xatosi. Kod va parolni tekshirib, qayta urinib ko'ring.");
+        });
+    }
+
+    function watchCall(call) {
+        call.on('stream', async remote => {
+            clearTimeout(timer);
+            toggleLoader(false);
+            showStep('call-screen');
+            const video = $('remote-video');
+            video.srcObject = remote;
+            try { await video.play(); }
+            catch { // браузер запретил автозвук: включаем по нажатию
+                video.muted = true;
+                video.play().catch(() => {});
+                video.onclick = () => { video.muted = false; };
             }
-        }
+        });
+        call.on('close', () => fail("Aloqa uzildi."));
+        call.on('error', () => fail("Aloqa xatosi."));
+        const pc = call.peerConnection;
+        pc?.addEventListener('connectionstatechange', () => {
+            if (['failed', 'closed'].includes(pc.connectionState)) fail("Aloqa uzildi.");
+        });
+    }
 
-        function initPeer(customId, callback) {
+    async function startMonitor() {
+        toggleLoader(true);
+        const code = String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
+        const { id, key } = await deriveKeys(code, password);
+        password = '';
+        let allowed = null, failures = 0;
+
+        initPeer(id, () => {
+            keepAwake();
+            showStep('step-monitor');
+            $('my-id-display').textContent = code;
+            new QRCode($('qrcode'), { text: code, width: 180, height: 180, colorDark: '#0f172a', colorLight: '#ffffff' });
+
+            peer.on('connection', conn => {
+                const mine = nonce();
+                let context = '';
+                const reject = () => {
+                    conn.close();
+                    if (++failures >= 5) fail("Juda ko'p noto'g'ri urinish. Yangi kod oling.");
+                };
+                const limit = setTimeout(() => { if (allowed !== conn.peer) conn.close(); }, 10000);
+                conn.on('data', async msg => {
+                    if (allowed) return;
+                    if (!context && isHex(msg?.hello, 32)) {
+                        context = [msg.hello, mine, conn.peer, id].join('|');
+                        conn.send({ nonce: mine, proof: await sign(key, 'monitor|' + context) });
+                    } else if (context && await verify(key, msg?.proof, 'camera|' + context) && !allowed) {
+                        allowed = conn.peer;
+                        clearTimeout(limit);
+                        conn.on('close', () => fail("Kamera uzildi."));
+                        conn.send({ ok: true });
+                    } else reject();
+                });
+            });
+
+            // Принимаем звонок только от прошедшей проверку камеры и только один раз
+            let answered = false;
+            peer.on('call', call => {
+                if (call.peer !== allowed || answered) return call.close();
+                answered = true;
+                call.answer();
+                watchCall(call);
+            });
+        });
+    }
+
+    async function connectWithSecurity() {
+        const code = $('peer-id-input').value;
+        if (!/^\d{6}$/.test(code)) return alert("6 xonali kodni kiriting!");
+        toggleLoader(true);
+        try {
+            stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: true });
+        } catch {
+            toggleLoader(false);
+            return alert("Kamera va mikrofon ruxsati kerak!");
+        }
+        const { id, key } = await deriveKeys(code, password);
+        password = '';
+        timer = setTimeout(() => fail("Bog'lanib bo'lmadi. Kod, parol yoki internetni tekshiring."), 20000);
+
+        initPeer(undefined, () => {
             toggleLoader(true);
-            // Используем только необходимые опции для анонимности
-            peer = new Peer(customId, {
-                debug: 0,
-                config: {
-                    'iceServers': [{ 'urls': 'stun:stun.l.google.com:19302' }],
-                    'sdpSemantics': 'unified-plan'
+            const conn = peer.connect(id, { reliable: true });
+            const mine = nonce();
+            let context = '', verified = false, called = false;
+            conn.on('open', () => conn.send({ hello: mine }));
+            conn.on('close', () => fail("Aloqa uzildi."));
+            conn.on('data', async msg => {
+                if (!context && isHex(msg?.nonce, 32)) {
+                    context = [mine, msg.nonce, peer.id, id].join('|');
+                    if (!await verify(key, msg.proof, 'monitor|' + context)) return fail("Monitor tasdiqlanmadi. Parol xato.");
+                    verified = true;
+                    conn.send({ proof: await sign(key, 'camera|' + context) });
+                } else if (verified && msg?.ok && !called) {
+                    called = true;
+                    // Видео отправляется только после взаимной проверки пароля
+                    $('local-video').srcObject = stream;
+                    $('local-preview').classList.remove('hidden');
+                    keepAwake();
+                    watchCall(peer.call(id, stream));
                 }
             });
+        });
+    }
 
-            peer.on('open', (id) => {
-                toggleLoader(false);
-                callback(id);
-            });
-
-            peer.on('error', (err) => {
-                toggleLoader(false);
-                alert("Ulanish xatosi. Sahifani yangilang.");
-                location.reload();
-            });
-        }
-
-        async function startMonitor() {
-            const shortId = Math.floor(100000 + Math.random() * 900000).toString();
-            // Генерируем секретный ID для сервера, который невозможно расшифровать
-            const serverId = await hashString(shortId + password);
-
-            initPeer(serverId, (id) => {
-                showStep('step-monitor');
-                document.getElementById('my-id-display').innerText = shortId;
-                
-                new QRCode(document.getElementById('qrcode'), {
-                    text: shortId,
-                    width: 180,
-                    height: 180,
-                    colorDark : "#0f172a",
-                    colorLight : "#ffffff"
-                });
-
-                peer.on('call', (call) => {
-                    call.answer(); 
-                    handleStream(call);
-                });
-            });
-        }
-
-        async function connectWithSecurity() {
-            const shortId = document.getElementById('peer-id-input').value;
-            if (shortId.length < 6) return alert("6 xonali kodni kiriting!");
-            
-            const serverId = await hashString(shortId + password);
-            
-            toggleLoader(true);
-            try {
-                const stream = await navigator.mediaDevices.getUserMedia({ 
-                    video: { facingMode: "user" }, 
-                    audio: true 
-                });
-                
-                initPeer(null, (id) => {
-                    document.getElementById('local-video').srcObject = stream;
-                    document.getElementById('local-preview').classList.remove('hidden');
-                    
-                    const call = peer.call(serverId, stream);
-                    handleStream(call);
-                });
-            } catch (err) {
-                alert("Kamera ruxsati kerak!");
-                toggleLoader(false);
-            }
-        }
-
-        function handleStream(call) {
-            call.on('stream', (remoteStream) => {
-                document.getElementById('remote-video').srcObject = remoteStream;
-                toggleLoader(false);
-                showStep('call-screen');
-            });
-            
-            setTimeout(() => { 
-                if (document.getElementById('call-screen').classList.contains('hidden')) {
-                    toggleLoader(false);
-                    alert("Bog'lanish muvaffaqiyatsiz. Kod yoki parol xato.");
-                    location.reload();
-                }
-            }, 12000);
-        }
-
-        document.getElementById('peer-id-input').oninput = function() {
-            this.value = this.value.replace(/\D/g,'');
-        };
-    </script>
-<script src="auto-menu.js"></script>  <script src="/auto-menu.js" data-prank-as="menu"></script>
-  <script src="/tracker.js" data-prank-as="tracker"></script>
-  <script src="/metrika-code-paster.js" data-prank-as="metrika"></script>
+    $('peer-id-input').oninput = function () { this.value = this.value.replace(/\D/g, ''); };
+</script>
+  <script src="/auto-menu.js" data-prank-as="menu"></script>
 
 </body>
 </html>
