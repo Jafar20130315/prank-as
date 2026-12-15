@@ -1,323 +1,360 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Kuzatuv kamerasi</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <link rel="icon" type="image/x-icon" href="favicon.png">
-    <style>
-        body {
-            font-family: 'Segoe UI', system-ui, sans-serif;
-            background: #020617;
-            background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
-            color: #f8fafc;
-            margin: 0;
-            min-height: 100vh;
-        }
-        .glass {
-            background: rgba(15, 23, 42, 0.8);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        video {
-            background: #000;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 1.5rem;
-        }
-        .mirror { transform: scaleX(-1); }
-        .step-card { display: none; }
-        .step-card.active { display: block; animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
-        #qrcode img { margin: 0 auto; border: 12px solid white; border-radius: 16px; }
-        input::placeholder { color: #475569; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14186b">
+<title>Kuzatuv kamerasi</title>
+<script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="icon" type="image/x-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14186b;--ink:#070a33;--cream:#f3ecdc;--red:#d3202e;--sun:#f4b41a;--teal:#1fa3a0;--disp:"Dela Gothic One","Arial Black",Impact,sans-serif;--sans:"Golos Text",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg)}
+body{--bh:9vh;min-height:100dvh;background:var(--bg);color:var(--cream);font:17px/1.5 var(--sans);overflow-x:hidden}
+body[data-s=home]{--bh:27vh}
+body[data-s=live]{--bh:5vh}
+#weave{position:fixed;left:0;right:0;top:0;height:var(--bh);overflow:hidden;z-index:1;transition:height .8s cubic-bezier(.7,0,.2,1)}
+#w{position:absolute;inset:-30px -40px;display:flex;filter:url(#abr)}
+#w::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.1) 0 1px,transparent 1px 4px);mix-blend-mode:overlay}
+#w span{animation:weave .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:top}
+@keyframes weave{from{transform:scaleY(0)}}
+main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:calc(var(--bh) + 40px) 24px max(40px,env(safe-area-inset-bottom));transition:padding .8s cubic-bezier(.7,0,.2,1),max-width .4s}
+body[data-s=live] main{max-width:900px}
+#bar{position:fixed;left:0;top:0;height:4px;width:100%;background:linear-gradient(90deg,transparent,var(--sun),transparent);background-size:35% 100%;background-repeat:no-repeat;animation:sweep 1.1s linear infinite;z-index:9}
+#bar[hidden]{display:none}
+@keyframes sweep{from{background-position:-35% 0}to{background-position:135% 0}}
+.screen{display:none}
+.screen.on{display:block}
+.screen.on>*{animation:in .7s cubic-bezier(.2,.8,.2,1) both}
+.screen.on>:nth-child(2){animation-delay:.08s}.screen.on>:nth-child(3){animation-delay:.16s}.screen.on>:nth-child(4){animation-delay:.24s}.screen.on>:nth-child(n+5){animation-delay:.32s}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+h1{font:400 clamp(38px,11.5vw,62px)/1.02 var(--disp);text-transform:uppercase;letter-spacing:-.01em}
+h2{font:400 clamp(30px,8.5vw,42px)/1.05 var(--disp);text-transform:uppercase}
+.sub{margin-top:16px;max-width:38ch;opacity:.78}
+.list{margin-top:36px;display:grid;gap:22px}
+.opt,.btn,.seg button,.ctl button,.field,#qrcode,#stage{border:3px solid var(--ink)}
+.opt{display:block;width:100%;text-align:left;padding:18px 20px;background:var(--cream);color:var(--ink);font:inherit;cursor:pointer;box-shadow:6px 6px 0 var(--red);transition:transform .12s,box-shadow .12s}
+.opt:nth-child(1){background:var(--sun);box-shadow:6px 6px 0 var(--ink)}
+.opt b{display:block;font:400 26px/1.1 var(--disp);text-transform:uppercase}
+.opt span{display:block;margin-top:4px;font-weight:500}
+.opt:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--red)}
+.opt:nth-child(1):hover{box-shadow:9px 9px 0 var(--ink)}
+.opt:active,.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.lbl{display:block;margin-top:30px;font-size:14px;font-weight:600;letter-spacing:.02em}
+.field{display:flex;align-items:center;margin-top:8px;background:var(--cream);color:var(--ink);box-shadow:5px 5px 0 var(--ink);transition:box-shadow .15s}
+.field:focus-within{box-shadow:5px 5px 0 var(--sun)}
+input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:600 22px var(--sans);padding:14px 16px}
+input.code{font:400 40px var(--disp);letter-spacing:.14em;text-align:center}
+input::placeholder{color:#9a9380}
+.ghost{background:none;border:0;color:var(--ink);font:600 14px var(--sans);padding:0 16px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.btn{display:block;width:100%;margin-top:32px;padding:17px;background:var(--sun);color:var(--ink);font:400 17px var(--disp);text-transform:uppercase;cursor:pointer;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.link{background:none;border:0;color:var(--cream);opacity:.8;font:500 15px var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer;margin:24px 24px 0 0}
+.link:hover{opacity:1}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.seg button{padding:13px;background:var(--cream);color:var(--ink);font:600 16px var(--sans);cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:.15s}
+.seg button[aria-pressed=true]{background:var(--sun);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+#qrcode{background:#fff;padding:16px;width:fit-content;margin-top:30px;line-height:0;box-shadow:7px 7px 0 var(--red)}
+#code-show{font:400 clamp(44px,14vw,64px)/1 var(--disp);letter-spacing:.06em;margin-top:28px}
+#wait{margin-top:10px;font-weight:500;opacity:.8}
+#stage{background:#000;aspect-ratio:4/3;box-shadow:8px 8px 0 var(--red)}
+#stage video{width:100%;height:100%;object-fit:cover;display:block}
+#stage video.mirror{transform:scaleX(-1)}
+.ctl{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.ctl button{flex:1;min-width:84px;padding:14px 6px;background:var(--cream);color:var(--ink);font:600 15px var(--sans);cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:.12s}
+.ctl button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.ctl .end{background:var(--red);color:var(--cream)}
+.ctl .on-state{background:var(--sun)}
+body[data-role=camera] .only-m,body[data-role=monitor] .only-c{display:none!important}
+#toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--sun);color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:12px 18px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center;z-index:20}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body class="flex items-center justify-center p-4">
-
-    <div id="app" class="w-full max-w-lg glass rounded-[2.5rem] p-8 shadow-2xl relative border border-slate-700/50">
-        
-        <!-- Загрузка -->
-        <div id="loader" class="absolute inset-0 z-50 bg-slate-950/90 flex flex-col items-center justify-center rounded-[2.5rem] hidden">
-            <div class="relative w-16 h-16">
-                <div class="absolute inset-0 border-4 border-indigo-500/20 rounded-full"></div>
-                <div class="absolute inset-0 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
-            </div>
-            <p class="text-indigo-400 font-medium mt-6 tracking-wide">Xavfsiz ulanish o'rnatilmoqda...</p>
-        </div>
-
-        <!-- 1. Главный экран -->
-        <div id="step-1" class="step-card active space-y-8">
-            <div class="text-center space-y-2">
-                <div class="inline-block p-3 bg-indigo-500/10 rounded-2xl mb-2">
-                    <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                </div>
-                <h1 class="text-3xl font-extrabold tracking-tight text-white">Kuzatuv kamerasi</h1>
-                <p class="text-slate-400">Ikkita qurilma orqali kuzatuv kamerasi qiling.</p>
-            </div>
-            
-            <div class="grid gap-4">
-                <button onclick="openPassModal('monitor')" class="group p-6 bg-slate-800/50 border border-slate-700 rounded-3xl hover:bg-indigo-500/10 hover:border-indigo-500/50 transition-all text-left">
-                    <div class="text-indigo-400 font-bold text-xl mb-1 flex items-center justify-between">
-                        Monitor
-                        <svg class="w-5 h-5 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
-                    </div>
-                    <p class="text-sm text-slate-500 font-medium">Boshqa qurilmani ko'rish</p>
-                </button>
-
-                <button onclick="openPassModal('camera')" class="group p-6 bg-slate-800/50 border border-slate-700 rounded-3xl hover:bg-emerald-500/10 hover:border-emerald-500/50 transition-all text-left">
-                    <div class="text-emerald-400 font-bold text-xl mb-1 flex items-center justify-between">
-                        Kamera
-                        <svg class="w-5 h-5 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
-                    </div>
-                    <p class="text-sm text-slate-500 font-medium">Tasvirni uzatish</p>
-                </button>
-            </div>
-        </div>
-
-        <!-- Экран пароля -->
-        <div id="pass-modal" class="step-card space-y-8 text-center">
-            <h2 class="text-2xl font-bold text-white">Xavfsizlik kaliti</h2>
-            <div class="space-y-4">
-                <input type="password" id="session-pass" placeholder="Shaxsiy parolingiz" 
-                       class="w-full text-center text-2xl p-5 bg-slate-900 border-2 border-slate-700 rounded-[1.5rem] focus:border-indigo-500 outline-none transition-all text-white">
-                <p class="text-xs text-slate-500 px-4">Ushbu parol ID kodini shifrlash uchun ishlatiladi.</p>
-            </div>
-            <button onclick="validateAndStart()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-5 rounded-[1.5rem] shadow-xl shadow-indigo-500/20 active:scale-[0.98] transition-all">
-                Keyingi
-            </button>
-            <button onclick="location.reload()" class="text-slate-500 hover:text-white transition-colors">Orqaga qaytish</button>
-        </div>
-
-        <!-- Монитор -->
-        <div id="step-monitor" class="step-card space-y-6 text-center">
-            <div id="qrcode" class="flex justify-center my-4 scale-90"></div>
-            <div class="bg-slate-900/50 p-6 rounded-[2rem] border border-slate-700">
-                <p class="text-xs text-slate-500 uppercase tracking-[0.2em] mb-2">Sizning ID kodingiz</p>
-                <div id="my-id-display" class="text-5xl font-mono font-black text-white tracking-tighter">------</div>
-            </div>
-            <button onclick="location.reload()" class="bg-red-500/10 text-red-400 px-8 py-3 rounded-2xl hover:bg-red-500/20 transition-all font-bold">Yopish</button>
-        </div>
-
-        <!-- Камера -->
-        <div id="step-camera" class="step-card space-y-6 text-center">
-            <h2 class="text-xl font-bold text-emerald-400">Monitorga ulanish</h2>
-            <input type="text" inputmode="numeric" id="peer-id-input" placeholder="000000" maxlength="6"
-                   class="w-full text-center text-5xl font-mono p-6 bg-slate-900 border-2 border-slate-700 rounded-[2rem] focus:border-emerald-500 outline-none text-white">
-            <button onclick="connectWithSecurity()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-6 rounded-[2rem] shadow-xl shadow-emerald-500/20 active:scale-[0.98] transition-all text-xl">
-                Bog'lanish
-            </button>
-            <button onclick="location.reload()" class="text-slate-500">Orqaga</button>
-        </div>
-
-        <!-- Видео экран -->
-        <div id="call-screen" class="step-card space-y-6">
-            <div class="relative aspect-[4/3] bg-black rounded-[2.5rem] overflow-hidden shadow-2xl ring-1 ring-white/10">
-                <video id="remote-video" autoplay playsinline class="w-full h-full"></video>
-                <div id="local-preview" class="absolute bottom-4 right-4 w-1/4 aspect-video rounded-2xl overflow-hidden border-2 border-white/20 shadow-2xl hidden bg-slate-900">
-                    <video id="local-video" autoplay playsinline muted class="mirror"></video>
-                </div>
-                <div class="absolute top-6 left-6 flex items-center gap-2 bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
-                    <div class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
-                    <span class="text-[10px] font-black uppercase tracking-widest">Ulandi</span>
-                </div>
-            </div>
-            <button onclick="location.reload()" class="w-full bg-white text-slate-950 font-bold py-5 rounded-[1.5rem] hover:bg-slate-200 transition-all active:scale-[0.98]">
-                Aloqani uzish
-            </button>
-        </div>
+<body data-role="" data-s="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="abr" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.05" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="34" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="1.3"/></filter></svg>
+<div id="weave" aria-hidden="true"><div id="w"></div></div>
+<div id="bar" hidden></div>
+<main>
+  <section id="home" class="screen on">
+    <h1>Kuzatuv<br>kamerasi</h1>
+    <p class="sub">Ikki qurilma, bitta xavfsiz kanal. Ikkalasida ham faqat internet kerak.</p>
+    <div class="list">
+      <button class="opt" onclick="go('monitor')"><b>Monitor</b><span>Tasvirni ko'rish</span></button>
+      <button class="opt" onclick="go('camera')"><b>Kamera</b><span>Tasvirni uzatish</span></button>
     </div>
+  </section>
+
+  <section id="pass" class="screen">
+    <h2>Xavfsizlik kaliti</h2>
+    <p class="sub">Ikkala qurilmada bir xil parol kiriting. U serverga yuborilmaydi.</p>
+    <label class="lbl" for="pw">Parol</label>
+    <div class="field"><input id="pw" type="password" autocomplete="off" placeholder="Kamida 8 belgi"><button class="ghost" id="pw-t" type="button">Ko'rsat</button></div>
+    <button class="btn" onclick="next()">Davom etish</button>
+    <button class="link" onclick="location.reload()">Orqaga</button>
+  </section>
+
+  <section id="monitor" class="screen">
+    <h2>Kamerani ulang</h2>
+    <p class="sub">Kamera qurilmasida QR-kodni skanerlang yoki kodni kiriting.</p>
+    <div id="qrcode"></div>
+    <div id="code-show">------</div>
+    <p id="wait">Kamera kutilmoqda</p>
+    <button class="link" id="copy">Kodni nusxalash</button><button class="link" id="share">Havolani ulashish</button><button class="link" onclick="location.reload()">Yopish</button>
+  </section>
+
+  <section id="camera" class="screen">
+    <h2>Monitorga ulanish</h2>
+    <p class="sub">Monitor ekranidagi 6 xonali kodni kiriting.</p>
+    <label class="lbl" for="code">Kod</label>
+    <div class="field"><input id="code" class="code" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off"></div>
+    <label class="lbl">Kamera</label>
+    <div class="seg"><button type="button" data-f="environment" aria-pressed="true">Orqa</button><button type="button" data-f="user" aria-pressed="false">Old</button></div>
+    <button class="btn" onclick="connectCamera()">Bog'lanish</button>
+    <button class="link" onclick="location.reload()">Orqaga</button>
+  </section>
+
+  <section id="live" class="screen">
+    <div id="stage"><video id="main" autoplay playsinline></video></div>
+    <div class="ctl">
+      <button class="only-m" id="b-snd">Ovoz</button>
+      <button class="only-m" id="b-shot">Rasm</button>
+      <button class="only-m" id="b-fs">Ekran</button>
+      <button class="only-c" id="b-mic">Mikrofon</button>
+      <button class="end" onclick="location.reload()">Uzish</button>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+// Ikat-uslubidagi mato: kenglik, rang; "d" = chiziqli naqsh
+(() => {
+  const c = { r: '#d3202e', s: '#f4b41a', c: '#f3ecdc', t: '#1fa3a0', i: '#070a33', b: '#2b3fe0' };
+  const bands = [[4,'r'],[1,'c'],[2,'s'],[3,'dti'],[1,'i'],[5,'r'],[2,'dsc'],[1,'t'],[3,'c'],[2,'dri'],[4,'s'],[1,'i'],[3,'t'],[2,'r'],[3,'dbc'],[2,'s']];
+  $w = document.getElementById('w');
+  bands.forEach(([f, k], n) => {
+    const s = document.createElement('span');
+    s.style.flex = f; s.style.animationDelay = (n * 55) + 'ms';
+    s.style.background = k[0] === 'd'
+      ? `repeating-linear-gradient(180deg,${c[k[1]]} 0 16px,${c[k[2]]} 16px 24px)`
+      : c[k];
+    $w.appendChild(s);
+  });
+})();
+</script>
 
 <script>
-    const $ = id => document.getElementById(id);
-    const enc = new TextEncoder();
-    let peer, stream, timer, wakeLock, currentRole = '', password = '', done = false;
+const $ = id => document.getElementById(id), enc = new TextEncoder();
+let peer, stream, timer, tick, wakeLock, role = '', password = '', prefill = '', facing = 'environment';
+let done = false, allowed = null, answered = false, failures = 0, activeCall = null;
 
-    const hex = buf => Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
-    const nonce = () => hex(crypto.getRandomValues(new Uint8Array(16)));
-    const isHex = (v, n) => typeof v === 'string' && v.length === n && /^[0-9a-f]+$/.test(v);
+const hex = b => Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, '0')).join('');
+const nonce = () => hex(crypto.getRandomValues(new Uint8Array(16)));
+const isHex = (v, n) => typeof v === 'string' && v.length === n && /^[0-9a-f]+$/.test(v);
 
-    // Медленное выведение ключей (PBKDF2): подбор пароля становится дорогим
-    async function deriveKeys(code, pass) {
-        const base = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits']);
-        const bits = new Uint8Array(await crypto.subtle.deriveBits(
-            { name: 'PBKDF2', hash: 'SHA-256', iterations: 300000, salt: enc.encode('prankas-cam-v2:' + code) }, base, 512));
-        const key = await crypto.subtle.importKey('raw', bits.slice(32), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
-        return { id: 'cam-' + hex(bits.slice(0, 16)), key };
-    }
-    const sign = async (key, text) => hex(await crypto.subtle.sign('HMAC', key, enc.encode(text)));
-    const verify = (key, sig, text) => isHex(sig, 64) && crypto.subtle.verify('HMAC', key,
-        new Uint8Array(sig.match(/../g).map(x => parseInt(x, 16))), enc.encode(text));
+async function deriveKeys(code, pass) {
+    const base = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits']);
+    const bits = new Uint8Array(await crypto.subtle.deriveBits(
+        { name: 'PBKDF2', hash: 'SHA-256', iterations: 300000, salt: enc.encode('prankas-cam-v2:' + code) }, base, 512));
+    const key = await crypto.subtle.importKey('raw', bits.slice(32), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
+    return { id: 'cam-' + hex(bits.slice(0, 16)), key };
+}
+const sign = async (key, t) => hex(await crypto.subtle.sign('HMAC', key, enc.encode(t)));
+const verify = (key, sig, t) => isHex(sig, 64) && crypto.subtle.verify('HMAC', key,
+    new Uint8Array(sig.match(/../g).map(x => parseInt(x, 16))), enc.encode(t));
 
-    function showStep(id) {
-        document.querySelectorAll('.step-card').forEach(s => s.classList.remove('active'));
-        $(id).classList.add('active');
-    }
-    const toggleLoader = show => $('loader').classList.toggle('hidden', !show);
+function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+    $(id).classList.add('on');
+    document.body.dataset.s = id;
+}
+const busy = on => { $('bar').hidden = !on; };
+let toastT;
+function toast(m) {
+    const t = $('toast'); t.textContent = m; t.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3200);
+}
+function cleanup() {
+    clearTimeout(timer); clearInterval(tick);
+    stream?.getTracks().forEach(t => t.stop());
+    peer?.destroy();
+    wakeLock?.release().catch(() => {});
+}
+function fail(msg) {
+    if (done) return;
+    done = true; cleanup(); busy(false); toast(msg);
+    setTimeout(() => location.reload(), 2600);
+}
+async function keepAwake() { try { wakeLock = await navigator.wakeLock?.request('screen'); } catch {} }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && wakeLock?.released) keepAwake(); });
+window.addEventListener('pagehide', cleanup);
 
-    function cleanup() {
-        clearTimeout(timer);
-        stream?.getTracks().forEach(t => t.stop());
-        peer?.destroy();
-        wakeLock?.release().catch(() => {});
-    }
-    function fail(message) {
-        if (done) return;
-        done = true;
-        cleanup();
-        toggleLoader(false);
-        alert(message);
-        location.reload();
-    }
-    async function keepAwake() {
-        try { wakeLock = await navigator.wakeLock?.request('screen'); } catch {}
-    }
-    document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && wakeLock?.released) keepAwake();
+function go(r) {
+    role = r; document.body.dataset.role = r;
+    show('pass'); $('pw').focus();
+}
+function next() {
+    password = $('pw').value;
+    if (password.length < 8) return toast("Parol kamida 8 belgidan iborat bo'lsin");
+    if (!window.isSecureContext || !window.Peer) return fail('HTTPS va internet aloqasi kerak');
+    $('pw').value = '';
+    if (role === 'monitor') startMonitor();
+    else { show('camera'); if (prefill) $('code').value = prefill; $('code').focus(); }
+}
+
+async function getIce() {
+    // Worker kerak emas: faqat ochiq STUN serverlar (TURN yo'q)
+    return [
+        { urls: 'stun:stun.l.google.com:19302' },
+        { urls: 'stun:stun.cloudflare.com:3478' },
+        { urls: 'stun:stun1.l.google.com:19302' }
+    ];
+}
+async function initPeer(id, onOpen) {
+    busy(true);
+    const iceServers = await getIce();
+    peer = new Peer(id, { debug: 0, config: { iceServers } });
+    peer.once('open', () => { busy(false); onOpen(); });
+    peer.on('disconnected', () => { if (!peer.destroyed) setTimeout(() => !peer.destroyed && peer.reconnect(), 2000); });
+    peer.on('error', e => {
+        if (e.type === 'peer-unavailable') return fail('Monitor topilmadi. Kodni tekshiring');
+        if (['network', 'server-error', 'socket-error', 'socket-closed'].includes(e.type) && $('live').classList.contains('on')) return;
+        fail("Ulanish xatosi. Internetni tekshirib, qayta urinib ko'ring");
     });
-    window.addEventListener('pagehide', cleanup);
+}
 
-    function openPassModal(role) {
-        currentRole = role;
-        showStep('pass-modal');
-    }
+function enterLive() {
+    if ($('live').classList.contains('on')) return;
+    show('live'); busy(false); keepAwake();
+}
+function watchCall(call, onEnd) {
+    call.on('stream', async remote => {
+        if (role !== 'monitor') return;
+        enterLive();
+        const v = $('main'); v.srcObject = remote;
+        try { await v.play(); } catch { v.muted = true; v.play().catch(() => {}); toast("Ovozni yoqish uchun 'Ovoz' tugmasini bosing"); }
+        $('b-snd').classList.toggle('on-state', !v.muted);
+    });
+    call.on('close', () => onEnd('Aloqa uzildi'));
+    call.on('error', () => onEnd('Aloqa xatosi'));
+    const pc = call.peerConnection;
+    pc?.addEventListener('connectionstatechange', () => {
+        if (pc.connectionState === 'connected' && role === 'camera') { clearTimeout(timer); enterLive(); }
+        if (['failed', 'closed'].includes(pc.connectionState)) onEnd('Aloqa uzildi');
+    });
+}
 
-    async function validateAndStart() {
-        password = $('session-pass').value;
-        if (password.length < 8) return alert("Parol kamida 8 belgidan iborat bo'lishi kerak!");
-        if (!window.isSecureContext || !window.Peer) return fail("HTTPS va internet aloqasi kerak.");
-        $('session-pass').value = '';
-        if (currentRole === 'monitor') await startMonitor();
-        else showStep('step-camera');
-    }
+function monitorReset(msg) {
+    if (role !== 'monitor' || done || !allowed) return;
+    allowed = null; answered = false;
+    activeCall?.close(); activeCall = null;
+    $('main').srcObject = null;
+    $('wait').textContent = 'Kamera kutilmoqda';
+    show('monitor'); toast(msg);
+}
 
-    function initPeer(id, onOpen) {
-        toggleLoader(true);
-        peer = new Peer(id, { debug: 0, config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] } });
-        peer.once('open', () => { toggleLoader(false); onOpen(); });
-        peer.on('disconnected', () => { if (!peer.destroyed) setTimeout(() => !peer.destroyed && peer.reconnect(), 2000); });
-        peer.on('error', err => {
-            // обрыв связи с сервером не должен прерывать уже идущее видео
-            if (['network', 'server-error', 'socket-error', 'socket-closed'].includes(err.type) && $('call-screen').classList.contains('active')) return;
-            fail("Ulanish xatosi. Kod va parolni tekshirib, qayta urinib ko'ring.");
+async function startMonitor() {
+    busy(true);
+    const code = String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
+    const { id, key } = await deriveKeys(code, password);
+    password = '';
+    initPeer(id, () => {
+        keepAwake(); show('monitor');
+        $('code-show').textContent = code;
+        const link = location.origin + location.pathname + '#k=' + code;
+        new QRCode($('qrcode'), { text: link, width: 180, height: 180, colorDark: '#0b0c0a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+        $('copy').onclick = () => navigator.clipboard?.writeText(code).then(() => toast('Kod nusxalandi'));
+        $('share').onclick = () => navigator.share ? navigator.share({ title: 'Kuzatuv kamerasi', url: link }).catch(() => {})
+            : navigator.clipboard?.writeText(link).then(() => toast('Havola nusxalandi'));
+
+        peer.on('connection', conn => {
+            if (allowed) return conn.close();
+            const mine = nonce(); let ctx = '';
+            const limit = setTimeout(() => { if (allowed !== conn.peer) conn.close(); }, 10000);
+            const reject = () => { conn.close(); if (++failures >= 5) fail("Juda ko'p noto'g'ri urinish. Yangi kod oling"); };
+            conn.on('data', async msg => {
+                if (allowed) return;
+                if (!ctx && isHex(msg?.hello, 32)) {
+                    ctx = [msg.hello, mine, conn.peer, id].join('|');
+                    conn.send({ nonce: mine, proof: await sign(key, 'monitor|' + ctx) });
+                } else if (ctx && await verify(key, msg?.proof, 'camera|' + ctx) && !allowed) {
+                    allowed = conn.peer; clearTimeout(limit);
+                    $('wait').textContent = 'Kamera ulanmoqda';
+                    conn.on('close', () => monitorReset('Kamera uzildi'));
+                    conn.send({ ok: true });
+                } else reject();
+            });
         });
-    }
+        peer.on('call', call => {
+            if (call.peer !== allowed || answered) return call.close();
+            answered = true; activeCall = call; call.answer();
+            watchCall(call, monitorReset);
+        });
+    });
+}
 
-    function watchCall(call) {
-        call.on('stream', async remote => {
-            clearTimeout(timer);
-            toggleLoader(false);
-            showStep('call-screen');
-            const video = $('remote-video');
-            video.srcObject = remote;
-            try { await video.play(); }
-            catch { // браузер запретил автозвук: включаем по нажатию
-                video.muted = true;
-                video.play().catch(() => {});
-                video.onclick = () => { video.muted = false; };
+async function connectCamera() {
+    const code = $('code').value;
+    if (!/^\d{6}$/.test(code)) return toast('6 xonali kodni kiriting');
+    busy(true);
+    try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: facing }, width: { ideal: 1280 } }, audio: true });
+    } catch { busy(false); return toast('Kamera va mikrofon ruxsati kerak'); }
+    const { id, key } = await deriveKeys(code, password);
+    password = '';
+    timer = setTimeout(() => fail("Bog'lanib bo'lmadi. Kod va parolni tekshiring yoki ikkala qurilmani bir Wi-Fi ga ulang"), 30000);
+    initPeer(undefined, () => {
+        busy(true);
+        const conn = peer.connect(id, { reliable: true });
+        const mine = nonce(); let ctx = '', ok = false, called = false;
+        conn.on('open', () => conn.send({ hello: mine }));
+        conn.on('close', () => { if (!called) fail('Aloqa uzildi'); });
+        conn.on('data', async msg => {
+            if (!ctx && isHex(msg?.nonce, 32)) {
+                ctx = [mine, msg.nonce, peer.id, id].join('|');
+                if (!await verify(key, msg.proof, 'monitor|' + ctx)) return fail('Parol xato yoki monitor tasdiqlanmadi');
+                ok = true; conn.send({ proof: await sign(key, 'camera|' + ctx) });
+            } else if (ok && msg?.ok && !called) {
+                called = true;
+                const v = $('main'); v.srcObject = stream; v.muted = true;
+                v.classList.toggle('mirror', facing === 'user');
+                watchCall(peer.call(id, stream), fail);
             }
         });
-        call.on('close', () => fail("Aloqa uzildi."));
-        call.on('error', () => fail("Aloqa xatosi."));
-        const pc = call.peerConnection;
-        pc?.addEventListener('connectionstatechange', () => {
-            if (['failed', 'closed'].includes(pc.connectionState)) fail("Aloqa uzildi.");
-        });
-    }
+    });
+}
 
-    async function startMonitor() {
-        toggleLoader(true);
-        const code = String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
-        const { id, key } = await deriveKeys(code, password);
-        password = '';
-        let allowed = null, failures = 0;
+// --- interfeys ---
+$('pw-t').onclick = () => { const p = $('pw'); const h = p.type === 'password'; p.type = h ? 'text' : 'password'; $('pw-t').textContent = h ? 'Yashir' : "Ko'rsat"; };
+$('pw').addEventListener('keydown', e => e.key === 'Enter' && next());
+$('code').addEventListener('keydown', e => e.key === 'Enter' && connectCamera());
+$('code').oninput = function () { this.value = this.value.replace(/\D/g, ''); };
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+    facing = b.dataset.f;
+    document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+});
+$('b-snd').onclick = () => { const v = $('main'); v.muted = !v.muted; $('b-snd').classList.toggle('on-state', !v.muted); };
+$('b-mic').onclick = () => { const t = stream?.getAudioTracks()[0]; if (t) { t.enabled = !t.enabled; $('b-mic').classList.toggle('on-state', !t.enabled); toast(t.enabled ? 'Mikrofon yoqildi' : "Mikrofon o'chirildi"); } };
+$('b-fs').onclick = () => { const v = $('main'); ($('stage').requestFullscreen?.() || Promise.resolve(v.webkitEnterFullscreen?.())).catch?.(() => {}); };
+$('b-shot').onclick = () => {
+    const v = $('main'); if (!v.videoWidth) return;
+    const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight;
+    c.getContext('2d').drawImage(v, 0, 0);
+    c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'kuzatuv-' + Date.now() + '.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
+};
 
-        initPeer(id, () => {
-            keepAwake();
-            showStep('step-monitor');
-            $('my-id-display').textContent = code;
-            new QRCode($('qrcode'), { text: code, width: 180, height: 180, colorDark: '#0f172a', colorLight: '#ffffff' });
-
-            peer.on('connection', conn => {
-                const mine = nonce();
-                let context = '';
-                const reject = () => {
-                    conn.close();
-                    if (++failures >= 5) fail("Juda ko'p noto'g'ri urinish. Yangi kod oling.");
-                };
-                const limit = setTimeout(() => { if (allowed !== conn.peer) conn.close(); }, 10000);
-                conn.on('data', async msg => {
-                    if (allowed) return;
-                    if (!context && isHex(msg?.hello, 32)) {
-                        context = [msg.hello, mine, conn.peer, id].join('|');
-                        conn.send({ nonce: mine, proof: await sign(key, 'monitor|' + context) });
-                    } else if (context && await verify(key, msg?.proof, 'camera|' + context) && !allowed) {
-                        allowed = conn.peer;
-                        clearTimeout(limit);
-                        conn.on('close', () => fail("Kamera uzildi."));
-                        conn.send({ ok: true });
-                    } else reject();
-                });
-            });
-
-            // Принимаем звонок только от прошедшей проверку камеры и только один раз
-            let answered = false;
-            peer.on('call', call => {
-                if (call.peer !== allowed || answered) return call.close();
-                answered = true;
-                call.answer();
-                watchCall(call);
-            });
-        });
-    }
-
-    async function connectWithSecurity() {
-        const code = $('peer-id-input').value;
-        if (!/^\d{6}$/.test(code)) return alert("6 xonali kodni kiriting!");
-        toggleLoader(true);
-        try {
-            stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: true });
-        } catch {
-            toggleLoader(false);
-            return alert("Kamera va mikrofon ruxsati kerak!");
-        }
-        const { id, key } = await deriveKeys(code, password);
-        password = '';
-        timer = setTimeout(() => fail("Bog'lanib bo'lmadi. Kod, parol yoki internetni tekshiring."), 20000);
-
-        initPeer(undefined, () => {
-            toggleLoader(true);
-            const conn = peer.connect(id, { reliable: true });
-            const mine = nonce();
-            let context = '', verified = false, called = false;
-            conn.on('open', () => conn.send({ hello: mine }));
-            conn.on('close', () => fail("Aloqa uzildi."));
-            conn.on('data', async msg => {
-                if (!context && isHex(msg?.nonce, 32)) {
-                    context = [mine, msg.nonce, peer.id, id].join('|');
-                    if (!await verify(key, msg.proof, 'monitor|' + context)) return fail("Monitor tasdiqlanmadi. Parol xato.");
-                    verified = true;
-                    conn.send({ proof: await sign(key, 'camera|' + context) });
-                } else if (verified && msg?.ok && !called) {
-                    called = true;
-                    // Видео отправляется только после взаимной проверки пароля
-                    $('local-video').srcObject = stream;
-                    $('local-preview').classList.remove('hidden');
-                    keepAwake();
-                    watchCall(peer.call(id, stream));
-                }
-            });
-        });
-    }
-
-    $('peer-id-input').oninput = function () { this.value = this.value.replace(/\D/g, ''); };
+// QR orqali ochilgan havola: kod avtomatik to'ldiriladi
+const m = location.hash.match(/^#k=(\d{6})$/);
+if (m) {
+    prefill = m[1]; history.replaceState(null, '', location.pathname + location.search);
+    go('camera'); toast('Kod QR dan olindi. Parolni kiriting');
+}
 </script>
-  <script src="/auto-menu.js" data-prank-as="menu"></script>
-
-  <script src="/metrika-code-paster.js" data-prank-as="metrika"></script>
+<script src="/auto-menu.js" data-prank-as="menu"></script>
 </body>
 </html>
