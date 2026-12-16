@@ -1,539 +1,339 @@
-<!doctype html>
-<html lang="uz">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta name="theme-color" content="#14186b" />
-        <title>Kuzatuv kamerasi</title>
-        <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-        <link rel="icon" type="image/x-icon" href="favicon.png" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600&display=swap"
-            rel="stylesheet"
-        />
-        <style>
-            :root {
-                --bg: #14186b;
-                --ink: #070a33;
-                --cream: #f3ecdc;
-                --red: #d3202e;
-                --sun: #f4b41a;
-                --teal: #1fa3a0;
-                --disp: "Dela Gothic One", "Arial Black", Impact, sans-serif;
-                --sans: "Golos Text", system-ui, sans-serif;
-            }
-            * {
-                box-sizing: border-box;
-                margin: 0;
-            }
-            html {
-                background: var(--bg);
-            }
-            body {
-                --bh: 9vh;
-                min-height: 100dvh;
-                background: var(--bg);
-                color: var(--cream);
-                font: 17px/1.5 var(--sans);
-                overflow-x: hidden;
-            }
-            body[data-s="home"] {
-                --bh: 27vh;
-            }
-            body[data-s="live"] {
-                --bh: 5vh;
-            }
-            #weave {
-                position: fixed;
-                left: 0;
-                right: 0;
-                top: 0;
-                height: var(--bh);
-                overflow: hidden;
-                z-index: 1;
-                transition: height 0.8s cubic-bezier(0.7, 0, 0.2, 1);
-            }
-            #w {
-                position: absolute;
-                inset: -30px -40px;
-                display: flex;
-                filter: url(#abr);
-            }
-            #w::after {
-                content: "";
-                position: absolute;
-                inset: 0;
-                background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0 1px, transparent 1px 4px);
-                mix-blend-mode: overlay;
-            }
-            #w span {
-                animation: weave 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-                transform-origin: top;
-            }
-            @keyframes weave {
-                from {
-                    transform: scaleY(0);
-                }
-            }
-            main {
-                position: relative;
-                z-index: 2;
-                max-width: 520px;
-                margin: 0 auto;
-                padding: calc(var(--bh) + 40px) 24px max(40px, env(safe-area-inset-bottom));
-                transition:
-                    padding 0.8s cubic-bezier(0.7, 0, 0.2, 1),
-                    max-width 0.4s;
-            }
-            body[data-s="live"] main {
-                max-width: 900px;
-            }
-            #bar {
-                position: fixed;
-                left: 0;
-                top: 0;
-                height: 4px;
-                width: 100%;
-                background: linear-gradient(90deg, transparent, var(--sun), transparent);
-                background-size: 35% 100%;
-                background-repeat: no-repeat;
-                animation: sweep 1.1s linear infinite;
-                z-index: 9;
-            }
-            #bar[hidden] {
-                display: none;
-            }
-            @keyframes sweep {
-                from {
-                    background-position: -35% 0;
-                }
-                to {
-                    background-position: 135% 0;
-                }
-            }
-            .screen {
-                display: none;
-            }
-            .screen.on {
-                display: block;
-            }
-            .screen.on > * {
-                animation: in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-            }
-            .screen.on > :nth-child(2) {
-                animation-delay: 0.08s;
-            }
-            .screen.on > :nth-child(3) {
-                animation-delay: 0.16s;
-            }
-            .screen.on > :nth-child(4) {
-                animation-delay: 0.24s;
-            }
-            .screen.on > :nth-child(n + 5) {
-                animation-delay: 0.32s;
-            }
-            @keyframes in {
-                from {
-                    opacity: 0;
-                    transform: translateY(16px);
-                }
-            }
-            h1 {
-                font: 400 clamp(38px, 11.5vw, 62px) / 1.02 var(--disp);
-                text-transform: uppercase;
-                letter-spacing: -0.01em;
-            }
-            h2 {
-                font: 400 clamp(30px, 8.5vw, 42px) / 1.05 var(--disp);
-                text-transform: uppercase;
-            }
-            .sub {
-                margin-top: 16px;
-                max-width: 38ch;
-                opacity: 0.78;
-            }
-            .list {
-                margin-top: 36px;
-                display: grid;
-                gap: 22px;
-            }
-            .opt,
-            .btn,
-            .seg button,
-            .ctl button,
-            .field,
-            #qrcode,
-            #stage {
-                border: 3px solid var(--ink);
-            }
-            .opt {
-                display: block;
-                width: 100%;
-                text-align: left;
-                padding: 18px 20px;
-                background: var(--cream);
-                color: var(--ink);
-                font: inherit;
-                cursor: pointer;
-                box-shadow: 6px 6px 0 var(--red);
-                transition:
-                    transform 0.12s,
-                    box-shadow 0.12s;
-            }
-            .opt:nth-child(1) {
-                background: var(--sun);
-                box-shadow: 6px 6px 0 var(--ink);
-            }
-            .opt b {
-                display: block;
-                font: 400 26px/1.1 var(--disp);
-                text-transform: uppercase;
-            }
-            .opt span {
-                display: block;
-                margin-top: 4px;
-                font-weight: 500;
-            }
-            .opt:hover {
-                transform: translate(-2px, -2px);
-                box-shadow: 9px 9px 0 var(--red);
-            }
-            .opt:nth-child(1):hover {
-                box-shadow: 9px 9px 0 var(--ink);
-            }
-            .opt:active,
-            .btn:active {
-                transform: translate(4px, 4px);
-                box-shadow: 1px 1px 0 var(--ink);
-            }
-            .lbl {
-                display: block;
-                margin-top: 30px;
-                font-size: 14px;
-                font-weight: 600;
-                letter-spacing: 0.02em;
-            }
-            .field {
-                display: flex;
-                align-items: center;
-                margin-top: 8px;
-                background: var(--cream);
-                color: var(--ink);
-                box-shadow: 5px 5px 0 var(--ink);
-                transition: box-shadow 0.15s;
-            }
-            .field:focus-within {
-                box-shadow: 5px 5px 0 var(--sun);
-            }
-            input {
-                flex: 1;
-                min-width: 0;
-                background: none;
-                border: 0;
-                outline: 0;
-                color: var(--ink);
-                font: 600 22px var(--sans);
-                padding: 14px 16px;
-            }
-            input.code {
-                font: 400 40px var(--disp);
-                letter-spacing: 0.14em;
-                text-align: center;
-            }
-            input::placeholder {
-                color: #9a9380;
-            }
-            .ghost {
-                background: none;
-                border: 0;
-                color: var(--ink);
-                font: 600 14px var(--sans);
-                padding: 0 16px;
-                cursor: pointer;
-                text-decoration: underline;
-                text-underline-offset: 3px;
-            }
-            .btn {
-                display: block;
-                width: 100%;
-                margin-top: 32px;
-                padding: 17px;
-                background: var(--sun);
-                color: var(--ink);
-                font: 400 17px var(--disp);
-                text-transform: uppercase;
-                cursor: pointer;
-                box-shadow: 5px 5px 0 var(--ink);
-                transition:
-                    transform 0.12s,
-                    box-shadow 0.12s;
-            }
-            .btn:hover {
-                transform: translate(-2px, -2px);
-                box-shadow: 7px 7px 0 var(--ink);
-            }
-            .link {
-                background: none;
-                border: 0;
-                color: var(--cream);
-                opacity: 0.8;
-                font: 500 15px var(--sans);
-                text-decoration: underline;
-                text-underline-offset: 4px;
-                cursor: pointer;
-                margin: 24px 24px 0 0;
-            }
-            .link:hover {
-                opacity: 1;
-            }
-            .seg {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 14px;
-                margin-top: 8px;
-            }
-            .seg button {
-                padding: 13px;
-                background: var(--cream);
-                color: var(--ink);
-                font: 600 16px var(--sans);
-                cursor: pointer;
-                box-shadow: 4px 4px 0 var(--ink);
-                transition: 0.15s;
-            }
-            .seg button[aria-pressed="true"] {
-                background: var(--sun);
-                transform: translate(2px, 2px);
-                box-shadow: 2px 2px 0 var(--ink);
-            }
-            #qrcode {
-                background: #fff;
-                padding: 16px;
-                width: fit-content;
-                margin-top: 30px;
-                line-height: 0;
-                box-shadow: 7px 7px 0 var(--red);
-            }
-            #code-show {
-                font: 400 clamp(44px, 14vw, 64px) / 1 var(--disp);
-                letter-spacing: 0.06em;
-                margin-top: 28px;
-            }
-            #wait {
-                margin-top: 10px;
-                font-weight: 500;
-                opacity: 0.8;
-            }
-            #stage {
-                background: #000;
-                aspect-ratio: 4/3;
-                box-shadow: 8px 8px 0 var(--red);
-            }
-            #stage video {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                display: block;
-            }
-            #stage video.mirror {
-                transform: scaleX(-1);
-            }
-            .ctl {
-                display: flex;
-                gap: 12px;
-                margin-top: 26px;
-                flex-wrap: wrap;
-            }
-            .ctl button {
-                flex: 1;
-                min-width: 84px;
-                padding: 14px 6px;
-                background: var(--cream);
-                color: var(--ink);
-                font: 600 15px var(--sans);
-                cursor: pointer;
-                box-shadow: 4px 4px 0 var(--ink);
-                transition: 0.12s;
-            }
-            .ctl button:active {
-                transform: translate(3px, 3px);
-                box-shadow: 1px 1px 0 var(--ink);
-            }
-            .ctl .end {
-                background: var(--red);
-                color: var(--cream);
-            }
-            .ctl .on-state {
-                background: var(--sun);
-            }
-            body[data-role="camera"] .only-m,
-            body[data-role="monitor"] .only-c {
-                display: none !important;
-            }
-            #toast {
-                position: fixed;
-                left: 50%;
-                bottom: max(24px, env(safe-area-inset-bottom));
-                transform: translate(-50%, 20px);
-                background: var(--sun);
-                color: var(--ink);
-                border: 3px solid var(--ink);
-                box-shadow: 4px 4px 0 var(--ink);
-                padding: 12px 18px;
-                font-weight: 600;
-                opacity: 0;
-                pointer-events: none;
-                transition: 0.3s;
-                max-width: 90vw;
-                text-align: center;
-                z-index: 20;
-            }
-            #toast.show {
-                opacity: 1;
-                transform: translate(-50%, 0);
-            }
-            @media (prefers-reduced-motion: reduce) {
-                * {
-                    animation: none !important;
-                    transition: none !important;
-                }
-            }
-            #stage {
-                overflow: hidden;
-            }
-            #stage video {
-                transition:
-                    transform 0.25s,
-                    filter 0.25s;
-            }
-            #main.night {
-                filter: brightness(1.7) contrast(1.15) saturate(0.8);
-            }
-            .ctl .rec {
-                background: var(--red);
-                color: var(--cream);
-            }
-            #info {
-                margin-top: 18px;
-                font-weight: 500;
-                opacity: 0.85;
-            }
-            #thumbs {
-                display: flex;
-                gap: 12px;
-                margin-top: 16px;
-                flex-wrap: wrap;
-            }
-            #thumbs img {
-                height: 64px;
-                border: 3px solid var(--ink);
-                cursor: pointer;
-                box-shadow: 3px 3px 0 var(--ink);
-            }
-        </style>
-    </head>
-    <body data-role="" data-s="home">
-        <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-            <filter id="abr" x="-5%" y="-5%" width="110%" height="110%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.006 0.05" numOctaves="2" seed="7" result="n" />
-                <feDisplacementMap in="SourceGraphic" in2="n" scale="34" xChannelSelector="R" yChannelSelector="G" />
-                <feGaussianBlur stdDeviation="1.3" />
-            </filter>
-        </svg>
-        <div id="weave" aria-hidden="true"><div id="w"></div></div>
-        <div id="bar" hidden></div>
-        <main>
-            <section id="home" class="screen on">
-                <h1>Kuzatuv<br />kamerasi</h1>
-                <p class="sub">Ikki qurilma, bitta xavfsiz kanal. Ikkalasida ham faqat internet kerak.</p>
-                <div class="list">
-                    <button class="opt" onclick="go('monitor')"><b>Monitor</b><span>Tasvirni ko'rish</span></button>
-                    <button class="opt" onclick="go('camera')"><b>Kamera</b><span>Tasvirni uzatish</span></button>
-                </div>
-            </section>
-            <section id="pass" class="screen">
-                <h2>Xavfsizlik kaliti</h2>
-                <p class="sub">Ikkala qurilmada bir xil parol kiriting. U serverga yuborilmaydi.</p>
-                <label class="lbl" for="pw">Parol</label>
-                <div class="field">
-                    <input id="pw" type="password" autocomplete="off" placeholder="Kamida 8 belgi" /><button
-                        class="ghost"
-                        id="pw-t"
-                        type="button"
-                    >
-                        Ko'rsat
-                    </button>
-                </div>
-                <button class="btn" onclick="next()">Davom etish</button>
-                <button class="link" onclick="location.reload()">Orqaga</button>
-            </section>
-            <section id="monitor" class="screen">
-                <h2>Kamerani ulang</h2>
-                <p class="sub">Kamera qurilmasida QR-kodni skanerlang yoki kodni kiriting.</p>
-                <div id="qrcode"></div>
-                <div id="code-show">------</div>
-                <p id="wait">Kamera kutilmoqda</p>
-                <button class="link" id="copy">Kodni nusxalash</button
-                ><button class="link" id="share">Havolani ulashish</button
-                ><button class="link" onclick="location.reload()">Yopish</button>
-            </section>
-            <section id="camera" class="screen">
-                <h2>Monitorga ulanish</h2>
-                <p class="sub">Monitor ekranidagi 6 xonali kodni kiriting.</p>
-                <label class="lbl" for="code">Kod</label>
-                <div class="field">
-                    <input
-                        id="code"
-                        class="code"
-                        inputmode="numeric"
-                        maxlength="6"
-                        placeholder="000000"
-                        autocomplete="off"
-                    />
-                </div>
-                <label class="lbl">Kamera</label>
-                <div class="seg">
-                    <button type="button" data-f="environment" aria-pressed="true">Orqa</button
-                    ><button type="button" data-f="user" aria-pressed="false">Old</button>
-                </div>
-                <label class="lbl">Sifat</label>
-                <div class="seg" style="grid-template-columns: repeat(3, 1fr)">
-                    <button type="button" data-q="480" aria-pressed="false">480p</button
-                    ><button type="button" data-q="720" aria-pressed="true">720p</button
-                    ><button type="button" data-q="1080" aria-pressed="false">1080p</button>
-                </div>
-                <button class="btn" onclick="connectCamera()">Bog'lanish</button>
-                <button class="link" onclick="location.reload()">Orqaga</button>
-            </section>
-            <section id="live" class="screen">
-                <div id="stage"><video id="main" autoplay playsinline></video></div>
-                <div class="ctl">
-                    <button class="only-m" id="b-snd">Ovoz</button> <button class="only-m" id="b-shot">Rasm</button>
-                    <button class="only-m" id="b-rec">Yozish</button>
-                    <button class="only-m" id="b-mot">Harakat</button> <button class="only-m" id="b-night">Tun</button>
-                    <button class="only-m" id="b-zoom">1x</button> <button class="only-m" id="b-pip">Oyna</button>
-                    <button class="only-m" id="b-fs">Ekran</button> <button class="only-c" id="b-mic">Mikrofon</button>
-                    <button class="only-c" id="b-flip">Almashtirish</button>
-                    <button class="only-c" id="b-torch" style="display: none">Chiroq</button>
-                    <button class="end" onclick="location.reload()">Uzish</button>
-                </div>
-                <p id="info" class="only-m"></p>
-                <div id="thumbs" class="only-m"></div>
-            </section>
-        </main>
-        <div id="toast" role="status" aria-live="polite"></div>
-        <script>
-            // Ikat-uslubidagi mato: kenglik, rang; "d" = chiziqli naqsh (() => { const c = { r: '#d3202e', s: '#f4b41a', c: '#f3ecdc', t: '#1fa3a0', i: '#070a33', b: '#2b3fe0' }; const bands = [[4,'r'],[1,'c'],[2,'s'],[3,'dti'],[1,'i'],[5,'r'],[2,'dsc'],[1,'t'],[3,'c'],[2,'dri'],[4,'s'],[1,'i'],[3,'t'],[2,'r'],[3,'dbc'],[2,'s']]; $w = document.getElementById('w'); bands.forEach(([f, k], n) => { const s = document.createElement('span'); s.style.flex = f; s.style.animationDelay = (n * 55) + 'ms'; s.style.background = k[0] === 'd' ? `repeating-linear-gradient(180deg,${c[k[1]]} 0 16px,${c[k[2]]} 16px 24px)` : c[k]; $w.appendChild(s); }); })();
-        </script>
-        <script>
-            const $ = (id) => document.getElementById(id),
-                enc = new TextEncoder();
-            const TURN_URL = ""; // ixtiyoriy: worker.js manzili. Bo'sh bo'lsa faqat STUN ishlatiladi const STUN = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' }]; let peer, stream, timer, redial, wakeLock, statT, motionT, recorder, ctlConn, activeCall, session; let role = '', password = '', prefill = '', facing = 'environment', quality = 720; let done = false, allowed = null, answered = false, failures = 0, retries = 0, zoom = 1, torch = false; const hex = b => Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, '0')).join(''); const nonce = () => hex(crypto.getRandomValues(new Uint8Array(16))); const isHex = (v, n) => typeof v === 'string' && v.length === n && /^[0-9a-f]+$/.test(v); const stamp = () => new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-'); async function deriveKeys(code, pass) { const base = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits']); const bits = new Uint8Array(await crypto.subtle.deriveBits( { name: 'PBKDF2', hash: 'SHA-256', iterations: 300000, salt: enc.encode('prankas-cam-v2:' + code) }, base, 512)); const key = await crypto.subtle.importKey('raw', bits.slice(32), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']); return { id: 'cam-' + hex(bits.slice(0, 16)), key }; } const sign = async (key, t) => hex(await crypto.subtle.sign('HMAC', key, enc.encode(t))); const verify = (key, sig, t) => isHex(sig, 64) && crypto.subtle.verify('HMAC', key, new Uint8Array(sig.match(/../g).map(x => parseInt(x, 16))), enc.encode(t)); function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('on')); $(id).classList.add('on'); document.body.dataset.s = id; } const busy = on => { $('bar').hidden = !on; }; let toastT; function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3200); } function save(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); } function beep() { try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; g.gain.value = .15; o.connect(g); g.connect(a.destination); o.start(); setTimeout(() => { o.stop(); a.close(); }, 350); } catch {} } function cleanup() { clearTimeout(timer); clearTimeout(redial); clearInterval(statT); clearInterval(motionT); stopRec(); stream?.getTracks().forEach(t => t.stop()); peer?.destroy(); wakeLock?.release().catch(() => {}); } function fail(msg) { if (done) return; done = true; cleanup(); busy(false); toast(msg); setTimeout(() => location.reload(), 2600); } async function keepAwake() { try { wakeLock = await navigator.wakeLock?.request('screen'); } catch {} } document.addEventListener('visibilitychange', () => { if (!document.hidden && wakeLock?.released) keepAwake(); }); window.addEventListener('pagehide', cleanup); window.addEventListener('offline', () => toast("Internet yo'q")); window.addEventListener('online', () => { toast('Internet qaytdi'); if (peer?.disconnected && !peer.destroyed) peer.reconnect(); }); function go(r) { role = r; document.body.dataset.role = r; show('pass'); $('pw').focus(); } function next() { password = $('pw').value; if (password.length < 8) return toast("Parol kamida 8 belgidan iborat bo'lsin"); if (!window.isSecureContext || !window.Peer) return fail('HTTPS va internet aloqasi kerak'); $('pw').value = ''; if (role === 'monitor') startMonitor(); else { show('camera'); if (prefill) $('code').value = prefill; $('code').focus(); } } async function getIce() { if (!TURN_URL) return STUN; try { const r = await fetch(TURN_URL, { cache: 'no-store' }); if (!r.ok) throw 0; const d = await r.json(); if (Array.isArray(d.iceServers) && d.iceServers.length) return d.iceServers; } catch {} return STUN; } async function initPeer(id, onOpen) { busy(true); const iceServers = await getIce(); peer = new Peer(id, { debug: 0, config: { iceServers, iceCandidatePoolSize: 4 } }); peer.once('open', () => { busy(false); onOpen(); }); peer.on('disconnected', () => { if (!peer.destroyed) setTimeout(() => !peer.destroyed && peer.reconnect(), 1500); }); peer.on('error', e => { if (role === 'camera' && e.type === 'peer-unavailable') return retryCamera('Monitor topilmadi'); const soft = ['network', 'server-error', 'socket-error', 'socket-closed'].includes(e.type); if (soft && (role === 'camera' || $('live').classList.contains('on') || $('monitor').classList.contains('on'))) return; fail("Ulanish xatosi. Internetni tekshirib, qayta urinib ko'ring"); }); } function enterLive() { if ($('live').classList.contains('on')) return; show('live'); keepAwake(); if (role === 'camera') { checkTorch(); statT = setInterval(sendStatus, 10000); } } function applyBitrate(pc) { const s = pc.getSenders().find(x => x.track?.kind === 'video'); if (!s) return; const p = s.getParameters(); if (!p.encodings?.length) p.encodings = [{}]; p.encodings[0].maxBitrate = { 480: 8e5, 720: 18e5, 1080: 35e5 }[quality]; s.setParameters(p).catch(() => {}); } function watchCall(call, onEnd) { let ended = false, grace; const end = m => { if (!ended) { ended = true; clearTimeout(grace); onEnd(m); } }; call.on('stream', async remote => { if (role !== 'monitor') return; const v = $('main'); if (v.srcObject !== remote) v.srcObject = remote; busy(false); enterLive(); try { await v.play(); } catch { v.muted = true; v.play().catch(() => {}); toast("Ovozni yoqish: 'Ovoz' tugmasi"); } $('b-snd').classList.toggle('on-state', !v.muted); }); call.on('close', () => end('Aloqa uzildi')); call.on('error', () => end('Aloqa xatosi')); const pc = call.peerConnection; pc?.addEventListener('connectionstatechange', () => { const s = pc.connectionState; if (s === 'connected') { clearTimeout(grace); if (role === 'camera') { clearTimeout(timer); retries = 0; busy(false); enterLive(); applyBitrate(pc); sendStatus(); } } else if (s === 'disconnected') { clearTimeout(grace); grace = setTimeout(() => end('Aloqa uzildi'), 7000); } else if (s === 'failed' || s === 'closed') end('Aloqa uzildi'); }); } // ---------- MONITOR ---------- function dropCamera() { const c = activeCall, k = ctlConn; activeCall = null; ctlConn = null; try { c?.close(); k?.close(); } catch {} } function monitorReset(msg) { if (role !== 'monitor' || done || !allowed) return; allowed = null; answered = false; dropCamera(); stopMotion(); stopRec(); const v = $('main'); v.srcObject = null; v.style.transform = ''; v.classList.remove('night'); zoom = 1; $('b-zoom').textContent = '1x'; $('b-night').classList.remove('on-state'); $('info').textContent = ''; $('wait').textContent = 'Kamera kutilmoqda'; show('monitor'); toast(msg); } function showInfo(st) { const p = []; if (['user', 'environment'].includes(st.f)) p.push(st.f === 'user' ? 'Old kamera' : 'Orqa kamera'); if (typeof st.b === 'number' && st.b >= 0 && st.b <= 100) p.push('Batareya ' + st.b + '%' + (st.c ? ' (zaryadda)' : '')); $('info').textContent = p.join(' · '); } async function startMonitor() { busy(true); const code = String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000); session = await deriveKeys(code, password); password = ''; const { id, key } = session; initPeer(id, () => { keepAwake(); show('monitor'); $('code-show').textContent = code; const link = location.origin + location.pathname + '#k=' + code; new QRCode($('qrcode'), { text: link, width: 180, height: 180, colorDark: '#070a33', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); $('copy').onclick = () => navigator.clipboard?.writeText(code).then(() => toast('Kod nusxalandi')); $('share').onclick = () => navigator.share ? navigator.share({ title: 'Kuzatuv kamerasi', url: link }).catch(() => {}) : navigator.clipboard?.writeText(link).then(() => toast('Havola nusxalandi')); peer.on('connection', conn => { const mine = nonce(); let ctx = '', authed = false; const limit = setTimeout(() => { if (!authed) conn.close(); }, 10000); conn.on('data', async msg => { if (authed) { if (msg?.st && typeof msg.st === 'object') showInfo(msg.st); return; } if (!ctx && isHex(msg?.hello, 32)) { ctx = [msg.hello, mine, conn.peer, id].join('|'); conn.send({ nonce: mine, proof: await sign(key, 'monitor|' + ctx) }); } else if (ctx && await verify(key, msg?.proof, 'camera|' + ctx)) { authed = true; clearTimeout(limit); if (allowed) { const old = allowed; allowed = null; dropCamera(); stopMotion(); stopRec(); if (old) answered = false; } allowed = conn.peer; answered = false; ctlConn = conn; $('wait').textContent = 'Kamera ulanmoqda'; conn.on('close', () => { if (ctlConn === conn) monitorReset('Kamera uzildi'); }); conn.send({ ok: true }); } else { conn.close(); if (++failures >= 5) fail("Juda ko'p noto'g'ri urinish. Yangi kod oling"); } }); }); peer.on('call', call => { if (call.peer !== allowed || answered) return call.close(); answered = true; activeCall = call; call.answer(); watchCall(call, m => { if (activeCall === call) monitorReset(m); }); }); }); } // ---------- KAMERA ---------- const getMedia = (f = facing, audio = true) => navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: f }, width: { ideal: { 480: 640, 720: 1280, 1080: 1920 }[quality] }, height: { ideal: quality }, frameRate: { ideal: 24 } }, audio: audio && { echoCancellation: true, noiseSuppression: true } }); async function sendStatus() { if (!ctlConn?.open) return; const st = { f: facing }; try { const b = await navigator.getBattery?.(); if (b) { st.b = Math.round(b.level * 100); st.c = b.charging; } } catch {} try { ctlConn.send({ st }); } catch {} } function checkTorch() { const t = stream?.getVideoTracks()[0], ok = !!t?.getCapabilities?.().torch; $('b-torch').style.display = ok ? '' : 'none'; torch = false; $('b-torch').classList.remove('on-state'); } function retryCamera(msg) { if (done || role !== 'camera' || redial) return; if (++retries > 8) return fail("Ulanib bo'lmadi. Kod, parol va tarmoqni tekshiring"); clearTimeout(timer); activeCall = null; try { ctlConn?.close(); } catch {} ctlConn = null; busy(true); toast(msg + '. Qayta ulanmoqda...'); redial = setTimeout(() => { redial = null; if (peer.disconnected && !peer.destroyed) peer.reconnect(); dial(); }, Math.min(1500 * retries, 6000)); } function dial() { clearTimeout(timer); busy(true); timer = setTimeout(() => retryCamera('Ulanish vaqti tugadi'), 25000); const { id, key } = session, mine = nonce(); let ctx = '', ok = false, called = false, conn; try { conn = peer.connect(id, { reliable: true }); } catch { return retryCamera("Server bilan aloqa yo'q"); } ctlConn = conn; conn.on('open', () => conn.send({ hello: mine })); conn.on('close', () => { if (ctlConn === conn) retryCamera('Monitor bilan aloqa uzildi'); }); conn.on('data', async msg => { if (!ctx && isHex(msg?.nonce, 32)) { ctx = [mine, msg.nonce, peer.id, id].join('|'); if (!await verify(key, msg.proof, 'monitor|' + ctx)) return fail('Parol xato yoki monitor tasdiqlanmadi'); ok = true; conn.send({ proof: await sign(key, 'camera|' + ctx) }); } else if (ok && msg?.ok && !called) { called = true; const c = peer.call(id, stream); activeCall = c; watchCall(c, m => { if (activeCall === c) retryCamera(m); }); } }); } async function connectCamera() { const code = $('code').value; if (!/^\d{6}$/.test(code)) return toast('6 xonali kodni kiriting'); busy(true); try { stream = await getMedia(); } catch { busy(false); return toast('Kamera va mikrofon ruxsati kerak'); } session = await deriveKeys(code, password); password = ''; const v = $('main'); v.srcObject = stream; v.muted = true; v.classList.toggle('mirror', facing === 'user'); stream.getVideoTracks()[0].onended = () => fail('Kamera uzildi'); timer = setTimeout(() => fail("Serverga ulanib bo'lmadi. Internetni tekshiring"), 20000); initPeer(undefined, dial); } // ---------- FUNKSIYALAR ---------- function frame() { const v = $('main'); if (!v.videoWidth) return null; const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; const x = c.getContext('2d'); x.drawImage(v, 0, 0); x.font = Math.round(c.height / 26) + 'px sans-serif'; x.fillStyle = '#fff'; x.shadowColor = '#000'; x.shadowBlur = 5; x.fillText(new Date().toLocaleString(), 14, c.height - 16); return c; } function addThumb(c) { const img = new Image(); img.src = c.toDataURL('image/jpeg', .8); img.alt = 'Harakat'; img.onclick = () => { const a = document.createElement('a'); a.href = img.src; a.download = 'harakat-' + stamp() + '.jpg'; a.click(); }; $('thumbs').prepend(img); while ($('thumbs').children.length > 6) $('thumbs').lastChild.remove(); } function stopMotion() { clearInterval(motionT); motionT = null; $('b-mot').classList.remove('on-state'); } function startMotion() { const c = document.createElement('canvas'); c.width = 32; c.height = 24; const x = c.getContext('2d', { willReadFrequently: true }); let prev = null, last = 0; motionT = setInterval(() => { const v = $('main'); if (!v.videoWidth) return; x.drawImage(v, 0, 0, 32, 24); const d = x.getImageData(0, 0, 32, 24).data; if (prev) { let s = 0; for (let i = 0; i < d.length; i += 4) s += Math.abs(d[i] - prev[i]) + Math.abs(d[i + 1] - prev[i + 1]) + Math.abs(d[i + 2] - prev[i + 2]); if (s / 2304 > 9 && Date.now() - last > 8000) { last = Date.now(); toast('Harakat aniqlandi!'); beep(); navigator.vibrate?.(200); const f = frame(); if (f) addThumb(f); } } prev = d; }, 400); } function stopRec() { if (recorder && recorder.state !== 'inactive') recorder.stop(); } $('pw-t').onclick = () => { const p = $('pw'), h = p.type === 'password'; p.type = h ? 'text' : 'password'; $('pw-t').textContent = h ? 'Yashir' : "Ko'rsat"; }; $('pw').addEventListener('keydown', e => e.key === 'Enter' && next()); $('code').addEventListener('keydown', e => e.key === 'Enter' && connectCamera()); $('code').oninput = function () { this.value = this.value.replace(/\D/g, ''); }; document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { if (b.dataset.f) facing = b.dataset.f; if (b.dataset.q) quality = +b.dataset.q; b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }); $('b-snd').onclick = () => { const v = $('main'); v.muted = !v.muted; $('b-snd').classList.toggle('on-state', !v.muted); }; $('b-shot').onclick = () => { const c = frame(); c && c.toBlob(b => save(b, 'kuzatuv-' + stamp() + '.png')); }; $('b-rec').onclick = () => { if (recorder?.state === 'recording') return stopRec(); const s = $('main').srcObject; if (!s || !window.MediaRecorder) return toast("Yozish qo'llab-quvvatlanmaydi"); const chunks = []; recorder = new MediaRecorder(s); recorder.ondataavailable = e => e.data.size && chunks.push(e.data); recorder.onstop = () => { $('b-rec').classList.remove('rec'); $('b-rec').textContent = 'Yozish'; save(new Blob(chunks, { type: recorder.mimeType || 'video/webm' }), 'kuzatuv-' + stamp() + '.webm'); }; recorder.start(1000); $('b-rec').classList.add('rec'); $('b-rec').textContent = "To'xtatish"; }; $('b-mot').onclick = () => { if (motionT) { stopMotion(); toast("Harakat aniqlash o'chirildi"); } else { startMotion(); $('b-mot').classList.add('on-state'); toast('Harakat aniqlash yoqildi'); } }; $('b-night').onclick = () => $('b-night').classList.toggle('on-state', $('main').classList.toggle('night')); $('b-zoom').onclick = () => { zoom = zoom >= 3 ? 1 : zoom + 1; $('main').style.transform = 'scale(' + zoom + ')'; $('b-zoom').textContent = zoom + 'x'; }; $('b-pip').onclick = () => document.pictureInPictureElement ? document.exitPictureInPicture() : $('main').requestPictureInPicture?.().catch(() => toast('Rasm ichida rasm mavjud emas')); $('b-fs').onclick = () => { const v = $('main'); ($('stage').requestFullscreen?.() || Promise.resolve(v.webkitEnterFullscreen?.())).catch?.(() => {}); }; $('b-mic').onclick = () => { const t = stream?.getAudioTracks()[0]; if (t) { t.enabled = !t.enabled; $('b-mic').classList.toggle('on-state', !t.enabled); toast(t.enabled ? 'Mikrofon yoqildi' : "Mikrofon o'chirildi"); } }; $('b-torch').onclick = async () => { try { torch = !torch; await stream.getVideoTracks()[0].applyConstraints({ advanced: [{ torch }] }); $('b-torch').classList.toggle('on-state', torch); } catch { torch = false; toast('Chiroq mavjud emas'); } }; $('b-flip').onclick = async () => { const nf = facing === 'user' ? 'environment' : 'user', old = stream.getVideoTracks()[0]; old.stop(); let ns, used = nf; try { ns = await getMedia(nf, false); } catch { used = facing; try { ns = await getMedia(facing, false); } catch { return fail('Kamera uzildi'); } toast("Kamerani almashtirib bo'lmadi"); } const nt = ns.getVideoTracks()[0]; await activeCall?.peerConnection?.getSenders().find(s => s.track?.kind === 'video' || s.track === null)?.replaceTrack(nt).catch(() => {}); stream.removeTrack(old); stream.addTrack(nt); nt.onended = () => fail('Kamera uzildi'); facing = used; $('main').srcObject = stream; $('main').classList.toggle('mirror', facing === 'user'); checkTorch(); sendStatus(); }; // QR orqali ochilgan havola: kod avtomatik to'ldiriladi const m = location.hash.match(/^#k=(\d{6})$/); if (m) { prefill = m[1]; history.replaceState(null, '', location.pathname + location.search); go('camera'); toast('Kod QR dan olindi. Parolni kiriting'); }
-        </script>
-        <script src="/auto-menu.js" data-prank-as="menu"></script>
-    <script src="auto-menu.js"></script>  <script src="/metrika-code-paster.js" data-prank-as="metrika"></script>
+<!DOCTYPE html>
+<html lang="uz" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ccffdf">
+<title>Prank-as — Android ilovani yuklab oliş</title>
+<meta name="description" content="Prank-as 3.1.0 — rasmiy APK. Döstlaringizni kuldiradigan pranklar töplami, toğridan-toğri prank-as.uz'dan.">
+
+<link rel="canonical" href="https://prank-as.uz/ilovani-yuklab-oliş">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prank-as.uz/ilovani-yuklab-oliş">
+<meta property="og:site_name" content="Prank-as">
+<meta property="og:locale" content="uz_UZ">
+<meta property="og:title" content="Prank-as — Android ilovani yuklab oliş">
+<meta property="og:description" content="Rasmiy APK. Versiya 3.1.0 · Android 7.0+ · 12.5 MB.">
+<meta property="og:image" content="https://prank-as.uz/icons/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Prank-as logotipi">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Prank-as — Android ilovani yuklab oliş">
+<meta name="twitter:description" content="Rasmiy APK. Versiya 3.1.0 · Android 7.0+.">
+<meta name="twitter:image" content="https://prank-as.uz/icons/icon-512.png">
+
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Prank-as",
+  "url": "https://prank-as.uz/ilovani-yuklab-oliş",
+  "operatingSystem": "Android 7.0+",
+  "applicationCategory": "EntertainmentApplication",
+  "softwareVersion": "3.1.0",
+  "fileSize": "12.5MB",
+  "datePublished": "2026-10-25",
+  "downloadUrl": "https://prank-as.uz/android/release/prank-as-3.1.0-release.apk",
+  "inLanguage": "uz",
+  "author": { "@type": "Organization", "name": "As Projects" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "UZS" }
+}
+</script>
+
+<style>
+:root{
+  --mint:#ccffdf;--mint2:#e6fff0;--deep:#0f2d1c;--ink:#0e2418;--g:#5c915a;--g2:#2f6b3f;
+  --font:'Poppins',system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font:16px/1.6 var(--font);color:var(--ink);background:var(--mint);min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--mint)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--g2);outline-offset:3px}
+img{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+
+.topbar{border-bottom:2px solid var(--ink)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.02em;text-decoration:none}
+.brand img{width:30px;height:30px;border-radius:9px}
+.topnav{display:flex;gap:28px;font-size:14.5px;font-weight:500}
+.topnav a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .25s}
+.topnav a:hover{background-size:100% 2px}
+@media (max-width:480px){.topnav a[data-optional]{display:none}}
+
+.hero{position:relative;padding:60px 0 0}
+.wordmark{font-size:clamp(64px,19vw,208px);font-weight:700;line-height:.82;letter-spacing:-.065em;margin-left:-.04em}
+.badge{position:absolute;right:0;top:44px;width:104px;height:104px;border-radius:50%;background:var(--ink);color:var(--mint);display:grid;place-content:center;text-align:center;font-size:12px;line-height:1.2;font-weight:500;transform:rotate(10deg)}
+.badge b{display:block;font-size:25px;font-weight:700;letter-spacing:-.03em}
+.hero-row{margin-top:44px;display:grid;grid-template-columns:1.1fr .9fr;gap:32px 64px;align-items:end}
+.lead{font-size:clamp(18px,2.1vw,22px);line-height:1.5;font-weight:500;max-width:36ch}
+.dl-btn{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px;padding:0 10px 0 32px;border-radius:999px;background:var(--ink);color:var(--mint);font-size:18px;font-weight:600;text-decoration:none;transition:background .25s;-webkit-tap-highlight-color:transparent}
+.dl-btn i{width:48px;height:48px;border-radius:50%;background:var(--mint);color:var(--ink);display:grid;place-items:center;transition:transform .25s}
+.dl-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.dl-btn:hover{background:var(--g2)}
+.dl-btn:hover i{transform:translateY(3px)}
+.cta-file{margin-top:12px;font:12.5px var(--mono);color:var(--g2)}
+.hint{margin-top:6px;font-size:13.5px;opacity:.75}
+
+.specs{margin-top:60px;display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.specs div{padding:20px 24px;border-left:1px solid rgba(14,36,24,.3)}
+.specs div:first-child{border-left:0;padding-left:0}
+.specs dt{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.65}
+.specs dd{font-size:26px;font-weight:700;letter-spacing:-.025em;line-height:1.2}
+
+.compat{margin-top:24px;display:flex;gap:12px;align-items:flex-start;border:2px solid var(--ink);border-left-width:10px;background:var(--mint2);padding:14px 18px;font-size:14px}
+.compat svg{flex:none;width:19px;height:19px;margin-top:3px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+details.checksum{margin-top:24px;border:2px solid var(--ink);background:var(--mint2)}
+details.checksum summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-size:14.5px;font-weight:600}
+details.checksum summary::-webkit-details-marker{display:none}
+details.checksum summary::after{content:"+";font-size:24px;line-height:1;transition:transform .2s}
+details.checksum[open] summary::after{transform:rotate(45deg)}
+.checksum-body{padding:0 18px 18px}
+.checksum-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.checksum-label{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.65}
+.copy-btn{font:600 12.5px var(--font);color:var(--ink);background:none;border:2px solid var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer;transition:background .2s,color .2s}
+.copy-btn:hover,.copy-btn.is-done{background:var(--ink);color:var(--mint)}
+.checksum code{display:block;margin-top:12px;font:12.5px/1.6 var(--mono);word-break:break-all;background:var(--ink);color:var(--mint);padding:14px 16px}
+
+.block{padding-top:104px}
+h2{font-size:clamp(32px,5.5vw,56px);font-weight:700;letter-spacing:-.035em;line-height:1.02}
+
+ol.steps{margin-top:44px;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+ol.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:14px;font-size:17px;font-weight:500}
+ol.steps li::before{content:counter(s);display:block;margin-bottom:10px;font-size:104px;font-weight:700;line-height:.9;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px var(--ink)}
+.note{margin-top:32px;max-width:66ch;font-size:14px;opacity:.75}
+
+.changes-wrap{display:grid;grid-template-columns:5fr 7fr;gap:28px 64px}
+ul.changes{list-style:none;border-top:2px solid var(--ink)}
+ul.changes li{position:relative;padding:17px 0 17px 30px;border-bottom:1px solid rgba(14,36,24,.3);font-size:17px;font-weight:500}
+ul.changes li::before{content:"";position:absolute;left:3px;top:50%;width:10px;height:10px;margin-top:-5px;background:var(--g);transform:rotate(45deg)}
+
+.band{margin-top:112px;background:var(--deep);color:var(--mint);padding-top:88px}
+.band .wrap{padding-bottom:0}
+.shots{margin-top:56px;height:clamp(420px,46vw,520px);overflow:hidden;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:start}
+.shot{position:relative;overflow:hidden;aspect-ratio:9/19;border:6px solid #06150c;border-radius:36px;outline:1px solid rgba(204,255,223,.22);background:#0a2315;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.shot:nth-child(even){margin-top:56px}
+.shot:nth-child(2){animation-delay:.08s}.shot:nth-child(3){animation-delay:.16s}.shot:nth-child(4){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot-fallback{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;color:rgba(204,255,223,.5);font-size:12px;text-align:center;padding:12px}
+.shot-fallback svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+footer{background:var(--ink);color:var(--mint);font-size:14px}
+.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;padding:28px}
+footer a{text-decoration:none;opacity:.8;transition:opacity .2s}
+footer a:hover{opacity:1}
+
+.toast{position:fixed;bottom:24px;left:50%;z-index:50;transform:translateX(-50%) translateY(12px);background:var(--ink);color:var(--mint);border-radius:999px;padding:12px 22px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:860px){
+  .hero-row,.changes-wrap{grid-template-columns:1fr}
+  ol.steps{grid-template-columns:1fr}
+  .specs{grid-template-columns:1fr 1fr}
+  .specs div:nth-child(odd){border-left:0;padding-left:0}
+  .specs div:nth-child(n+3){border-top:1px solid rgba(14,36,24,.3)}
+  .shots{display:flex;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:48px -28px 0;padding:0 28px 56px;scrollbar-width:none}
+  .shots::-webkit-scrollbar{display:none}
+  .shot{flex:0 0 min(62vw,240px);scroll-snap-align:center}
+  .shot:nth-child(even){margin-top:0}
+}
+@media (max-width:560px){
+  .hero{padding-top:36px}
+  .badge{width:76px;height:76px;top:30px;font-size:10px}
+  .badge b{font-size:18px}
+  .block{padding-top:80px}
+  .band{margin-top:80px;padding-top:64px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .shot{animation:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/" aria-label="Prank-as — bosh sahifa">
+      <img src="https://prank-as.uz/icons/icon-512.png" width="30" height="30" alt=""> Prank-as
+    </a>
+    <nav class="topnav" aria-label="Sahifa menyusi">
+      <a href="/privacypolicy">Maxfiylik</a>
+      <a href="mailto:admin@prank-as.uz" data-optional>Aloqa</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero" aria-label="APK faylni yuklab oliş">
+      <h1 class="wordmark">Prank-as</h1>
+      <div class="badge" aria-hidden="true"><span>versiya<b>3.1.0</b></span></div>
+
+      <div class="hero-row">
+        <p class="lead">Döstlaringizni kuldiradigan pranklar — bitta ilovada. APK faylni şu sahifadan toğridan-toğri yuklab olasiz.</p>
+        <div>
+          <a class="dl-btn" id="dlBtn" href="/android/release/prank-as-3.1.0-release.apk" download="prank-as-3.1.0-release.apk">
+            Yuklab oliş
+            <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg></i>
+          </a>
+          <p class="cta-file">prank-as-3.1.0-release.apk</p>
+          <p class="hint">Ilova Google Play'da yöq, şuning uçun fayl şu yerda. Boshqa saytlardan yuklamang.</p>
+        </div>
+      </div>
+
+      <dl class="specs">
+        <div><dt>Versiya</dt><dd>3.1.0</dd></div>
+        <div><dt>Android</dt><dd>7.0+</dd></div>
+        <div><dt>Hajmi</dt><dd>12.5 MB</dd></div>
+        <div><dt>Sana</dt><dd>11.12.2026</dd></div>
+      </dl>
+
+      <div class="compat" id="compatMsg" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        <span>Bu fayl Android uçun. Kompyuterda yuklab olib, telefonga ötkazsangiz böladi.</span>
+      </div>
+
+      <details class="checksum" id="checksum" hidden>
+        <summary>Faylni tekşiriş (SHA-256)</summary>
+        <div class="checksum-body">
+          <div class="checksum-head">
+            <span class="checksum-label">SHA-256</span>
+            <button class="copy-btn" id="copyHash" type="button">Nusxa oliş</button>
+          </div>
+          <code id="shaValue"></code>
+        </div>
+      </details>
+    </section>
+
+    <section class="block">
+      <h2>Örnatish</h2>
+      <ol class="steps">
+        <li>«Yuklab oliş»ni bosing, fayl telefonga tüşadi.</li>
+        <li>Faylni oçing. Android «Noma'lum ilovalarni örnatish»ga ruxsat sörasa — brauzerga bir marta ruxsat bering.</li>
+        <li>«Örnatish»ni bosing. Ilova bosh ekranda paydo böladi.</li>
+      </ol>
+      <p class="note">Play Protect har bir APK'ni tekşiradi — bu normal. Xohlasangiz, yuklangan fayl xeshini yuqoridagi SHA-256 bilan soliştiring.</p>
+    </section>
+
+    <section class="block changes-wrap">
+      <h2>3.1.0 versiyasidagi yangiliklar</h2>
+      <ul class="changes">
+        <li>Google orqali kiriş amali yaxşilandi</li>
+        <li>Interfeys töliq özgartirildi</li>
+        <li>«Plus» obuna tizimi yaxşilandi</li>
+        <li>Barqarorlik va xavfsizlik yaxşilandi</li>
+        <li>Mayda xatoliklar töğirlandi</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Ekran rasmlari</h2>
+      <div class="shots">
+        <figure class="shot"><img src="/android/screenshots/img-4.jpg" alt="Pranklar röyxati — boş ekran" width="360" height="760" loading="lazy" decoding="async"></figure>
+        <figure class="shot"><img src="/android/screenshots/img-5.jpg" alt="Sevimlilar ekrani" width="360" height="760" loading="lazy" decoding="async"></figure>
+        <figure class="shot"><img src="/android/screenshots/img-6.jpg" alt="Sozlamalar ekrani" width="360" height="760" loading="lazy" decoding="async"></figure>
+        <figure class="shot"><img src="/android/screenshots/img-7.jpg" alt="Profil ekrani" width="360" height="760" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© Prank-as · As Projects</span>
+    <a href="https://kun.uz/news/2026/10/21/ozbek-lotin-alifbosini-takomillashtirishga-doir-qonun-prezident-tomonidan-imzolandi"
+       target="_blank" rel="noopener noreferrer"
+       title="Bu sahifa özbek lotin alifbosining yangi variantida yozilgan">Nega sahifada bunaqa harflar? ↗</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+
+  const APK_SHA256 = '18:F5:D3:C8:69:83:8B:81:BF:F7:09:A4:51:C1:FD:C0:A0:85:CD:16:F0:92:C7:F4:2A:70:D9:78:DC:B7:F8:58';
+
+  let toastTimer = 0;
+  function toast(text) {
+    const el = $('toast');
+    if (!el) return;
+    el.textContent = text;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  const uaPlatform = (navigator.userAgentData && navigator.userAgentData.platform) || '';
+  const isAndroid = /android/i.test(navigator.userAgent || '') || /android/i.test(uaPlatform);
+  if (!isAndroid) $('compatMsg').hidden = false;
+
+  $('dlBtn').addEventListener('click', () => toast('Yuklab oliş boşlandi.'));
+
+  // Ikkala yozuvni qabul qiladi: "18:F5:..." va "18f5..."
+  const shown = APK_SHA256.trim();
+  const hex = shown.replace(/[^0-9a-f]/gi, '').toLowerCase();
+  if (/^[0-9a-f]{64}$/.test(hex)) {
+    $('shaValue').textContent = shown;
+    $('checksum').hidden = false;
+
+    const copyBtn = $('copyHash');
+    let resetTimer = 0;
+    copyBtn.addEventListener('click', async () => {
+      let ok = false;
+      try { await navigator.clipboard.writeText(shown); ok = true; }
+      catch (_) {
+        const t = document.createElement('textarea');
+        t.value = shown;
+        t.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(t);
+        t.select();
+        try { ok = document.execCommand('copy'); } catch (_) {}
+        t.remove();
+      }
+      if (!ok) { toast('Nusxa olib bölmadi.'); return; }
+      copyBtn.textContent = 'Nusxalandi';
+      copyBtn.classList.add('is-done');
+      toast('Nusxalandi.');
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        copyBtn.textContent = 'Nusxa oliş';
+        copyBtn.classList.remove('is-done');
+      }, 1800);
+    });
+  }
+
+  document.querySelectorAll('.shot img').forEach(img => {
+    const fail = () => {
+      const ph = document.createElement('div');
+      ph.className = 'shot-fallback';
+      ph.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg><span>Skrinşot yuklanmadi</span>';
+      img.replaceWith(ph);
+    };
+    if (img.complete && img.naturalWidth === 0) fail();
+    else img.addEventListener('error', fail, { once: true });
+  });
+})();
+</script>
 </body>
 </html>
