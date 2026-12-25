@@ -1,8 +1,9 @@
-/*! NewYearEffects 1.0 — universal, zero-dependency, budget-safe */
+/*! NewYearEffects 1.1 — universal, zero-dependency, budget-safe */
 (()=>{
 "use strict";
 if(window.NewYear)return;
 const S=document.currentScript||document.querySelector('script[src*="new-year-effects"]'),D=(S&&S.dataset)||{};
+const init=()=>{
 const N=(v,d)=>{const n=parseFloat(v);return isFinite(n)?n:d},B=(v,d)=>v==null?d:v!=="0"&&v!=="false";
 const CFG={snow:N(D.snow,0),garland:B(D.garland,1),tinsel:B(D.tinsel,1),quality:D.quality||"auto",z:N(D.z,9990),opacity:N(D.opacity,.9),offset:N(D.offset,0),toggle:B(D.toggle,0),toggleStyle:D.toggleStyle||"left:14px;bottom:14px",autostart:B(D.autostart,1),months:D.months?D.months.split(",").map(Number):null,colors:D.colors?D.colors.split(","):["#ffd27a","#ff6b6b","#7ee0a8","#8ecbff","#fff3d6"],snowColor:D.snowColor||"255,255,255",key:D.key||"ny-fx"};
 const root=document.documentElement,clamp=(v,a,b)=>v<a?a:v>b?b:v,rnd=(a,b)=>a+Math.random()*(b-a);
@@ -11,7 +12,7 @@ const save=(navigator.connection||{}).saveData===true,cores=navigator.hardwareCo
 let force=null;try{force=localStorage.getItem("motion")}catch{}
 const cheap=root.classList.contains("yengil")&&force!=="on";
 let tier=CFG.quality!=="auto"?CFG.quality:force==="on"?(coarse?"low":"mid"):reduce||save?"min":cores<=2||(mem!==undefined&&mem<=1)?"min":cheap||coarse&&(cores<=4||(mem!==undefined&&mem<=3))?"low":coarse||cores<=4?"mid":"high";
-const PRESET={high:{n:150,fps:60,dpr:1.5,thr:5},mid:{n:90,fps:60,dpr:1.25,thr:8},low:{n:44,fps:30,dpr:1,thr:14},min:{n:26,fps:0,dpr:1,thr:16}};
+const PRESET={high:{n:150,fps:60,dpr:1.5},mid:{n:90,fps:60,dpr:1.25},low:{n:44,fps:30,dpr:1},min:{n:26,fps:0,dpr:1}};
 const MINN=18;let P=PRESET[tier]||PRESET.mid,target=CFG.snow||P.n,count=target,fps=P.fps,dpr=1,W=0,H=0,GH=0,spans=1,spanW=1;
 const TOP=CFG.offset+5,SAG=16;
 const hex=(h,a)=>{const c=h.trim().replace("#",""),n=parseInt(c.length===3?c.split("").map(x=>x+x).join(""):c,16);return`rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
@@ -21,7 +22,7 @@ document.head.appendChild(st);
 const mk=z=>{const c=document.createElement("canvas");c.setAttribute("data-ny","");c.setAttribute("aria-hidden","true");c.style.cssText=`width:100%;z-index:${z};opacity:${CFG.opacity}`;document.body.appendChild(c);return c};
 const cs=mk(CFG.z),cl=mk(CFG.z+1),xs=cs.getContext("2d"),xl=cl.getContext("2d",{alpha:true,desynchronized:true});
 let flakes=[],bulbs=[],sprSnow=[],sprBulb=[],raf=0,prev=0,acc=0,t=0,wind=0,mouse=0,running=0,dead=0;
-let mAcc=0,mFrames=0,mCost=0,downs=0,ups=0;
+let mAcc=0,mFrames=0,downs=0,ups=0;
 const sprite=(s,fn)=>{const c=document.createElement("canvas");c.width=c.height=Math.max(1,Math.ceil(s*dpr));const x=c.getContext("2d");x.scale(dpr,dpr);fn(x,s);return c};
 function build(){
 sprSnow=[];
@@ -53,7 +54,7 @@ xs.strokeStyle=g;xs.lineWidth=.9;xs.beginPath();xs.moveTo(x,y);
 for(let k=1;k<=3;k++){const u=k/3;xs.lineTo(x+Math.sin(u*6+i)*2.2,y+len*u)}
 xs.stroke();xs.fillStyle=`rgba(${col},.75)`;xs.fillRect(x+Math.sin(i)*1.4,y+len*rnd(.3,.8),1,1)}}
 xs.fillStyle="rgba(200,214,208,.5)";bulbs.forEach(b=>xs.fillRect(b.x-.8,b.y-5,1.6,3));
-if(tier==="min")bulbs.forEach(b=>xl.drawImage(sprBulb[b.ci],b.x-9,b.y-9,18,18));
+if(tier==="min")bulbs.forEach(b=>xs.drawImage(sprBulb[b.ci],b.x-9,b.y-9,18,18));
 }
 function resize(){
 W=innerWidth;H=innerHeight;GH=CFG.offset+74;
@@ -86,22 +87,27 @@ else if(avg<2.4&&downs>0&&ups<2&&count<target){count=Math.min(target,Math.round(
 function loop(now){
 raf=requestAnimationFrame(loop);
 const dt=Math.min((now-prev)/1000,.05);prev=now;acc+=dt;
-if(fps&&acc<1/fps)return;
-const step=acc;acc=0;
+if(fps&&acc<1/fps-.002)return;
+const step=Math.min(acc,.05);acc=0;
 const t0=performance.now();render(step);tune(performance.now()-t0);
 }
 function start(){if(running||dead||tier==="min")return;running=1;prev=performance.now();acc=0;raf=requestAnimationFrame(loop)}
 function stop(){running=0;cancelAnimationFrame(raf);raf=0}
+const show=v=>{cl.style.display=cs.style.display=v?"":"none"};
+const store=v=>{try{localStorage.setItem(CFG.key,v)}catch{}};
+const allowed=!CFG.months||CFG.months.includes(new Date().getMonth()+1);
+let saved=null;try{saved=localStorage.getItem(CFG.key)}catch{}
+// выбор пользователя важнее data-autostart
+let off=!allowed||saved==="0"||(saved===null&&!CFG.autostart);
 let btn=null;
+const paint=()=>{if(!btn)return;btn.style.opacity=off?".4":".95";btn.setAttribute("aria-pressed",String(!off));btn.setAttribute("aria-label",off?"Bayram effektini yoqish":"Bayram effektini o‘chirish")};
 if(CFG.toggle){
 btn=document.createElement("button");btn.id="ny-toggle";btn.type="button";
 btn.style.cssText=`position:fixed;${CFG.toggleStyle};z-index:${CFG.z+2};width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(150,165,160,.35);border-radius:50%;background:rgba(14,20,18,.72);color:#e8eef5;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent`;
 btn.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M4.2 6.5l15.6 11M19.8 6.5l-15.6 11"/><path d="M12 6l-2.4-2.4M12 6l2.4-2.4M12 18l-2.4 2.4M12 18l2.4 2.4"/></svg>';
-const paint=()=>{btn.style.opacity=running||tier==="min"?".95":".4";btn.setAttribute("aria-pressed",String(running||tier==="min"));btn.setAttribute("aria-label",running?"Bayram effektini o‘chirish":"Bayram effektini yoqish")};
-btn.addEventListener("click",()=>{const on=running||tier==="min";if(on){stop();cl.style.display=cs.style.display="none"}else{cl.style.display=cs.style.display="";start()}try{localStorage.setItem(CFG.key,on?"0":"1")}catch{}paint()});
-document.body.appendChild(btn);paint();
+btn.addEventListener("click",()=>window.NewYear.toggle());
+document.body.appendChild(btn);
 }
-let off=0;try{off=localStorage.getItem(CFG.key)==="0"}catch{}
 let rt=0;
 const onResize=()=>{clearTimeout(rt);rt=setTimeout(resize,150)};
 const onVis=()=>{document.hidden?stop():!off&&start()};
@@ -111,15 +117,16 @@ addEventListener("orientationchange",onResize,{passive:true});
 document.addEventListener("visibilitychange",onVis);
 addEventListener("focus",onVis);
 if(!coarse)addEventListener("pointermove",onMove,{passive:true});
-const allowed=!CFG.months||CFG.months.includes(new Date().getMonth()+1);
-resize();
-if(!allowed||off){cl.style.display=cs.style.display="none"}else start();
+resize();paint();
+if(off)show(false);else start();
 window.NewYear={
-start(){off=0;cl.style.display=cs.style.display="";resize();start();try{localStorage.setItem(CFG.key,"1")}catch{}},
-stop(){off=1;stop();cl.style.display=cs.style.display="none";try{localStorage.setItem(CFG.key,"0")}catch{}},
-toggle(){(running||tier==="min")&&!off?this.stop():this.start()},
-quality(q){if(!PRESET[q])return;tier=q;P=PRESET[q];target=CFG.snow||P.n;count=target;fps=P.fps;downs=ups=0;stop();resize();start()},
-destroy(){dead=1;stop();removeEventListener("resize",onResize);removeEventListener("orientationchange",onResize);document.removeEventListener("visibilitychange",onVis);removeEventListener("blur",stop);removeEventListener("focus",onVis);removeEventListener("pointermove",onMove);cl.remove();cs.remove();st.remove();btn&&btn.remove();flakes=bulbs=sprSnow=sprBulb=[];delete window.NewYear},
+start(){off=false;show(true);resize();start();store("1");paint()},
+stop(){off=true;stop();show(false);store("0");paint()},
+toggle(){off?this.start():this.stop()},
+quality(q){if(!PRESET[q])return;tier=q;P=PRESET[q];target=CFG.snow||P.n;count=target;fps=P.fps;downs=ups=0;stop();resize();off||start()},
+destroy(){dead=1;stop();clearTimeout(rt);removeEventListener("resize",onResize);removeEventListener("orientationchange",onResize);document.removeEventListener("visibilitychange",onVis);removeEventListener("focus",onVis);removeEventListener("pointermove",onMove);cl.remove();cs.remove();st.remove();btn&&btn.remove();flakes=bulbs=sprSnow=sprBulb=[];delete window.NewYear},
 get state(){return{tier,count,fps,dpr,running:!!running,particles:flakes.length,bulbs:bulbs.length}}
 };
+};
+document.body?init():document.addEventListener("DOMContentLoaded",init,{once:true});
 })();
