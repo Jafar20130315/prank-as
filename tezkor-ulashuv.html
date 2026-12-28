@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Fayl almashish</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--bg:#E9ECF4;--card:#fff;--ink:#14183A;--mute:#545A80;--line:#C6CCDF;--blue:#2B3BE5;--sun:#FFC933;--red:#C9243F;--head:"Roboto Condensed",sans-serif-condensed,"Avenir Next Condensed",sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#101330;--card:#1B1F45;--ink:#EEF0FF;--mute:#A4A9D0;--line:#343A6B;--blue:#4656FF;--red:#FF6B81}}
+body{font:16px/1.45 Roboto,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:active{filter:brightness(.85)}
+button:disabled{opacity:.4}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.app{max-width:480px;margin:auto;padding:0 16px 16px;min-height:100dvh;display:flex;flex-direction:column}
+nav{display:flex;align-items:center;gap:8px;height:64px}
+h1{font:700 28px/1 var(--head);flex:1}
+#back{width:44px;height:44px;margin-left:-10px;font-size:32px}
+section{display:none}
+section.on{display:block}
+#home.on,#guide.on{flex:1;display:flex;flex-direction:column;gap:8px}
+
+/* ── Yo'riqnoma ── */
+.guide-hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 0;gap:20px}
+.guide-illus{width:min(280px,78vw);aspect-ratio:1.1;position:relative}
+.guide-illus svg{width:100%;height:100%;display:block}
+.guide-steps{display:flex;flex-direction:column;gap:10px;width:100%}
+.g-step{display:flex;gap:14px;align-items:center;padding:12px 16px;background:var(--card);border-radius:14px;border-left:4px solid var(--blue)}
+.g-step .gn{width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 16px var(--head);flex:none}
+.g-step b{font:600 15px/1.3 var(--head);display:block}
+.g-step span{font-size:13px;color:var(--mute);display:block;margin-top:2px}
+.guide-cta{display:flex;gap:10px;margin-top:8px}
+.guide-cta .btn{flex:1}
+.skip{color:var(--mute);font-size:13px;text-decoration:underline;text-underline-offset:3px;align-self:center}
+
+.half{flex:1;min-height:210px;position:relative;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:32px 28px;text-align:left;border-radius:28px}
+.half b{font:700 46px/1 var(--head)}
+.half i{position:absolute;right:28px;font:400 84px/1 sans-serif;font-style:normal}
+.send{background:var(--blue);color:#fff}
+.send i{top:20px}
+.send::after{content:"";position:absolute;bottom:-36px;left:calc(50% - 40px);width:80px;height:37px;background:var(--blue);border-radius:0 0 40px 40px;z-index:1}
+.recv{background:var(--sun);color:#14183A;-webkit-mask:radial-gradient(circle at 50% 0,#0000 48px,#000 49px);mask:radial-gradient(circle at 50% 0,#0000 48px,#000 49px)}
+.recv i{bottom:20px}
+.tip{text-align:center;color:var(--mute);font-size:14px;padding-top:8px}
+h2{font:700 20px/1.2 var(--head);display:flex;align-items:center;gap:10px;margin:22px 0 12px}
+h2 em{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;flex:none}
+textarea,.text{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit;padding:14px;resize:none}
+textarea{display:block;height:96px;font:13px/1.5 monospace}
+.qr{background:#fff;border:10px solid var(--blue);border-radius:24px;padding:8px;width:min(280px,78vw);margin:auto}
+.qr canvas{display:block;width:100%;image-rendering:pixelated}
+.row2{display:flex;gap:10px;margin-top:10px}
+.btn{flex:1;min-height:52px;border-radius:14px;background:var(--blue);color:#fff;font:700 18px var(--head);padding:0 14px}
+.btn.alt{background:none;color:var(--ink);border:2px solid var(--ink)}
+.wait,.error{margin-top:16px;text-align:center}
+.wait{color:var(--mute)}
+.error{border:2px solid var(--red);border-radius:14px;padding:14px}
+.error button{color:var(--red);font-weight:700;display:block;margin:6px auto 0}
+.drop{border:2px dashed var(--blue);border-radius:24px;padding:20px;text-align:center}
+.drop.over{background:var(--card)}
+.off{opacity:.4;pointer-events:none}
+.drop p{font-size:14px;color:var(--mute);margin-top:8px}
+.drop .btn{width:100%}
+.msg{display:flex;gap:8px;margin-top:10px}
+.msg .text{flex:1;min-width:0;font:inherit}
+.msg .btn{flex:none}
+#list{margin:16px 0;display:flex;flex-direction:column;gap:8px}
+.item{background:var(--card);border-radius:14px;padding:12px 14px;border-left:6px solid var(--blue)}
+.item.in{border-left-color:var(--sun)}
+.top{display:flex;gap:10px;align-items:center}
+.name{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600;white-space:pre-wrap}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.act{color:var(--blue);font-weight:700;min-height:36px;min-width:36px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
+.bar u{display:block;height:100%;width:0;background:var(--blue);transition:width .15s linear}
+.item.fail{border-left-color:var(--red)}
+.fail .meta{color:var(--red)}
+#empty{text-align:center;color:var(--mute);margin-top:20px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:86vw;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 18px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;font-size:14px}
+#toast.show{opacity:1}
+
+/* animatsiyalar */
+@keyframes waveOut{0%,100%{opacity:.2}50%{opacity:.9}}
+@keyframes fly{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translate(110px,-6px) scale(.6);opacity:0}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.guide-illus .wave{animation:waveOut 1.6s ease-in-out infinite}
+.guide-illus .w2{animation-delay:.4s}
+.guide-illus .w3{animation-delay:.8s}
+.guide-illus .dot{animation:fly 2.4s ease-in-out infinite}
+.guide-illus .dot:nth-child(2){animation-delay:.8s}
+.guide-illus .dot:nth-child(3){animation-delay:1.6s}
+.guide-illus .phone{animation:pulse 2s ease-in-out infinite;transform-origin:center}
+.guide-illus .phone-b{animation-delay:.5s}
+.guide-illus .spin{animation:spin 4s linear infinite;transform-origin:center}
+.guide-illus .dash{stroke-dasharray:4 6;animation:dash 1s linear infinite}
+</style>
+</head>
+<body>
+<div class="app">
+<nav><button id="back" aria-label="Orqaga" hidden>‹</button><h1 id="title">Fayl almashish</h1></nav>
+
+<section id="guide" class="on">
+  <div class="guide-hero">
+    <div class="guide-illus">
+      <svg viewBox="0 0 280 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- fon doirasi -->
+        <circle cx="140" cy="120" r="108" fill="currentColor" opacity=".06"/>
+        <!-- telefon A (chapda) -->
+        <g class="phone">
+          <rect x="28" y="70" width="58" height="100" rx="10" fill="var(--blue)"/>
+          <rect x="33" y="78" width="48" height="78" rx="4" fill="var(--card)"/>
+          <circle cx="57" cy="164" r="3" fill="var(--card)" opacity=".6"/>
+          <path d="M42 110 l10 -10 l10 10" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <line x1="52" y1="100" x2="52" y2="122" stroke="var(--blue)" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <!-- to'lqinlar -->
+        <g stroke="var(--sun)" stroke-width="2.5" fill="none" stroke-linecap="round">
+          <path class="wave" d="M95 115 q8 -8 0 -16"/>
+          <path class="wave w2" d="M102 118 q14 -14 0 -28"/>
+          <path class="wave w3" d="M109 121 q20 -20 0 -40"/>
+        </g>
+        <!-- uchuvchi nuqtalar -->
+        <g>
+          <circle class="dot" cx="120" cy="118" r="4" fill="var(--sun)"/>
+          <circle class="dot" cx="120" cy="118" r="4" fill="var(--sun)"/>
+          <circle class="dot" cx="120" cy="118" r="4" fill="var(--sun)"/>
+        </g>
+        <!-- telefon B (o'ngda) -->
+        <g class="phone phone-b">
+          <rect x="194" y="70" width="58" height="100" rx="10" fill="var(--sun)"/>
+          <rect x="199" y="78" width="48" height="78" rx="4" fill="var(--card)"/>
+          <circle cx="223" cy="164" r="3" fill="var(--card)" opacity=".6"/>
+          <path d="M212 112 h22 M223 101 v22" stroke="var(--sun)" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </g>
+        <!-- markazda QR/aloqa belgisi -->
+        <g class="spin" transform="translate(140 120)">
+          <circle r="14" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/>
+          <path d="M-6 -6 h5 v5 h-5z M1 -6 h5 v5 h-5z M-6 1 h5 v5 h-5z M1 1 h5 v5 h-5z" fill="var(--blue)"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="guide-steps">
+      <div class="g-step">
+        <div class="gn">1</div>
+        <div><b>Bitta tarmoqqa ulaning</b><span>Ikkala telefon bir Wi-Fi tarmog‘ida bo‘lishi shart, masaln mobil faol nuqta orqali ulanishingiz mumkin.</span></div>
+      </div>
+      <div class="g-step">
+        <div class="gn">2</div>
+        <div><b>Kodni kiriting</b><span>Yuboruvchi QR yoki kod yaratadi, qabul qiluvchi esa uni kiritadi.</span></div>
+      </div>
+      <div class="g-step">
+        <div class="gn">3</div>
+        <div><b>Fayllarni yuboring</b><span>Fayl va media-fayllarni bitta tarmoq orqali xatto internetsiz yuborish imkoniyatiga ega bo'ling, keyingi safar ishlatish uchun shuchaki ushbu sahifani brauzer tugmasi orqali yuklab oling.</span></div>
+      </div>
+    </div>
+
+    <div class="guide-cta">
+      <button class="btn alt skip" id="skipGuide">Ko‘rsatma</button>
+      <button class="btn" id="startGuide">Boshlash</button>
+    </div>
+  </div>
+</section>
+
+<section id="home">
+  <button class="half send" id="goSend"><i>↗</i><b>Yuborish</b><span>Ikkinchi telefon uchun kodni yaratish</span></button>
+  <button class="half recv" id="goRecv"><i>↙</i><b>Qabul qilish</b><span>Birinchi telefondagi kodni kiritish</span></button>
+  <p class="tip">Har ikkala qurilma bir Wi-Fi tarmog'ida bo‘lishi kerak</p>
+</section>
+
+<section id="pair">
+  <div id="inBox">
+    <h2><em id="inNum">2</em><span id="inTitle"></span></h2>
+    <textarea id="codeIn" placeholder="Kodni shu yerga joylang" spellcheck="false" autocapitalize="off"></textarea>
+    <div class="row2"><button class="btn alt" id="paste">Joylash</button><button class="btn" id="apply">Ulash</button></div>
+  </div>
+  <div id="outBox">
+    <h2><em id="outNum">1</em><span id="outTitle"></span></h2>
+    <div class="qr" id="qr"></div>
+    <div class="row2"><button class="btn alt" id="copy">Kodni nusxalash</button><button class="btn alt" id="share">Ulashish</button></div>
+  </div>
+  <p class="wait" id="wait" hidden>Ulanmoqda…</p>
+  <div class="error" id="error" hidden>Ulanib bo‘lmadi. Telefonlar bir tarmoqda ekanligini tekshirib ko'ring.<button data-reset>Qayta boshlash</button></div>
+</section>
+
+<section id="link">
+  <div class="error" id="lost" hidden>Ulanish uzildi<button data-reset>Qayta boshlash</button></div>
+  <div id="tools">
+    <div class="drop" id="drop">
+      <button class="btn" id="pick">Fayllarni tanlash</button>
+      <p>Maksimal limit 100/MB</p>
+      <input type="file" id="file" multiple hidden>
+    </div>
+    <div class="msg"><input class="text" id="text" placeholder="Matn yoki havola" maxlength="10000"><button class="btn" id="sendText">Yuborish</button></div>
+  </div>
+  <p id="empty">Hozircha hech narsa yuborilmagan</p>
+  <div id="list"></div>
+</section>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+(() => {
+'use strict';
+const MAX = 100 * 1048576, CHUNK = 64 * 1024, HIGH = 2 * 1048576;
+const $ = id => document.getElementById(id);
+const size = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(1) + ' MB';
+
+let toastTimer;
+function toast(m){
+  $('toast').textContent = m; $('toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2400);
+}
+
+const qrCanvas = (() => {
+  const BL = [0,[7,1,19],[10,1,34],[15,1,55],[20,1,80],[26,1,108],[18,2,68],[20,2,78],[24,2,97],[30,2,116],[18,2,68,2,69],[20,4,81],[24,2,92,2,93],[26,4,107]];
+  const AL = [0,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62]];
+  const CAP = [0,17,32,53,78,106,134,154,192,230,271,321,367,425];
+  const EXP = [], LOG = [];
+  for (let i = 0, x = 1; i < 255; i++){ EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 285; }
+  const mul = (a, b) => a && b ? EXP[(LOG[a] + LOG[b]) % 255] : 0;
+  function rs(data, deg){
+    let g = [1];
+    for (let i = 0; i < deg; i++){
+      const n = new Array(g.length + 1).fill(0);
+      g.forEach((v, j) => { n[j] ^= v; n[j+1] ^= mul(v, EXP[i]); });
+      g = n;
+    }
+    const r = new Array(deg).fill(0);
+    for (const b of data){
+      const f = b ^ r.shift(); r.push(0);
+      for (let j = 0; j < deg; j++) r[j] ^= mul(g[j+1], f);
+    }
+    return r;
+  }
+  const MASK = [
+    (x,y) => (x+y)%2, (x,y) => y%2, x => x%3, (x,y) => (x+y)%3,
+    (x,y) => ((x/3|0)+(y/2|0))%2, (x,y) => x*y%2 + x*y%3,
+    (x,y) => (x*y%2 + x*y%3)%2, (x,y) => ((x+y)%2 + x*y%3)%2
+  ];
+  function penalty(M, n){
+    let p = 0, dark = 0;
+    const lines = M.concat(M[0].map((_, x) => M.map(r => r[x])));
+    for (const l of lines){
+      const s = l.join('');
+      for (const run of s.match(/0+|1+/g)) if (run.length >= 5) p += run.length - 2;
+      for (const pat of ['00001011101','10111010000'])
+        for (let k = s.indexOf(pat); k >= 0; k = s.indexOf(pat, k+1)) p += 40;
+    }
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++){
+      const c = M[y][x]; dark += c;
+      if (x < n-1 && y < n-1 && c === M[y][x+1] && c === M[y+1][x] && c === M[y+1][x+1]) p += 3;
+    }
+    return p + Math.floor(Math.abs(dark*100/(n*n) - 50)/5)*10;
+  }
+  return text => {
+    const bytes = new TextEncoder().encode(text);
+    const ver = CAP.findIndex((c, i) => i && bytes.length <= c);
+    if (ver < 0) return null;
+    const [ec, ...gr] = BL[ver];
+    let total = 0;
+    for (let i = 0; i < gr.length; i += 2) total += gr[i] * gr[i+1];
+    const bits = [];
+    const push = (v, l) => { while (l--) bits.push((v >>> l) & 1); };
+    push(4, 4); push(bytes.length, ver < 10 ? 8 : 16);
+    bytes.forEach(b => push(b, 8));
+    push(0, Math.min(4, total*8 - bits.length));
+    while (bits.length % 8) bits.push(0);
+    for (let i = 0; bits.length < total*8; i++) push(i%2 ? 17 : 236, 8);
+    const data = [];
+    for (let i = 0; i < total; i++) data.push(parseInt(bits.slice(i*8, i*8+8).join(''), 2));
+    const blocks = [];
+    for (let i = 0, off = 0; i < gr.length; i += 2)
+      for (let k = 0; k < gr[i]; k++){
+        const d = data.slice(off, off += gr[i+1]);
+        blocks.push({ d, e: rs(d, ec) });
+      }
+    const out = [];
+    const longest = Math.max(...blocks.map(b => b.d.length));
+    for (let i = 0; i < longest; i++) for (const b of blocks) if (i < b.d.length) out.push(b.d[i]);
+    for (let i = 0; i < ec; i++) for (const b of blocks) out.push(b.e[i]);
+
+    const n = ver*4 + 17;
+    const grid = () => Array.from({ length: n }, () => new Array(n).fill(0));
+    const M = grid(), F = grid();
+    const set = (x, y, v) => { M[y][x] = v ? 1 : 0; F[y][x] = 1; };
+    for (let i = 0; i < n; i++){ set(6, i, i%2 === 0); set(i, 6, i%2 === 0); }
+    for (const [cx, cy] of [[3,3],[n-4,3],[3,n-4]])
+      for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++){
+        const x = cx+dx, y = cy+dy, d = Math.max(Math.abs(dx), Math.abs(dy));
+        if (x >= 0 && y >= 0 && x < n && y < n) set(x, y, d !== 2 && d !== 4);
+      }
+    const al = AL[ver], last = al.length - 1;
+    al.forEach((ax, a) => al.forEach((ay, b) => {
+      if ((!a && !b) || (!a && b === last) || (a === last && !b)) return;
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++)
+        set(ax+dx, ay+dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+    }));
+    const format = m => {
+      const d = 8 | m;
+      let r = d;
+      for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+      const f = ((d << 10) | r) ^ 0x5412, bit = i => (f >>> i) & 1;
+      for (let i = 0; i <= 5; i++) set(8, i, bit(i));
+      set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+      for (let i = 9; i < 15; i++) set(14-i, 8, bit(i));
+      for (let i = 0; i < 8; i++) set(n-1-i, 8, bit(i));
+      for (let i = 8; i < 15; i++) set(8, n-15+i, bit(i));
+      set(8, n-8, 1);
+    };
+    format(0);
+    if (ver >= 7){
+      let r = ver;
+      for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25);
+      const v = (ver << 12) | r;
+      for (let i = 0; i < 18; i++){
+        const b = (v >>> i) & 1, a = n-11 + i%3, c = i/3 | 0;
+        set(a, c, b); set(c, a, b);
+      }
+    }
+    let i = 0;
+    for (let right = n-1; right >= 1; right -= 2){
+      if (right === 6) right = 5;
+      for (let v = 0; v < n; v++) for (let j = 0; j < 2; j++){
+        const x = right - j, y = ((right+1) & 2) === 0 ? n-1-v : v;
+        if (!F[y][x] && i < out.length*8){ M[y][x] = (out[i >>> 3] >>> (7 - (i&7))) & 1; i++; }
+      }
+    }
+    const mask = m => {
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++)
+        if (!F[y][x] && !MASK[m](x, y)) M[y][x] ^= 1;
+    };
+    let best = 0, score = Infinity;
+    for (let m = 0; m < 8; m++){
+      mask(m); format(m);
+      const s = penalty(M, n);
+      if (s < score){ score = s; best = m; }
+      mask(m);
+    }
+    mask(best); format(best);
+    const k = Math.max(3, Math.floor(496/(n+8)));
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = (n+8)*k;
+    const c = cv.getContext('2d');
+    c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height);
+    c.fillStyle = '#000';
+    M.forEach((row, y) => row.forEach((v, x) => v && c.fillRect((x+4)*k, (y+4)*k, k, k)));
+    return cv;
+  };
+})();
+
+function pack(d){
+  const s = d.sdp, type = d.type === 'offer' ? 'O' : 'A';
+  const get = re => (re.exec(s) || [])[1];
+  const u = get(/a=ice-ufrag:(\S+)/), p = get(/a=ice-pwd:(\S+)/);
+  const fp = (get(/a=fingerprint:sha-256 (\S+)/i) || '').replace(/:/g, '');
+  const st = { actpass:'x', active:'a', passive:'p' }[get(/a=setup:(\S+)/)];
+  const port = get(/a=sctp-port:(\d+)/) || '5000';
+  const c = [...s.matchAll(/^a=candidate:\S+ 1 udp \d+ (\S+) (\d+) typ host/gmi)].map(m => m[1] + ',' + m[2]);
+  if (u && p && fp.length === 64 && st && c.length)
+    return ['LD1' + type, u, p, fp, st, port, [...new Set(c)].join(',')].join('|');
+  return 'LD2' + type + '|' + btoa(s);
+}
+
+function unpack(code){
+  const c = code.replace(/\s+/g, '');
+  const bad = () => { throw new Error('Kod xato kiritilgan, qayta urinish kerak.); };
+  const type = c[3] === 'O' ? 'offer' : 'answer';
+  if (/^LD2[OA]\|/.test(c)){
+    try { return { type, sdp: atob(c.slice(5)) }; } catch { bad(); }
+  }
+  if (!/^LD1[OA]\|/.test(c)) bad();
+  const a = c.slice(5).split('|');
+  if (a.length !== 6) bad();
+  const [u, p, fp, st, port, cs] = a, list = cs.split(',');
+  const setup = { x:'actpass', a:'active', p:'passive' }[st];
+  if (!setup || !/^[0-9a-f]{64}$/i.test(fp) || !/^\d+$/.test(port) || list.length % 2) bad();
+  const cand = [];
+  for (let i = 0; i < list.length; i += 2)
+    cand.push(`a=candidate:${i/2+1} 1 udp ${2130706431 - i/2} ${list[i]} ${list[i+1]} typ host`);
+  return { type, sdp: [
+    'v=0','o=- 1 2 IN IP4 127.0.0.1','s=-','t=0 0','a=group:BUNDLE 0',
+    'm=application 9 UDP/DTLS/SCTP webrtc-datachannel','c=IN IP4 0.0.0.0',
+    'a=ice-ufrag:' + u, 'a=ice-pwd:' + p,
+    'a=fingerprint:sha-256 ' + fp.toUpperCase().match(/../g).join(':'),
+    'a=setup:' + setup, 'a=mid:0', 'a=sctp-port:' + port,
+    'a=max-message-size:262144', ...cand, ''
+  ].join('\r\n') };
+}
+
+let S, lock, timer, backAt = 0;
+const fresh = () => ({ pc:null, ch:null, role:'', code:'', queue:Promise.resolve(), rx:new Map(), tx:new Map(), urls:[] });
+S = fresh();
+
+function show(id, title){
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === id));
+  $('title').textContent = title;
+  $('back').hidden = id === 'home' || id === 'guide';
+  scrollTo(0, 0);
+}
+
+function reset(){
+  clearTimeout(timer);
+  if (S.ch){ S.ch.onclose = null; S.ch.close(); }
+  if (S.pc){ S.pc.onconnectionstatechange = null; S.pc.close(); }
+  S.urls.forEach(URL.revokeObjectURL);
+  lock && lock.release().catch(() => {}); lock = null;
+  S = fresh();
+  $('list').innerHTML = ''; $('qr').innerHTML = ''; $('codeIn').value = ''; $('text').value = '';
+  ['error','wait','lost'].forEach(i => $(i).hidden = true);
+  $('empty').hidden = false; $('tools').classList.remove('off');
+  $('apply').disabled = false;
+  show('home', 'Fayl almashish');
+}
+
+function lost(){
+  if ($('link').classList.contains('on')){
+    $('lost').hidden = false; $('tools').classList.add('off');
+    [...S.tx.values(), ...S.rx.values()].forEach(t => fail(t.ui, 'Uzildi'));
+    S.tx.clear(); S.rx.clear();
+  } else { $('error').hidden = false; $('wait').hidden = true; }
+}
+
+function newPC(){
+  const pc = S.pc = new RTCPeerConnection({ iceServers: [] });
+  pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') lost(); };
+  return pc;
+}
+
+function wire(ch){
+  S.ch = ch;
+  ch.binaryType = 'arraybuffer';
+  ch.bufferedAmountLowThreshold = HIGH / 4;
+  ch.onopen = () => {
+    clearTimeout(timer);
+    show('link', 'Ulandi');
+    navigator.wakeLock && navigator.wakeLock.request('screen').then(l => lock = l).catch(() => {});
+  };
+  ch.onclose = lost;
+  ch.onmessage = receive;
+}
+
+function gathered(pc){
+  return new Promise(done => {
+    if (pc.iceGatheringState === 'complete') return done();
+    pc.addEventListener('icegatheringstatechange', () => pc.iceGatheringState === 'complete' && done());
+    setTimeout(done, 3000);
+  });
+}
+
+function showCode(){
+  S.code = pack(S.pc.localDescription);
+  const cv = qrCanvas(S.code);
+  $('qr').innerHTML = ''; $('qr').hidden = !cv;
+  if (cv) $('qr').append(cv);
+  $('outBox').hidden = false;
+}
+
+function pairScreen(role){
+  reset(); S.role = role;
+  const send = role === 'send';
+  send ? $('pair').prepend($('outBox')) : $('pair').prepend($('inBox'));
+  $('inNum').textContent = send ? 2 : 1;
+  $('outNum').textContent = send ? 1 : 2;
+  $('inTitle').textContent = send ? 'Javob kodini joylang' : 'Yuboruvchi kodini joylang';
+  $('outTitle').textContent = send ? 'Bu kodni qabul qiluvchiga bering' : 'Javobni yuboruvchiga yuboring';
+  $('inBox').hidden = false; $('outBox').hidden = true;
+  show('pair', send ? 'Yuborish' : 'Qabul qilish');
+}
+
+async function startSend(){
+  pairScreen('send');
+  const s = S;
+  try {
+    const pc = newPC();
+    wire(pc.createDataChannel('ld'));
+    await pc.setLocalDescription(await pc.createOffer());
+    await gathered(pc);
+    if (s === S) showCode();
+  } catch { if (s === S) lost(); }
+}
+
+async function apply(){
+  const s = S;
+  try {
+    const d = unpack($('codeIn').value);
+    const need = S.role === 'send' ? 'answer' : 'offer';
+    if (d.type !== need) return toast(need === 'answer' ? 'Javob kodi kerak' : 'Yuboruvchi kodi kerak');
+    $('apply').disabled = true;
+    if (S.role === 'send'){
+      await S.pc.setRemoteDescription(d);
+      $('wait').hidden = false;
+      timer = setTimeout(lost, 15000);
+    } else {
+      const pc = newPC();
+      pc.ondatachannel = e => wire(e.channel);
+      await pc.setRemoteDescription(d);
+      await pc.setLocalDescription(await pc.createAnswer());
+      await gathered(pc);
+      if (s !== S) return;
+      showCode();
+      $('outBox').scrollIntoView({ behavior:'smooth' });
+      timer = setTimeout(lost, 120000);
+    }
+  } catch (e){
+    if (s !== S) return;
+    $('apply').disabled = false;
+    toast(e.message.startsWith('Kod') ? e.message : 'Kodni qayta ishlab bo‘lmadi');
+  }
+}
+
+function item(name, info, incoming){
+  $('empty').hidden = true;
+  const el = document.createElement('div');
+  el.className = 'item' + (incoming ? ' in' : '');
+  el.innerHTML = '<div class="top"><div class="name"></div><button class="act" hidden></button></div><div class="bar"><u></u></div><div class="meta"><span></span><span></span></div>';
+  const q = s => el.querySelector(s);
+  q('.name').textContent = name;
+  q('.meta span').textContent = info;
+  $('list').prepend(el);
+  return { el, bar:q('u'), track:q('.bar'), st:q('.meta span:last-child'), act:q('.act') };
+}
+function action(ui, label, fn){ ui.act.textContent = label; ui.act.onclick = fn; ui.act.hidden = !fn; }
+function progress(ui, part){
+  ui.bar.style.width = part*100 + '%';
+  ui.st.textContent = Math.round(part*100) + '%';
+}
+function done(ui, text){ ui.track.hidden = true; ui.st.textContent = text; action(ui, '', null); }
+function fail(ui, text){ done(ui, text); ui.el.classList.add('fail'); }
+const msg = o => S.ch && S.ch.readyState === 'open' && S.ch.send(JSON.stringify(o));
+
+function drain(ch){
+  return new Promise((ok, no) => {
+    if (ch.readyState !== 'open') return no();
+    if (ch.bufferedAmount <= HIGH) return ok();
+    const end = good => {
+      ch.removeEventListener('bufferedamountlow', low);
+      ch.removeEventListener('close', off);
+      good ? ok() : no();
+    };
+    const low = () => end(true), off = () => end(false);
+    ch.addEventListener('bufferedamountlow', low);
+    ch.addEventListener('close', off);
+  });
+}
+
+function enqueue(files){
+  const s = S;
+  for (const file of files){
+    if (file.size > MAX){ toast(file.name + ': Fayl juda katta (maksimal limit 100/MB)'); continue; }
+    if (file.size === 0){ toast(file.name + ': bo‘sh fayl'); continue; }
+    const id = crypto.getRandomValues(new Uint32Array(1))[0];
+    const t = { ui: item(file.name, size(file.size)), stop:false };
+    t.ui.st.textContent = 'Navbatda';
+    action(t.ui, '✕', () => { t.stop = true; msg({ t:'cancel', id }); fail(t.ui, 'Bekor qilindi'); });
+    s.tx.set(id, t);
+    s.queue = s.queue.then(() => sendFile(s, id, file, t));
+  }
+}
+
+async function sendFile(s, id, file, t){
+  if (s !== S || t.stop) return;
+  const ch = s.ch;
+  try {
+    msg({ t:'file', id, name:file.name, size:file.size, mime:file.type });
+    for (let at = 0; at < file.size; at += CHUNK){
+      const part = await file.slice(at, at + CHUNK).arrayBuffer();
+      await drain(ch);
+      if (t.stop) return;
+      const frame = new Uint8Array(4 + part.byteLength);
+      new DataView(frame.buffer).setUint32(0, id);
+      frame.set(new Uint8Array(part), 4);
+      ch.send(frame);
+      progress(t.ui, (at + part.byteLength) / file.size);
+    }
+    msg({ t:'end', id });
+    if (!t.stop) t.ui.st.textContent = 'Tasdiqlanmoqda…';
+  } catch { fail(t.ui, 'Yuborishda xatolik yuz berdi.'); }
+}
+
+function receive(e){
+  if (typeof e.data !== 'string'){
+    const id = new DataView(e.data).getUint32(0), r = S.rx.get(id);
+    if (!r) return;
+    r.parts.push(e.data.slice(4));
+    r.got += e.data.byteLength - 4;
+    if (r.got > r.size){ S.rx.delete(id); msg({ t:'cancel', id }); return fail(r.ui, 'Fayl xatosi'); }
+    return progress(r.ui, r.got / r.size);
+  }
+  let m;
+  try { m = JSON.parse(e.data); } catch { return; }
+  if (m.t === 'text') return showText(String(m.text), true);
+  if (m.t === 'file'){
+    const name = String(m.name).replace(/[\\/:*?"<>|]/g, '_').slice(0, 180) || 'file';
+    const n = Number(m.size);
+    if (!(n >= 0 && n <= MAX)) return msg({ t:'cancel', id:m.id });
+    const r = { name, size:n, mime:String(m.mime || 'application/octet-stream'), parts:[], got:0, ui:item(name, size(n), true) };
+    action(r.ui, '✕', () => { S.rx.delete(m.id); msg({ t:'cancel', id:m.id }); fail(r.ui, 'Bekor qilindi'); });
+    S.rx.set(m.id, r);
+    return;
+  }
+  const r = S.rx.get(m.id), t = S.tx.get(m.id);
+  if (m.t === 'end' && r){
+    S.rx.delete(m.id);
+    if (r.got !== r.size) return fail(r.ui, 'Fayl to‘liq qabul qilinmadi');
+    const file = new File(r.parts, r.name, { type:r.mime });
+    const url = URL.createObjectURL(file);
+    S.urls.push(url);
+    done(r.ui, 'Qabul qilindi');
+    action(r.ui, 'Saqlash', () => save(file, url));
+    navigator.vibrate && navigator.vibrate(20);
+  }
+  if (m.t === 'ack' && t){ done(t.ui, 'Yetkazildi'); S.tx.delete(m.id); }
+  if (m.t === 'cancel'){
+    if (t){ t.stop = true; fail(t.ui, 'Qabul qiluvchi bekor qildi'); S.tx.delete(m.id); }
+    if (r){ fail(r.ui, 'Yuboruvchi bekor qildi'); S.rx.delete(m.id); }
+  }
+}
+
+async function save(file, url){
+  if (navigator.canShare && navigator.canShare({ files:[file] })){
+    try { await navigator.share({ files:[file] }); return; }
+    catch (e){ if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a');
+  a.href = url; a.download = file.name;
+  document.body.append(a); a.click(); a.remove();
+}
+
+async function copy(text){
+  try { await navigator.clipboard.writeText(text); toast('Nusxalandi'); return; }
+  catch {
+    const a = document.createElement('textarea');
+    a.value = text; document.body.append(a); a.select();
+    const ok = document.execCommand('copy');
+    a.remove();
+    if (!ok) return toast('Nusxalab bo‘lmadi');
+    toast('Nusxalandi');
+  }
+}
+
+function showText(text, incoming){
+  const ui = item(text, incoming ? 'Qabul qilindi' : 'Yuborildi', incoming);
+  ui.track.hidden = true;
+  action(ui, 'Nusxalash', () => copy(text));
+}
+
+/* ── tugmalar ── */
+if (!window.RTCPeerConnection){
+  $('home').innerHTML = '<p class="tip">Mobil ilovada ishlashda qandaydir xatolik yuz berdi, telefoningizdagi Webview nomli ilovani yangilang.</p>';
+  return;
+}
+
+const SKIP_KEY = 'ld_guide_v1';
+function enterApp(){
+  try { localStorage.setItem(SKIP_KEY, '1'); } catch {}
+  $('guide').classList.remove('on');
+  $('home').classList.add('on');
+  $('back').hidden = true;
+}
+if (localStorage.getItem(SKIP_KEY) === '1'){
+  $('guide').classList.remove('on');
+  $('home').classList.add('on');
+}
+
+$('startGuide').onclick = enterApp;
+$('skipGuide').onclick = enterApp;
+$('goSend').onclick = startSend;
+$('goRecv').onclick = () => pairScreen('recv');
+$('apply').onclick = apply;
+$('paste').onclick = async () => {
+  if ($('apply').disabled) return;
+  try { $('codeIn').value = await navigator.clipboard.readText(); apply(); }
+  catch { $('codeIn').focus(); toast('Kodni maydonga qo‘lda joylang'); }
+};
+$('codeIn').onpaste = () => setTimeout(() => $('apply').disabled || apply());
+$('copy').onclick = () => copy(S.code);
+$('share').hidden = !navigator.share;
+$('share').onclick = () => navigator.share({ text:S.code }).catch(() => {});
+$('back').onclick = () => {
+  if (S.ch && S.ch.readyState === 'open' && Date.now() - backAt > 2500){
+    backAt = Date.now();
+    return toast('Chiqish uchun yana bosing');
+  }
+  reset();
+};
+document.querySelectorAll('[data-reset]').forEach(b => b.onclick = reset);
+$('pick').onclick = () => $('file').click();
+$('file').onchange = () => { enqueue($('file').files); $('file').value = ''; };
+$('drop').ondragover = e => { e.preventDefault(); $('drop').classList.add('over'); };
+$('drop').ondragleave = () => $('drop').classList.remove('over');
+$('drop').ondrop = e => { e.preventDefault(); $('drop').classList.remove('over'); enqueue(e.dataTransfer.files); };
+$('sendText').onclick = () => {
+  const v = $('text').value.trim();
+  if (!v) return toast('Matn kiriting');
+  if (!S.ch || S.ch.readyState !== 'open') return toast('Avval ulaning');
+  msg({ t:'text', text:v });
+  showText(v);
+  $('text').value = '';
+};
+
+// Enter yuborishni qo'llaydi
+$('text').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); $('sendText').click(); } };
+// Bo'sh fayl tanlanganda ogohlantirish
+})();
+</script>
+</body>
+</html>
