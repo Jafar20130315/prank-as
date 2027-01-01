@@ -75,7 +75,7 @@
 <script src="/metrika-code-paster.js" data-prank-as="metrika"></script>
 <script src="/auto-menu.js" data-prank-as="menu"></script>
 <script src="/tracker.js" data-prank-as="tracker"></script>
-<script src="./new-year-countdown.js"></script>
+<script src="./new-year-effect.js"></script>
 <script src="./maintenance.js"></script>
 
 
@@ -1157,7 +1157,8 @@
             <a class="btn" href="/soxta-joylashuv-aniqlovchi">Soxta joylaşuv aniqlovçi</a>
             <a class="btn" href="/soxta-random-yashash-joyi">Soxta random yaşaş joyi</a>
             <a class="btn cam" href="/soxta-shaxs-aniqlovchi">Soxta şaxs aniqlovçi</a>
-            <a class="btn vip geo" href="/soxta-wifi-parol-joylashuv-aniqlovchi">Soxta Wi-Fi parol aniqlovçi PRO</a>
+            <!-- pastdagi Plus (class: vip) -->
+            <a class="btn geo" href="/soxta-wifi-parol-joylashuv-aniqlovchi">Soxta Wi-Fi parol aniqlovçi PRO</a>
           </div>
         </div>
 
@@ -1168,7 +1169,8 @@
             <a class="btn cam" href="/ai-kamera">Aqlli kamera</a>
             <a class="btn cam" href="/kuzatuv-kamerasi">Kuzatuv kamerasi (telefon orqali)</a>
             <a class="btn" href="/kolgin">Kolgin - harakat trekeri</a>
-            <a class="btn vip" href="/avto-raqam-aniqlovchi">Avtoraqam aniqlovçi - SI</a>
+            <!-- pastdagi Plus (class: vip) -->
+            <a class="btn" href="/avto-raqam-aniqlovchi">Avtoraqam aniqlovçi - SI</a>
             <a class="btn new" href="/tezkor-ulashuv">Tezkor ulashuv</a>
           </div>
         </div>
@@ -1181,7 +1183,8 @@
             <a class="btn" href="/avtomobil-yoli">Avtomobil yöli</a>
             <a class="btn" href="/mening-honam">"Mening xonam"</a>
             <a class="btn" href="/rangligradient">Rangli sensor</a>
-            <a class="btn vip cam" href="/3d-qol-boshqaruvi">3D Şakl boşqaruvi</a>
+            <!-- pastdagi Plus (class: vip) -->
+            <a class="btn cam" href="/3d-qol-boshqaruvi">3D Şakl boşqaruvi</a>
           </div>
         </div>
 
@@ -1888,7 +1891,10 @@
 <script>
   document.addEventListener("DOMContentLoaded", () => {
     const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('addedlanguages') !== 'true') return;
+    if (window.location.pathname !== '/' || window.location.search !== '') return;
+    // Eski variant pastda
+    // if (urlParams.get('addedlanguages') !== 'true') return;
+
 
     // Подключаем стили модального окна, если их еще нет на странице
     if (!document.getElementById('pas-modal-style')) {
@@ -2080,9 +2086,9 @@
 
     const overlay = el('div', 'pas-modal-overlay');
     const box = el('div', 'pas-modal-box');
-    const title = el('div', 'pas-modal-title', 'Yangi tillar qöşildi!');
-    const text = el('div', 'pas-modal-text', 'Endi siz saytimizni özingiz hohlagan tilda işlata olasiz, tilni menyudan tanlang.');
-    const button = el('button', 'pas-modal-btn', 'OK');
+    const title = el('div', 'pas-modal-title', 'Yangi yil sovğasi!');
+    const text = el('div', 'pas-modal-text', 'Yangi yil munosobati bilan, 10-yanvargaça barça Plus tugmalari oçiq holatda böladi! Ularni mazza qilib işlating.');
+    const button = el('button', 'pas-modal-btn', 'Tuşunarli');
     button.type = 'button';
 
     box.append(title, text, button);
