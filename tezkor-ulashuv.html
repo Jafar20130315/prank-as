@@ -3,89 +3,121 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1226">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#E9ECF4">
+<meta name="description" content="Bir Wi-Fi tarmog‘ida fayl almashish — internetsiz, WebRTC orqali">
 <title>Fayl almashish</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234A5BFF'/%3E%3Cpath d='M20 44 44 20M44 20H28M44 20v16' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 [hidden]{display:none!important}
-:root{--bg:#E9ECF4;--card:#fff;--ink:#14183A;--mute:#545A80;--line:#C6CCDF;--blue:#2B3BE5;--sun:#FFC933;--red:#C9243F;--head:"Roboto Condensed",sans-serif-condensed,"Avenir Next Condensed",sans-serif}
-@media(prefers-color-scheme:dark){:root{--bg:#101330;--card:#1B1F45;--ink:#EEF0FF;--mute:#A4A9D0;--line:#343A6B;--blue:#4656FF;--red:#FF6B81}}
+:root{--bg:#0F1226;--card:#181C3A;--ink:#ECEEFB;--mute:#9BA1C9;--line:#2C3260;--blue:#4A5BFF;--sun:#FFC933;--sun-ink:#FFC933;--red:#FF6B81;--ok:#3ECF8E;--head:"Roboto Condensed",sans-serif-condensed,"Avenir Next Condensed","Arial Narrow",sans-serif;color-scheme:dark}
+@media(prefers-color-scheme:light){:root{--bg:#E9ECF4;--card:#fff;--ink:#14183A;--mute:#545A80;--line:#C9CFE2;--blue:#2B3BE5;--sun-ink:#8A6400;--red:#C9243F;--ok:#0E9F6E;color-scheme:light}}
 body{font:16px/1.45 Roboto,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);-webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-button:active{filter:brightness(.85)}
-button:disabled{opacity:.4}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .12s,filter .12s,background .15s,border-color .15s,color .15s}
+button:active:not(:disabled){transform:scale(.97);filter:brightness(.92)}
+button:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.app{max-width:480px;margin:auto;padding:0 16px 16px;min-height:100dvh;display:flex;flex-direction:column}
-nav{display:flex;align-items:center;gap:8px;height:64px}
-h1{font:700 28px/1 var(--head);flex:1}
-#back{width:44px;height:44px;margin-left:-10px;font-size:32px}
+.recv:focus-visible{outline-color:#14183A}
+.app{max-width:480px;margin:auto;padding:0 16px 16px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+nav{display:flex;align-items:center;gap:8px;height:64px;flex:none}
+h1{font:700 27px/1 var(--head);flex:1;letter-spacing:.3px}
+#back{width:44px;height:44px;margin-left:-10px;display:grid;place-items:center;border-radius:12px}
+#live{width:10px;height:10px;border-radius:50%;background:var(--ok);flex:none;animation:blink 2s ease-in-out infinite}
+#live.bad{background:var(--red);animation:none}
 section{display:none}
-section.on{display:block}
-#home.on,#guide.on{flex:1;display:flex;flex-direction:column;gap:8px}
+section.on{display:block;animation:enter .28s cubic-bezier(.2,.7,.3,1)}
+#home.on,#guide.on{flex:1;display:flex;flex-direction:column;gap:10px}
 
-/* ── Yo'riqnoma ── */
-.guide-hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 0;gap:20px}
-.guide-illus{width:min(280px,78vw);aspect-ratio:1.1;position:relative}
-.guide-illus svg{width:100%;height:100%;display:block}
+/* ── Yo‘riqnoma ── */
+.guide-hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0;gap:18px}
+.guide-illus{width:min(260px,74vw)}
+.guide-illus svg{width:100%;height:auto;display:block}
 .guide-steps{display:flex;flex-direction:column;gap:10px;width:100%}
-.g-step{display:flex;gap:14px;align-items:center;padding:12px 16px;background:var(--card);border-radius:14px;border-left:4px solid var(--blue)}
-.g-step .gn{width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 16px var(--head);flex:none}
+.g-step{display:flex;gap:12px;align-items:center;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:16px}
+.gn{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 15px var(--head);flex:none}
 .g-step b{font:600 15px/1.3 var(--head);display:block}
 .g-step span{font-size:13px;color:var(--mute);display:block;margin-top:2px}
-.guide-cta{display:flex;gap:10px;margin-top:8px}
+.guide-cta{display:flex;gap:10px;width:100%;margin-top:2px}
 .guide-cta .btn{flex:1}
-.skip{color:var(--mute);font-size:13px;text-decoration:underline;text-underline-offset:3px;align-self:center}
 
-.half{flex:1;min-height:210px;position:relative;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:32px 28px;text-align:left;border-radius:28px}
-.half b{font:700 46px/1 var(--head)}
-.half i{position:absolute;right:28px;font:400 84px/1 sans-serif;font-style:normal}
+/* ── Bosh sahifa ── */
+.half{flex:1;min-height:200px;position:relative;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:32px 28px;text-align:left;border-radius:28px}
+.half b{font:700 44px/1 var(--head)}
+.half span{font-size:14px;max-width:75%}
+.hi{position:absolute;right:24px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center}
 .send{background:var(--blue);color:#fff}
-.send i{top:20px}
+.send span{color:#ffffffd9}
+.send .hi{top:22px;background:#ffffff29}
 .send::after{content:"";position:absolute;bottom:-36px;left:calc(50% - 40px);width:80px;height:37px;background:var(--blue);border-radius:0 0 40px 40px;z-index:1}
-.recv{background:var(--sun);color:#14183A;-webkit-mask:radial-gradient(circle at 50% 0,#0000 48px,#000 49px);mask:radial-gradient(circle at 50% 0,#0000 48px,#000 49px)}
-.recv i{bottom:20px}
-.tip{text-align:center;color:var(--mute);font-size:14px;padding-top:8px}
-h2{font:700 20px/1.2 var(--head);display:flex;align-items:center;gap:10px;margin:22px 0 12px}
-h2 em{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;flex:none}
-textarea,.text{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit;padding:14px;resize:none}
-textarea{display:block;height:96px;font:13px/1.5 monospace}
-.qr{background:#fff;border:10px solid var(--blue);border-radius:24px;padding:8px;width:min(280px,78vw);margin:auto}
-.qr canvas{display:block;width:100%;image-rendering:pixelated}
-.row2{display:flex;gap:10px;margin-top:10px}
-.btn{flex:1;min-height:52px;border-radius:14px;background:var(--blue);color:#fff;font:700 18px var(--head);padding:0 14px}
-.btn.alt{background:none;color:var(--ink);border:2px solid var(--ink)}
-.wait,.error{margin-top:16px;text-align:center}
-.wait{color:var(--mute)}
-.error{border:2px solid var(--red);border-radius:14px;padding:14px}
-.error button{color:var(--red);font-weight:700;display:block;margin:6px auto 0}
-.drop{border:2px dashed var(--blue);border-radius:24px;padding:20px;text-align:center}
-.drop.over{background:var(--card)}
-.off{opacity:.4;pointer-events:none}
-.drop p{font-size:14px;color:var(--mute);margin-top:8px}
-.drop .btn{width:100%}
-.msg{display:flex;gap:8px;margin-top:10px}
-.msg .text{flex:1;min-width:0;font:inherit}
-.msg .btn{flex:none}
-#list{margin:16px 0;display:flex;flex-direction:column;gap:8px}
-.item{background:var(--card);border-radius:14px;padding:12px 14px;border-left:6px solid var(--blue)}
-.item.in{border-left-color:var(--sun)}
-.top{display:flex;gap:10px;align-items:center}
-.name{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600;white-space:pre-wrap}
-.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
-.act{color:var(--blue);font-weight:700;min-height:36px;min-width:36px}
-.bar{height:6px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
-.bar u{display:block;height:100%;width:0;background:var(--blue);transition:width .15s linear}
-.item.fail{border-left-color:var(--red)}
-.fail .meta{color:var(--red)}
-#empty{text-align:center;color:var(--mute);margin-top:20px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:86vw;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 18px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;font-size:14px}
-#toast.show{opacity:1}
+.recv{background:var(--sun);color:#14183A;padding-top:60px;-webkit-mask:radial-gradient(circle at 50% 0,#0000 48px,#000 49px);mask:radial-gradient(circle at 50% 0,#0000 48px,#000 49px)}
+.recv span{color:#14183Abf}
+.recv .hi{bottom:22px;background:#14183A1a}
+.tip{text-align:center;color:var(--mute);font-size:13.5px;padding-top:8px}
+.linklike{display:block;margin:0 auto;color:var(--mute);font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:8px 12px}
 
-/* animatsiyalar */
-@keyframes waveOut{0%,100%{opacity:.2}50%{opacity:.9}}
-@keyframes fly{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translate(110px,-6px) scale(.6);opacity:0}}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+/* ── Ulanish ── */
+h2{font:700 20px/1.2 var(--head);display:flex;align-items:center;gap:10px;margin:20px 0 12px}
+h2 em{font-style:normal;font-size:16px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;flex:none}
+textarea,.text{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit;padding:14px;resize:none}
+textarea{display:block;height:112px;font:16px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+textarea:focus,.text:focus{border-color:var(--blue)}
+.qr{background:#fff;border:4px solid var(--blue);border-radius:22px;padding:10px;width:min(280px,78vw);margin:4px auto 0}
+.qr canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.qr-note{text-align:center;color:var(--mute);font-size:13px;margin-top:10px}
+.row2{display:flex;gap:10px;margin-top:12px}
+.btn{flex:1;min-height:52px;border-radius:14px;background:var(--blue);color:#fff;font:700 17px var(--head);padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.alt{background:none;color:var(--ink);border:2px solid var(--line)}
+.btn.alt:hover{border-color:var(--mute)}
+.wait{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--mute)}
+.ring{width:18px;height:18px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--blue);animation:spin .8s linear infinite;flex:none}
+.error{margin-top:16px;border:1.5px solid var(--red);border-radius:16px;padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;background:color-mix(in srgb,var(--red) 7%,transparent)}
+.error svg{color:var(--red);flex:none}
+.error p{font-size:14.5px}
+.error button{color:var(--red);font-weight:700;min-height:44px;padding:0 16px;border:1.5px solid var(--red);border-radius:12px;margin-top:2px}
+
+/* ── Almashuv ── */
+#lost{margin:4px 0 12px}
+.drop{border:2px dashed var(--blue);border-radius:20px;padding:16px;text-align:center;transition:background .15s,border-color .15s}
+.drop.over{background:var(--card);border-style:solid;border-color:var(--sun)}
+.off{opacity:.45;pointer-events:none}
+.drop p{font-size:13px;color:var(--mute);margin-top:10px}
+.drop .btn{width:100%}
+@media(hover:none){.drag-hint{display:none}}
+.msg{display:flex;gap:8px;margin-top:10px}
+.msg .text{flex:1;min-width:0;font:inherit;min-height:52px;padding:0 14px}
+.msg .btn{flex:none;padding:0 18px}
+#empty{text-align:center;color:var(--mute);margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:14px}
+#empty svg{opacity:.6}
+#list{margin:14px 0;display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:16px;padding:12px 14px;animation:enter .25s ease}
+.item.in{border-left-color:var(--sun)}
+.item.fail{border-left-color:var(--red)}
+.top{display:flex;gap:10px;align-items:center}
+.ic{width:34px;height:34px;border-radius:10px;background:var(--bg);color:var(--blue);display:grid;place-items:center;flex:none}
+.item.in .ic{color:var(--sun-ink)}
+.name{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600;font-size:15px;white-space:pre-wrap}
+.name.clamp{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+.act{color:var(--blue);font:700 15px var(--head);min-height:40px;min-width:40px;padding:0 10px;border-radius:10px;flex:none}
+.act.icon{display:grid;place-items:center;padding:0;background:var(--bg);color:var(--mute)}
+.act.icon:hover{color:var(--red)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar u{display:block;height:100%;width:0;background:var(--blue);transition:width .15s linear}
+.item.in .bar u{background:var(--sun)}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mute);margin-top:6px}
+.meta .ok{color:var(--ok)}
+.item.fail .meta span{color:var(--red)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,10px);width:max-content;max-width:86vw;text-align:center;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 18px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:9;font-size:14px}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ── Animatsiyalar ── */
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
 @keyframes spin{to{transform:rotate(360deg)}}
+@keyframes waveOut{0%,100%{opacity:.15}50%{opacity:.95}}
+@keyframes fly{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translate(110px,-6px) scale(.6);opacity:0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes dash{to{stroke-dashoffset:-20}}
 .guide-illus .wave{animation:waveOut 1.6s ease-in-out infinite}
 .guide-illus .w2{animation-delay:.4s}
@@ -93,61 +125,62 @@ textarea{display:block;height:96px;font:13px/1.5 monospace}
 .guide-illus .dot{animation:fly 2.4s ease-in-out infinite}
 .guide-illus .dot:nth-child(2){animation-delay:.8s}
 .guide-illus .dot:nth-child(3){animation-delay:1.6s}
-.guide-illus .phone{animation:pulse 2s ease-in-out infinite;transform-origin:center}
-.guide-illus .phone-b{animation-delay:.5s}
-.guide-illus .spin{animation:spin 4s linear infinite;transform-origin:center}
-.guide-illus .dash{stroke-dasharray:4 6;animation:dash 1s linear infinite}
+.guide-illus .phone{animation:float 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.guide-illus .phone-b{animation-delay:.7s}
+.guide-illus .spin{animation:spin 8s linear infinite;transform-box:fill-box;transform-origin:center}
+.guide-illus .dash{stroke-dasharray:4 6;animation:dash 1.2s linear infinite}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
-<nav><button id="back" aria-label="Orqaga" hidden>‹</button><h1 id="title">Fayl almashish</h1></nav>
+<nav>
+  <button type="button" id="back" aria-label="Orqaga" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <h1 id="title">Fayl almashish</h1>
+  <span id="live" hidden aria-label="Ulanish holati"></span>
+</nav>
 
 <section id="guide" class="on">
   <div class="guide-hero">
     <div class="guide-illus">
       <svg viewBox="0 0 280 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <!-- fon doirasi -->
         <circle cx="140" cy="120" r="108" fill="currentColor" opacity=".06"/>
-        <!-- telefon A (chapda) -->
+        <path class="dash" d="M92 120h96" stroke="var(--line)" stroke-width="2"/>
         <g class="phone">
           <rect x="28" y="70" width="58" height="100" rx="10" fill="var(--blue)"/>
           <rect x="33" y="78" width="48" height="78" rx="4" fill="var(--card)"/>
           <circle cx="57" cy="164" r="3" fill="var(--card)" opacity=".6"/>
-          <path d="M42 110 l10 -10 l10 10" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <line x1="52" y1="100" x2="52" y2="122" stroke="var(--blue)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M42 110l10-10 10 10" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M52 100v22" stroke="var(--blue)" stroke-width="3" stroke-linecap="round"/>
         </g>
-        <!-- to'lqinlar -->
-        <g stroke="var(--sun)" stroke-width="2.5" fill="none" stroke-linecap="round">
-          <path class="wave" d="M95 115 q8 -8 0 -16"/>
-          <path class="wave w2" d="M102 118 q14 -14 0 -28"/>
-          <path class="wave w3" d="M109 121 q20 -20 0 -40"/>
+        <g stroke="var(--sun)" stroke-width="2.5" stroke-linecap="round">
+          <path class="wave" d="M95 115q8-8 0-16"/>
+          <path class="wave w2" d="M102 118q14-14 0-28"/>
+          <path class="wave w3" d="M109 121q20-20 0-40"/>
         </g>
-        <!-- uchuvchi nuqtalar -->
-        <g>
-          <circle class="dot" cx="120" cy="118" r="4" fill="var(--sun)"/>
-          <circle class="dot" cx="120" cy="118" r="4" fill="var(--sun)"/>
-          <circle class="dot" cx="120" cy="118" r="4" fill="var(--sun)"/>
+        <g fill="var(--sun)">
+          <circle class="dot" cx="120" cy="118" r="4"/>
+          <circle class="dot" cx="120" cy="118" r="4"/>
+          <circle class="dot" cx="120" cy="118" r="4"/>
         </g>
-        <!-- telefon B (o'ngda) -->
         <g class="phone phone-b">
           <rect x="194" y="70" width="58" height="100" rx="10" fill="var(--sun)"/>
           <rect x="199" y="78" width="48" height="78" rx="4" fill="var(--card)"/>
           <circle cx="223" cy="164" r="3" fill="var(--card)" opacity=".6"/>
-          <path d="M212 112 h22 M223 101 v22" stroke="var(--sun)" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M212 112h22M223 101v22" stroke="var(--sun-ink)" stroke-width="3" stroke-linecap="round"/>
         </g>
-        <!-- markazda QR/aloqa belgisi -->
-        <g class="spin" transform="translate(140 120)">
-          <circle r="14" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/>
-          <path d="M-6 -6 h5 v5 h-5z M1 -6 h5 v5 h-5z M-6 1 h5 v5 h-5z M1 1 h5 v5 h-5z" fill="var(--blue)"/>
+        <g transform="translate(140 120)">
+          <g class="spin">
+            <circle r="14" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/>
+            <path d="M-6-6h5v5h-5zM1-6h5v5h-5zM-6 1h5v5h-5zM1 1h5v5h-5z" fill="var(--blue)"/>
+          </g>
         </g>
       </svg>
     </div>
-
     <div class="guide-steps">
       <div class="g-step">
         <div class="gn">1</div>
-        <div><b>Bitta tarmoqqa ulaning</b><span>Ikkala telefon bir Wi-Fi tarmog‘ida bo‘lishi shart, masaln mobil faol nuqta orqali ulanishingiz mumkin.</span></div>
+        <div><b>Bitta tarmoqqa ulaning</b><span>Ikkala telefon bir Wi-Fi tarmog‘ida bo‘lishi shart. Masalan, mobil faol nuqta orqali ulanishingiz mumkin.</span></div>
       </div>
       <div class="g-step">
         <div class="gn">2</div>
@@ -155,49 +188,70 @@ textarea{display:block;height:96px;font:13px/1.5 monospace}
       </div>
       <div class="g-step">
         <div class="gn">3</div>
-        <div><b>Fayllarni yuboring</b><span>Fayl va media-fayllarni bitta tarmoq orqali xatto internetsiz yuborish imkoniyatiga ega bo'ling, keyingi safar ishlatish uchun shuchaki ushbu sahifani brauzer tugmasi orqali yuklab oling.</span></div>
+        <div><b>Fayllarni yuboring</b><span>Fayl va medialarni hatto internetsiz, bitta tarmoq orqali yuboring. Keyingi safar ham ishlatish uchun sahifani brauzer menyusi orqali yuklab oling.</span></div>
       </div>
     </div>
-
     <div class="guide-cta">
-      <button class="btn alt skip" id="skipGuide">Ko‘rsatma</button>
-      <button class="btn" id="startGuide">Boshlash</button>
+      <button type="button" class="btn alt" id="skipGuide">O‘tkazib yuborish</button>
+      <button type="button" class="btn" id="startGuide">Boshlash</button>
     </div>
   </div>
 </section>
 
 <section id="home">
-  <button class="half send" id="goSend"><i>↗</i><b>Yuborish</b><span>Ikkinchi telefon uchun kodni yaratish</span></button>
-  <button class="half recv" id="goRecv"><i>↙</i><b>Qabul qilish</b><span>Birinchi telefondagi kodni kiritish</span></button>
-  <p class="tip">Har ikkala qurilma bir Wi-Fi tarmog'ida bo‘lishi kerak</p>
+  <button type="button" class="half send" id="goSend">
+    <span class="hi"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+    <b>Yuborish</b><span>Ikkinchi telefon uchun kod yaratish</span>
+  </button>
+  <button type="button" class="half recv" id="goRecv">
+    <span class="hi"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7L7 17M15 17H7V9"/></svg></span>
+    <b>Qabul qilish</b><span>Birinchi telefondagi kodni kiritish</span>
+  </button>
+  <p class="tip">Ikkala qurilma bir Wi-Fi tarmog‘ida bo‘lishi kerak</p>
+  <button type="button" class="linklike" id="guideLink">Yo‘riqnomani ko‘rish</button>
 </section>
 
 <section id="pair">
   <div id="inBox">
     <h2><em id="inNum">2</em><span id="inTitle"></span></h2>
-    <textarea id="codeIn" placeholder="Kodni shu yerga joylang" spellcheck="false" autocapitalize="off"></textarea>
-    <div class="row2"><button class="btn alt" id="paste">Joylash</button><button class="btn" id="apply">Ulash</button></div>
+    <textarea id="codeIn" placeholder="Kodni shu yerga joylang" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea>
+    <div class="row2"><button type="button" class="btn alt" id="paste">Joylash</button><button type="button" class="btn" id="apply">Ulanish</button></div>
   </div>
   <div id="outBox">
     <h2><em id="outNum">1</em><span id="outTitle"></span></h2>
-    <div class="qr" id="qr"></div>
-    <div class="row2"><button class="btn alt" id="copy">Kodni nusxalash</button><button class="btn alt" id="share">Ulashish</button></div>
+    <div class="qr" id="qr" role="img" aria-label="Ulanish kodi — QR"></div>
+    <p class="qr-note" id="qrNote" hidden>Kod QR uchun uzun — nusxalab yuboring.</p>
+    <div class="row2"><button type="button" class="btn alt" id="copy">Kodni nusxalash</button><button type="button" class="btn alt" id="share">Ulashish</button></div>
   </div>
-  <p class="wait" id="wait" hidden>Ulanmoqda…</p>
-  <div class="error" id="error" hidden>Ulanib bo‘lmadi. Telefonlar bir tarmoqda ekanligini tekshirib ko'ring.<button data-reset>Qayta boshlash</button></div>
+  <p class="wait" id="wait" role="status" hidden><span class="ring" aria-hidden="true"></span>Ulanmoqda…</p>
+  <div class="error" id="error" role="alert" hidden>
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L22 21H2z"/><path d="M12 10v4m0 3v.01"/></svg>
+    <p>Ulanib bo‘lmadi. Ikkala telefon bir tarmoqda ekanini tekshirib, qayta urinib ko‘ring.</p>
+    <button type="button" data-reset>Qayta boshlash</button>
+  </div>
 </section>
 
 <section id="link">
-  <div class="error" id="lost" hidden>Ulanish uzildi<button data-reset>Qayta boshlash</button></div>
+  <div class="error" id="lost" role="alert" hidden>
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L22 21H2z"/><path d="M12 10v4m0 3v.01"/></svg>
+    <p>Ulanish uzildi. Qurilmalar bir tarmoqda ekanini tekshiring.</p>
+    <button type="button" data-reset>Qayta boshlash</button>
+  </div>
   <div id="tools">
     <div class="drop" id="drop">
-      <button class="btn" id="pick">Fayllarni tanlash</button>
-      <p>Maksimal limit 100/MB</p>
+      <button type="button" class="btn" id="pick"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5l5 5M4 20h16"/></svg>Fayllarni tanlash</button>
+      <p>Har bir fayl — 100 MB gacha<span class="drag-hint"> · yoki bu yerga tashlang</span></p>
       <input type="file" id="file" multiple hidden>
     </div>
-    <div class="msg"><input class="text" id="text" placeholder="Matn yoki havola" maxlength="10000"><button class="btn" id="sendText">Yuborish</button></div>
+    <div class="msg">
+      <input class="text" id="text" type="text" placeholder="Matn yoki havola" maxlength="10000" enterkeyhint="send" autocomplete="off">
+      <button type="button" class="btn" id="sendText"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Yuborish</button>
+    </div>
   </div>
-  <p id="empty">Hozircha hech narsa yuborilmagan</p>
+  <div id="empty">
+    <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l2 3h4l2-3h5"/></svg>
+    <span>Hozircha hech narsa yuborilmagan</span>
+  </div>
   <div id="list"></div>
 </section>
 </div>
@@ -209,14 +263,23 @@ textarea{display:block;height:96px;font:13px/1.5 monospace}
 const MAX = 100 * 1048576, CHUNK = 64 * 1024, HIGH = 2 * 1048576;
 const $ = id => document.getElementById(id);
 const size = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(1) + ' MB';
+const rate = (bytes, t0) => { const s = (performance.now() - t0) / 1000; return s > 0.7 ? ' · ' + size(bytes / s) + '/s' : ''; };
+const motionOK = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let toastTimer;
 function toast(m){
   $('toast').textContent = m; $('toast').classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2400);
+  toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2600);
 }
 
+const I = {
+  file: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',
+  text: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  x: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+};
+
+/* ── QR generator (byte-mode, L, v1–13) ── */
 const qrCanvas = (() => {
   const BL = [0,[7,1,19],[10,1,34],[15,1,55],[20,1,80],[26,1,108],[18,2,68],[20,2,78],[24,2,97],[30,2,116],[18,2,68,2,69],[20,4,81],[24,2,92,2,93],[26,4,107]];
   const AL = [0,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62]];
@@ -354,6 +417,7 @@ const qrCanvas = (() => {
   };
 })();
 
+/* ── Kodni qadoqlash / ochish ── */
 function pack(d){
   const s = d.sdp, type = d.type === 'offer' ? 'O' : 'A';
   const get = re => (re.exec(s) || [])[1];
@@ -368,21 +432,28 @@ function pack(d){
 }
 
 function unpack(code){
-  const c = code.replace(/\s+/g, '');
-  const bad = () => { throw new Error('Kod xato kiritilgan, qayta urinish kerak.); };
+  const c = String(code).replace(/[\s\u200B-\u200D\uFEFF]+/g, '');
+  const bad = () => { throw new Error('Kod xato — to‘liq kodni joylab, qayta urinib ko‘ring.'); };
   const type = c[3] === 'O' ? 'offer' : 'answer';
   if (/^LD2[OA]\|/.test(c)){
-    try { return { type, sdp: atob(c.slice(5)) }; } catch { bad(); }
+    let sdp;
+    try { sdp = atob(c.slice(5)); } catch { bad(); }
+    if (!sdp.startsWith('v=0')) bad();
+    return { type, sdp };
   }
   if (!/^LD1[OA]\|/.test(c)) bad();
   const a = c.slice(5).split('|');
   if (a.length !== 6) bad();
   const [u, p, fp, st, port, cs] = a, list = cs.split(',');
   const setup = { x:'actpass', a:'active', p:'passive' }[st];
-  if (!setup || !/^[0-9a-f]{64}$/i.test(fp) || !/^\d+$/.test(port) || list.length % 2) bad();
+  if (!setup || !/^[A-Za-z0-9+/]{4,128}$/.test(u) || !/^[A-Za-z0-9+/]{4,128}$/.test(p)
+    || !/^[0-9a-f]{64}$/i.test(fp) || !/^\d{1,5}$/.test(port) || +port > 65535
+    || list.length < 2 || list.length % 2 || list.length > 64) bad();
   const cand = [];
-  for (let i = 0; i < list.length; i += 2)
+  for (let i = 0; i < list.length; i += 2){
+    if (!/^[A-Za-z0-9:.\-]+$/.test(list[i]) || !/^\d{1,5}$/.test(list[i+1])) bad();
     cand.push(`a=candidate:${i/2+1} 1 udp ${2130706431 - i/2} ${list[i]} ${list[i+1]} typ host`);
+  }
   return { type, sdp: [
     'v=0','o=- 1 2 IN IP4 127.0.0.1','s=-','t=0 0','a=group:BUNDLE 0',
     'm=application 9 UDP/DTLS/SCTP webrtc-datachannel','c=IN IP4 0.0.0.0',
@@ -393,70 +464,104 @@ function unpack(code){
   ].join('\r\n') };
 }
 
-let S, lock, timer, backAt = 0;
-const fresh = () => ({ pc:null, ch:null, role:'', code:'', queue:Promise.resolve(), rx:new Map(), tx:new Map(), urls:[] });
+/* ── Holat ── */
+let S, lock = null, timer, backAt = 0;
+const fresh = () => ({ pc:null, ch:null, role:'', code:'', queue:Promise.resolve(), rx:new Map(), tx:new Map(), urls:[], dead:false });
 S = fresh();
 
 function show(id, title){
   document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === id));
   $('title').textContent = title;
   $('back').hidden = id === 'home' || id === 'guide';
+  const live = $('live');
+  live.hidden = id !== 'link';
+  if (id === 'link') live.classList.remove('bad');
   scrollTo(0, 0);
+}
+
+function releaseLock(){ const l = lock; lock = null; if (l) l.release().catch(() => {}); }
+function requestLock(){
+  if (!navigator.wakeLock || lock) return;
+  navigator.wakeLock.request('screen').then(l => {
+    lock = l;
+    l.addEventListener('release', () => { if (lock === l) lock = null; });
+  }).catch(() => {});
+}
+
+function closePeer(){
+  if (S.ch){ S.ch.onopen = S.ch.onclose = S.ch.onmessage = S.ch.onerror = null; try { S.ch.close(); } catch {} }
+  if (S.pc){ S.pc.onconnectionstatechange = S.pc.ondatachannel = null; try { S.pc.close(); } catch {} }
 }
 
 function reset(){
   clearTimeout(timer);
-  if (S.ch){ S.ch.onclose = null; S.ch.close(); }
-  if (S.pc){ S.pc.onconnectionstatechange = null; S.pc.close(); }
-  S.urls.forEach(URL.revokeObjectURL);
-  lock && lock.release().catch(() => {}); lock = null;
-  S = fresh();
-  $('list').innerHTML = ''; $('qr').innerHTML = ''; $('codeIn').value = ''; $('text').value = '';
+  closePeer();
+  releaseLock();
+  S.urls.forEach(u => URL.revokeObjectURL(u));
+  S = fresh(); backAt = 0;
+  $('list').innerHTML = ''; $('qr').innerHTML = ''; $('qrNote').hidden = true;
+  $('codeIn').value = ''; $('text').value = ''; $('file').value = '';
   ['error','wait','lost'].forEach(i => $(i).hidden = true);
-  $('empty').hidden = false; $('tools').classList.remove('off');
+  $('empty').hidden = false;
+  $('tools').classList.remove('off'); $('tools').removeAttribute('inert');
   $('apply').disabled = false;
   show('home', 'Fayl almashish');
 }
 
 function lost(){
+  if (S.dead) return;
+  S.dead = true;
+  clearTimeout(timer);
+  releaseLock();
+  const pending = [...S.tx.values(), ...S.rx.values()];
+  S.tx.clear(); S.rx.clear();
+  closePeer();
   if ($('link').classList.contains('on')){
-    $('lost').hidden = false; $('tools').classList.add('off');
-    [...S.tx.values(), ...S.rx.values()].forEach(t => fail(t.ui, 'Uzildi'));
-    S.tx.clear(); S.rx.clear();
-  } else { $('error').hidden = false; $('wait').hidden = true; }
+    $('lost').hidden = false;
+    $('tools').classList.add('off'); $('tools').setAttribute('inert', '');
+    $('live').classList.add('bad');
+    pending.forEach(t => fail(t.ui, 'Uzildi'));
+  } else {
+    $('error').hidden = false; $('wait').hidden = true;
+  }
 }
 
 function newPC(){
   const pc = S.pc = new RTCPeerConnection({ iceServers: [] });
-  pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') lost(); };
+  pc.onconnectionstatechange = () => { if (pc === S.pc && pc.connectionState === 'failed') lost(); };
   return pc;
 }
 
 function wire(ch){
+  const s = S;
   S.ch = ch;
   ch.binaryType = 'arraybuffer';
   ch.bufferedAmountLowThreshold = HIGH / 4;
   ch.onopen = () => {
+    if (s !== S) return;
     clearTimeout(timer);
     show('link', 'Ulandi');
-    navigator.wakeLock && navigator.wakeLock.request('screen').then(l => lock = l).catch(() => {});
+    requestLock();
   };
-  ch.onclose = lost;
-  ch.onmessage = receive;
+  ch.onclose = () => { if (s === S) lost(); };
+  ch.onerror = () => { if (s === S) lost(); };
+  ch.onmessage = e => { if (s === S) receive(e); };
 }
 
 function gathered(pc){
   return new Promise(done => {
     if (pc.iceGatheringState === 'complete') return done();
-    pc.addEventListener('icegatheringstatechange', () => pc.iceGatheringState === 'complete' && done());
-    setTimeout(done, 3000);
+    const t = setTimeout(fin, 3500);
+    function fin(){ clearTimeout(t); pc.removeEventListener('icegatheringstatechange', chk); done(); }
+    function chk(){ if (pc.iceGatheringState === 'complete') fin(); }
+    pc.addEventListener('icegatheringstatechange', chk);
   });
 }
 
 function showCode(){
   S.code = pack(S.pc.localDescription);
   const cv = qrCanvas(S.code);
-  $('qr').innerHTML = ''; $('qr').hidden = !cv;
+  $('qr').innerHTML = ''; $('qr').hidden = !cv; $('qrNote').hidden = !!cv;
   if (cv) $('qr').append(cv);
   $('outBox').hidden = false;
 }
@@ -468,7 +573,7 @@ function pairScreen(role){
   $('inNum').textContent = send ? 2 : 1;
   $('outNum').textContent = send ? 1 : 2;
   $('inTitle').textContent = send ? 'Javob kodini joylang' : 'Yuboruvchi kodini joylang';
-  $('outTitle').textContent = send ? 'Bu kodni qabul qiluvchiga bering' : 'Javobni yuboruvchiga yuboring';
+  $('outTitle').textContent = send ? 'Bu kodni qabul qiluvchiga bering' : 'Javob kodini yuboruvchiga bering';
   $('inBox').hidden = false; $('outBox').hidden = true;
   show('pair', send ? 'Yuborish' : 'Qabul qilish');
 }
@@ -478,61 +583,84 @@ async function startSend(){
   const s = S;
   try {
     const pc = newPC();
-    wire(pc.createDataChannel('ld'));
+    wire(pc.createDataChannel('ld', { ordered: true }));
     await pc.setLocalDescription(await pc.createOffer());
     await gathered(pc);
-    if (s === S) showCode();
+    if (s === S && !S.dead) showCode();
   } catch { if (s === S) lost(); }
 }
 
 async function apply(){
+  if ($('apply').disabled) return;
   const s = S;
+  let d;
+  try { d = unpack($('codeIn').value); } catch (e) { return toast(e.message); }
+  const need = S.role === 'send' ? 'answer' : 'offer';
+  if (d.type !== need) return toast(need === 'answer' ? 'Javob kodi kerak' : 'Yuboruvchi kodi kerak');
+  $('apply').disabled = true;
   try {
-    const d = unpack($('codeIn').value);
-    const need = S.role === 'send' ? 'answer' : 'offer';
-    if (d.type !== need) return toast(need === 'answer' ? 'Javob kodi kerak' : 'Yuboruvchi kodi kerak');
-    $('apply').disabled = true;
     if (S.role === 'send'){
       await S.pc.setRemoteDescription(d);
+      if (s !== S) return;
       $('wait').hidden = false;
-      timer = setTimeout(lost, 15000);
+      clearTimeout(timer); timer = setTimeout(lost, 20000);
     } else {
+      if (S.pc) closePeer();
       const pc = newPC();
       pc.ondatachannel = e => wire(e.channel);
       await pc.setRemoteDescription(d);
       await pc.setLocalDescription(await pc.createAnswer());
       await gathered(pc);
-      if (s !== S) return;
+      if (s !== S || S.dead) return;
       showCode();
-      $('outBox').scrollIntoView({ behavior:'smooth' });
-      timer = setTimeout(lost, 120000);
+      $('wait').hidden = false;
+      $('outBox').scrollIntoView({ behavior: motionOK() ? 'smooth' : 'auto', block: 'nearest' });
+      clearTimeout(timer); timer = setTimeout(lost, 120000);
     }
-  } catch (e){
+  } catch (e) {
     if (s !== S) return;
     $('apply').disabled = false;
-    toast(e.message.startsWith('Kod') ? e.message : 'Kodni qayta ishlab bo‘lmadi');
+    toast(e && e.message && e.message.startsWith('Kod') ? e.message : 'Kodni qayta ishlab bo‘lmadi');
   }
 }
 
-function item(name, info, incoming){
+/* ── Ro‘yxat elementlari ── */
+function item(name, info, incoming, kind){
   $('empty').hidden = true;
   const el = document.createElement('div');
   el.className = 'item' + (incoming ? ' in' : '');
-  el.innerHTML = '<div class="top"><div class="name"></div><button class="act" hidden></button></div><div class="bar"><u></u></div><div class="meta"><span></span><span></span></div>';
+  el.innerHTML = '<div class="top"><span class="ic" aria-hidden="true">' + (I[kind] || I.file) + '</span><div class="name"></div><button type="button" class="act" hidden></button></div><div class="bar"><u></u></div><div class="meta"><span></span><span class="st"></span></div>';
   const q = s => el.querySelector(s);
-  q('.name').textContent = name;
+  const nm = q('.name');
+  nm.textContent = name;
+  if (kind === 'text') nm.classList.add('clamp');
   q('.meta span').textContent = info;
   $('list').prepend(el);
-  return { el, bar:q('u'), track:q('.bar'), st:q('.meta span:last-child'), act:q('.act') };
+  return { el, bar: q('u'), track: q('.bar'), st: q('.st'), act: q('.act') };
 }
-function action(ui, label, fn){ ui.act.textContent = label; ui.act.onclick = fn; ui.act.hidden = !fn; }
-function progress(ui, part){
-  ui.bar.style.width = part*100 + '%';
-  ui.st.textContent = Math.round(part*100) + '%';
+function action(ui, label, fn){
+  ui.act.className = 'act'; ui.act.textContent = label;
+  ui.act.removeAttribute('aria-label');
+  ui.act.onclick = fn; ui.act.hidden = !fn;
 }
-function done(ui, text){ ui.track.hidden = true; ui.st.textContent = text; action(ui, '', null); }
-function fail(ui, text){ done(ui, text); ui.el.classList.add('fail'); }
-const msg = o => S.ch && S.ch.readyState === 'open' && S.ch.send(JSON.stringify(o));
+function cancelAction(ui, fn){
+  ui.act.className = 'act icon'; ui.act.innerHTML = I.x;
+  ui.act.setAttribute('aria-label', 'Bekor qilish');
+  ui.act.onclick = fn; ui.act.hidden = false;
+}
+function progress(ui, part, extra){
+  ui.bar.style.width = part * 100 + '%';
+  ui.st.textContent = Math.round(part * 100) + '%' + (extra || '');
+}
+function done(ui, text, ok){
+  ui.track.hidden = true;
+  ui.st.textContent = text;
+  ui.st.classList.toggle('ok', !!ok);
+  action(ui, '', null);
+}
+function fail(ui, text){ done(ui, text, false); ui.el.classList.add('fail'); }
+
+const msg = o => { if (S.ch && S.ch.readyState === 'open') S.ch.send(JSON.stringify(o)); };
 
 function drain(ch){
   return new Promise((ok, no) => {
@@ -550,138 +678,156 @@ function drain(ch){
 }
 
 function enqueue(files){
+  if (!S.ch || S.ch.readyState !== 'open') return toast('Avval qurilmalarni ulang');
   const s = S;
   for (const file of files){
-    if (file.size > MAX){ toast(file.name + ': Fayl juda katta (maksimal limit 100/MB)'); continue; }
+    if (file.size > MAX){ toast(file.name + ': juda katta (100 MB gacha)'); continue; }
     if (file.size === 0){ toast(file.name + ': bo‘sh fayl'); continue; }
     const id = crypto.getRandomValues(new Uint32Array(1))[0];
-    const t = { ui: item(file.name, size(file.size)), stop:false };
+    const t = { ui: item(file.name, size(file.size), false, 'file'), stop: false, t0: 0 };
     t.ui.st.textContent = 'Navbatda';
-    action(t.ui, '✕', () => { t.stop = true; msg({ t:'cancel', id }); fail(t.ui, 'Bekor qilindi'); });
+    cancelAction(t.ui, () => { t.stop = true; s.tx.delete(id); msg({ t:'cancel', id }); fail(t.ui, 'Bekor qilindi'); });
     s.tx.set(id, t);
-    s.queue = s.queue.then(() => sendFile(s, id, file, t));
+    s.queue = s.queue.then(() => sendFile(s, id, file, t)).catch(() => {});
   }
 }
 
 async function sendFile(s, id, file, t){
-  if (s !== S || t.stop) return;
+  if (s !== S || t.stop || S.dead) return;
   const ch = s.ch;
   try {
     msg({ t:'file', id, name:file.name, size:file.size, mime:file.type });
+    t.t0 = performance.now();
     for (let at = 0; at < file.size; at += CHUNK){
       const part = await file.slice(at, at + CHUNK).arrayBuffer();
       await drain(ch);
-      if (t.stop) return;
+      if (s !== S || t.stop || S.dead || ch.readyState !== 'open') return;
       const frame = new Uint8Array(4 + part.byteLength);
       new DataView(frame.buffer).setUint32(0, id);
       frame.set(new Uint8Array(part), 4);
       ch.send(frame);
-      progress(t.ui, (at + part.byteLength) / file.size);
+      progress(t.ui, (at + part.byteLength) / file.size, rate(at + part.byteLength, t.t0));
     }
     msg({ t:'end', id });
     if (!t.stop) t.ui.st.textContent = 'Tasdiqlanmoqda…';
-  } catch { fail(t.ui, 'Yuborishda xatolik yuz berdi.'); }
+  } catch { if (s === S && !t.stop) fail(t.ui, 'Yuborishda xatolik'); }
 }
 
 function receive(e){
+  if (S.dead) return;
   if (typeof e.data !== 'string'){
+    if (!(e.data instanceof ArrayBuffer) || e.data.byteLength < 4) return;
     const id = new DataView(e.data).getUint32(0), r = S.rx.get(id);
     if (!r) return;
     r.parts.push(e.data.slice(4));
     r.got += e.data.byteLength - 4;
     if (r.got > r.size){ S.rx.delete(id); msg({ t:'cancel', id }); return fail(r.ui, 'Fayl xatosi'); }
-    return progress(r.ui, r.got / r.size);
+    return progress(r.ui, r.got / r.size, rate(r.got, r.t0));
   }
   let m;
   try { m = JSON.parse(e.data); } catch { return; }
-  if (m.t === 'text') return showText(String(m.text), true);
+  if (!m || typeof m !== 'object') return;
+  if (m.t === 'text') return showText(String(m.text ?? '').slice(0, 10000), true);
   if (m.t === 'file'){
-    const name = String(m.name).replace(/[\\/:*?"<>|]/g, '_').slice(0, 180) || 'file';
-    const n = Number(m.size);
-    if (!(n >= 0 && n <= MAX)) return msg({ t:'cancel', id:m.id });
-    const r = { name, size:n, mime:String(m.mime || 'application/octet-stream'), parts:[], got:0, ui:item(name, size(n), true) };
-    action(r.ui, '✕', () => { S.rx.delete(m.id); msg({ t:'cancel', id:m.id }); fail(r.ui, 'Bekor qilindi'); });
-    S.rx.set(m.id, r);
+    const id = m.id >>> 0, n = Number(m.size);
+    if (!Number.isInteger(n) || n < 0 || n > MAX || S.rx.has(id)) return msg({ t:'cancel', id });
+    const name = String(m.name ?? '').replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_').trim().slice(0, 180) || 'fayl';
+    const r = { name, size:n, mime:String(m.mime || 'application/octet-stream'), parts:[], got:0, t0:performance.now(), ui:item(name, size(n), true, 'file') };
+    cancelAction(r.ui, () => { S.rx.delete(id); msg({ t:'cancel', id }); fail(r.ui, 'Bekor qilindi'); });
+    S.rx.set(id, r);
     return;
   }
-  const r = S.rx.get(m.id), t = S.tx.get(m.id);
+  const id = m.id >>> 0, r = S.rx.get(id), t = S.tx.get(id);
   if (m.t === 'end' && r){
-    S.rx.delete(m.id);
-    if (r.got !== r.size) return fail(r.ui, 'Fayl to‘liq qabul qilinmadi');
-    const file = new File(r.parts, r.name, { type:r.mime });
+    S.rx.delete(id);
+    if (r.got !== r.size){ msg({ t:'cancel', id }); return fail(r.ui, 'Fayl to‘liq kelmadi'); }
+    let file;
+    try { file = new File(r.parts, r.name, { type: r.mime }); }
+    catch { file = new Blob(r.parts, { type: r.mime }); file.name = r.name; }
     const url = URL.createObjectURL(file);
     S.urls.push(url);
-    done(r.ui, 'Qabul qilindi');
+    done(r.ui, 'Qabul qilindi', true);
     action(r.ui, 'Saqlash', () => save(file, url));
+    msg({ t:'ack', id });
     navigator.vibrate && navigator.vibrate(20);
+    return;
   }
-  if (m.t === 'ack' && t){ done(t.ui, 'Yetkazildi'); S.tx.delete(m.id); }
+  if (m.t === 'ack' && t){ S.tx.delete(id); return done(t.ui, 'Yetkazildi', true); }
   if (m.t === 'cancel'){
-    if (t){ t.stop = true; fail(t.ui, 'Qabul qiluvchi bekor qildi'); S.tx.delete(m.id); }
-    if (r){ fail(r.ui, 'Yuboruvchi bekor qildi'); S.rx.delete(m.id); }
+    if (t){ t.stop = true; S.tx.delete(id); fail(t.ui, 'Qabul qiluvchi bekor qildi'); }
+    if (r){ S.rx.delete(id); fail(r.ui, 'Yuboruvchi bekor qildi'); }
   }
 }
 
 async function save(file, url){
   if (navigator.canShare && navigator.canShare({ files:[file] })){
     try { await navigator.share({ files:[file] }); return; }
-    catch (e){ if (e.name === 'AbortError') return; }
+    catch (e) { if (e.name === 'AbortError') return; }
   }
   const a = document.createElement('a');
-  a.href = url; a.download = file.name;
+  a.href = url; a.download = file.name || 'fayl';
   document.body.append(a); a.click(); a.remove();
 }
 
 async function copy(text){
-  try { await navigator.clipboard.writeText(text); toast('Nusxalandi'); return; }
-  catch {
-    const a = document.createElement('textarea');
-    a.value = text; document.body.append(a); a.select();
-    const ok = document.execCommand('copy');
-    a.remove();
-    if (!ok) return toast('Nusxalab bo‘lmadi');
-    toast('Nusxalandi');
-  }
+  if (!text) return;
+  try { await navigator.clipboard.writeText(text); return toast('Nusxalandi'); } catch {}
+  const a = document.createElement('textarea');
+  a.value = text; a.readOnly = true;
+  a.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+  document.body.append(a); a.select(); a.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  a.remove();
+  toast(ok ? 'Nusxalandi' : 'Nusxalab bo‘lmadi — kodni qo‘lda belgilang');
 }
 
 function showText(text, incoming){
-  const ui = item(text, incoming ? 'Qabul qilindi' : 'Yuborildi', incoming);
+  const ui = item(text, 'Matn', incoming, 'text');
   ui.track.hidden = true;
+  ui.st.textContent = incoming ? 'Qabul qilindi' : 'Yuborildi';
+  ui.st.classList.add('ok');
   action(ui, 'Nusxalash', () => copy(text));
 }
 
-/* ── tugmalar ── */
+/* ── Ishga tushirish ── */
 if (!window.RTCPeerConnection){
-  $('home').innerHTML = '<p class="tip">Mobil ilovada ishlashda qandaydir xatolik yuz berdi, telefoningizdagi Webview nomli ilovani yangilang.</p>';
+  show('home', 'Fayl almashish');
+  $('home').innerHTML = '<p class="tip">Bu brauzer WebRTC’ni qo‘llamaydi. Sahifani Chrome yoki Safari’ning yangi versiyasida oching.</p>';
   return;
 }
 
 const SKIP_KEY = 'ld_guide_v1';
+let skipped = false;
+try { skipped = localStorage.getItem(SKIP_KEY) === '1'; } catch {}
+if (skipped) show('home', 'Fayl almashish');
 function enterApp(){
   try { localStorage.setItem(SKIP_KEY, '1'); } catch {}
-  $('guide').classList.remove('on');
-  $('home').classList.add('on');
-  $('back').hidden = true;
-}
-if (localStorage.getItem(SKIP_KEY) === '1'){
-  $('guide').classList.remove('on');
-  $('home').classList.add('on');
+  show('home', 'Fayl almashish');
 }
 
+/* ── Tugmalar ── */
 $('startGuide').onclick = enterApp;
 $('skipGuide').onclick = enterApp;
+$('guideLink').onclick = () => show('guide', 'Yo‘riqnoma');
 $('goSend').onclick = startSend;
 $('goRecv').onclick = () => pairScreen('recv');
 $('apply').onclick = apply;
 $('paste').onclick = async () => {
   if ($('apply').disabled) return;
-  try { $('codeIn').value = await navigator.clipboard.readText(); apply(); }
-  catch { $('codeIn').focus(); toast('Kodni maydonga qo‘lda joylang'); }
+  try {
+    const t = await navigator.clipboard.readText();
+    if (!t.trim()) return toast('Bufer bo‘sh');
+    $('codeIn').value = t; apply();
+  } catch { $('codeIn').focus(); toast('Kodni maydonga qo‘lda joylang'); }
 };
-$('codeIn').onpaste = () => setTimeout(() => $('apply').disabled || apply());
+$('codeIn').onpaste = () => setTimeout(() => { if (!$('apply').disabled) apply(); });
+$('codeIn').onkeydown = e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter'){ e.preventDefault(); if (!$('apply').disabled) apply(); }
+};
 $('copy').onclick = () => copy(S.code);
 $('share').hidden = !navigator.share;
-$('share').onclick = () => navigator.share({ text:S.code }).catch(() => {});
+$('share').onclick = () => { if (S.code) navigator.share({ text: S.code }).catch(() => {}); };
 $('back').onclick = () => {
   if (S.ch && S.ch.readyState === 'open' && Date.now() - backAt > 2500){
     backAt = Date.now();
@@ -692,25 +838,34 @@ $('back').onclick = () => {
 document.querySelectorAll('[data-reset]').forEach(b => b.onclick = reset);
 $('pick').onclick = () => $('file').click();
 $('file').onchange = () => { enqueue($('file').files); $('file').value = ''; };
-$('drop').ondragover = e => { e.preventDefault(); $('drop').classList.add('over'); };
-$('drop').ondragleave = () => $('drop').classList.remove('over');
-$('drop').ondrop = e => { e.preventDefault(); $('drop').classList.remove('over'); enqueue(e.dataTransfer.files); };
+
+let dragN = 0;
+const drop = $('drop');
+drop.addEventListener('dragenter', e => { e.preventDefault(); dragN++; drop.classList.add('over'); });
+drop.addEventListener('dragover', e => e.preventDefault());
+drop.addEventListener('dragleave', () => { if (--dragN <= 0){ dragN = 0; drop.classList.remove('over'); } });
+drop.addEventListener('drop', e => {
+  e.preventDefault(); dragN = 0; drop.classList.remove('over');
+  if (e.dataTransfer) enqueue(e.dataTransfer.files);
+});
+
 $('sendText').onclick = () => {
   const v = $('text').value.trim();
   if (!v) return toast('Matn kiriting');
-  if (!S.ch || S.ch.readyState !== 'open') return toast('Avval ulaning');
+  if (!S.ch || S.ch.readyState !== 'open') return toast('Avval qurilmalarni ulang');
   msg({ t:'text', text:v });
-  showText(v);
+  showText(v, false);
   $('text').value = '';
 };
+$('text').onkeydown = e => { if (e.key === 'Enter'){ e.preventDefault(); $('sendText').click(); } };
 
-// Enter yuborishni qo'llaydi
-$('text').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); $('sendText').click(); } };
-// Bo'sh fayl tanlanganda ogohlantirish
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && S.ch && S.ch.readyState === 'open' && !S.dead) requestLock();
+});
+window.addEventListener('beforeunload', e => {
+  if (S.tx.size || S.rx.size){ e.preventDefault(); e.returnValue = ''; }
+});
 })();
 </script>
-<script src="auto-menu.js"></script>  <script src="/metrika-code-paster.js" data-prank-as="metrika"></script>
-  <script src="/auto-menu.js" data-prank-as="menu"></script>
-  <script src="/tracker.js" data-prank-as="tracker"></script>
 </body>
 </html>
