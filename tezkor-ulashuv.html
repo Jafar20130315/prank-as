@@ -3,398 +3,1273 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0F1226">
-<title>Chat — Fayl almashish</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234A5BFF'/%3E%3Cpath d='M12 14h40v28H22l-10 8z' fill='%23fff'/%3E%3Ccircle cx='24' cy='28' r='3' fill='%234A5BFF'/%3E%3Ccircle cx='32' cy='28' r='3' fill='%234A5BFF'/%3E%3Ccircle cx='40' cy='28' r='3' fill='%234A5BFF'/%3E%3C/svg%3E">
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1022">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#E9ECF4">
+<meta name="description" content="Bir Wi-Fi tarmog‘ida foto va fayl almashish — internetsiz, to‘g‘ridan-to‘g‘ri">
+<title>Fayl almashish</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234A5BFF'/%3E%3Cpath d='M20 44 44 20M44 20H28M44 20v16' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 [hidden]{display:none!important}
-:root{--bg:#0F1226;--card:#181C3A;--ink:#ECEEFB;--mute:#9BA1C9;--line:#2C3260;--blue:#4A5BFF;--sun:#FFC933;--sun-ink:#FFC933;--red:#FF6B81;--ok:#3ECF8E;color-scheme:dark}
-body{font:16px/1.45 Roboto,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);height:100vh;height:100dvh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .12s,filter .12s}
+:root{--bg:#0D1022;--card:#171B38;--card2:#1E2347;--ink:#EDEFFB;--mute:#9AA0C8;--line:#2B3160;--blue:#4A5BFF;--blue2:#8B97FF;--sun:#FFC53D;--sun-ink:#FFC53D;--red:#FF6B81;--ok:#3ECF8E;--dot:#ffffff09;--glow:.17;color-scheme:dark}
+@media(prefers-color-scheme:light){:root{--bg:#E9ECF4;--card:#fff;--card2:#F2F4FB;--ink:#14183A;--mute:#545A80;--line:#C9CFE2;--blue:#2B3BE5;--blue2:#2B3BE5;--sun-ink:#8A6400;--red:#C9243F;--ok:#0E9F6E;--dot:#14183a0d;--glow:.11;color-scheme:light}}
+html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:var(--mute)}
+body{font:16px/1.45 Roboto,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:22px 22px;pointer-events:none;z-index:0}
+.glow{position:fixed;width:62vw;height:62vw;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:var(--glow)}
+.g1{background:#3D4EF0;top:-18vw;left:-20vw;animation:drift 22s ease-in-out infinite alternate}
+.g2{background:#B07A1E;bottom:-24vw;right:-22vw;opacity:calc(var(--glow)*.6);animation:drift 26s ease-in-out infinite alternate-reverse}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .12s,filter .12s,background .15s,border-color .15s,color .15s}
 button:active:not(:disabled){transform:scale(.97);filter:brightness(.92)}
 button:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.screen{flex:1;display:none;flex-direction:column}
-.screen.on{display:flex}
+.recv:focus-visible{outline-color:#14183A}
+i[data-ic]{display:grid;place-items:center;font-style:normal}
+.app{position:relative;z-index:1;max-width:480px;margin:auto;padding:0 16px 16px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+nav{display:flex;align-items:center;gap:6px;height:64px;flex:none}
+h1{font:700 26px/1 "Roboto Condensed",sans-serif-condensed,"Avenir Next Condensed","Arial Narrow",sans-serif;flex:1;letter-spacing:.3px}
+.navbtn{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--mute);flex:none}
+.navbtn:hover{color:var(--ink);background:var(--card)}
+#back{margin-left:-10px;color:var(--ink)}
+#live{width:10px;height:10px;border-radius:50%;background:var(--ok);flex:none;margin-right:4px;animation:blink 2s ease-in-out infinite}
+#live.bad{background:var(--red);animation:none}
+section{display:none}
+section.on{display:block;animation:enter .28s cubic-bezier(.2,.7,.3,1)}
+#home.on,#guide.on{flex:1;display:flex;flex-direction:column;gap:10px}
+#handoff.on{flex:1;display:flex}
 
-/* ── Login ── */
-.login{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;gap:20px}
-.logo{width:80px;height:80px;border-radius:20px;background:var(--blue);display:grid;place-items:center;font-size:36px;animation:float 3s ease-in-out infinite}
-h1{font:700 28px/1 "Roboto Condensed",sans-serif-condensed,sans-serif;letter-spacing:.3px}
-.subtitle{color:var(--mute);font-size:14px;text-align:center;max-width:320px}
-.form{width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px}
-input{width:100%;min-height:52px;padding:0 16px;background:var(--card);border:2px solid var(--line);border-radius:14px;color:inherit;font:inherit;transition:border-color .15s}
-input:focus{border-color:var(--blue)}
-input.code{font:700 24px "Roboto Condensed",sans-serif-condensed,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:8px}
-.tabs{display:flex;gap:8px;background:var(--card);padding:4px;border-radius:14px}
-.tab{flex:1;min-height:44px;border-radius:10px;font:600 15px "Roboto Condensed",sans-serif-condensed,sans-serif;color:var(--mute)}
-.tab.on{background:var(--blue);color:#fff}
-.btn{width:100%;min-height:52px;border-radius:14px;background:var(--blue);color:#fff;font:700 17px "Roboto Condensed",sans-serif-condensed,sans-serif}
-.status{text-align:center;color:var(--mute);font-size:13px;min-height:20px}
-.status.err{color:var(--red)}
+/* ── Yo‘riqnoma ── */
+.guide-hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0;gap:16px}
+.guide-illus{width:min(250px,70vw)}
+.guide-illus svg{width:100%;height:auto;display:block}
+.guide-steps{display:flex;flex-direction:column;gap:10px;width:100%}
+.g-step{display:flex;gap:12px;align-items:center;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:16px}
+.g-step:nth-child(2){border-left-color:var(--sun)}
+.g-step:nth-child(3){border-left-color:var(--ok)}
+.gn{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 15px "Roboto Condensed",sans-serif-condensed,sans-serif;flex:none}
+.g-step:nth-child(2) .gn{background:var(--sun);color:#14183A}
+.g-step:nth-child(3) .gn{background:var(--ok);color:#08281A}
+.g-step b{font:600 15px/1.3 "Roboto Condensed",sans-serif-condensed,sans-serif;display:block}
+.g-step span{font-size:13px;color:var(--mute);display:block;margin-top:2px}
+.guide-cta{display:flex;gap:10px;width:100%;margin-top:2px}
+.guide-cta .btn{flex:1}
+.gnote{font-size:12px;color:var(--mute);text-align:center}
 
-/* ── Chat ── */
-header{flex:none;display:flex;align-items:center;gap:12px;padding:16px;background:var(--card);border-bottom:1px solid var(--line)}
-header svg{flex:none}
-header h2{flex:1;font:700 18px/1.2 "Roboto Condensed",sans-serif-condensed,sans-serif}
-header .code{font:600 14px "Roboto Condensed",sans-serif-condensed,sans-serif;color:var(--mute);background:var(--bg);padding:6px 12px;border-radius:8px;letter-spacing:2px}
-.online{width:10px;height:10px;border-radius:50%;background:var(--ok);flex:none}
-#messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:80%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.4;word-wrap:break-word;animation:enter .2s ease}
-.msg.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
-.msg.them{align-self:flex-start;background:var(--card);border-bottom-left-radius:4px}
-.msg .time{font-size:11px;opacity:.7;margin-top:4px}
-.msg.file{padding:12px;min-width:240px}
-.msg.file .finfo{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.msg.file .ficon{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.15);display:grid;place-items:center}
-.msg.them.file .ficon{background:rgba(74,91,255,.2)}
-.msg.file .fname{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis}
-.msg.file .fsize{font-size:12px;opacity:.7}
-.bar{height:4px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden;margin-top:6px}
-.bar u{display:block;height:100%;width:0;background:#fff;transition:width .15s}
-.msg.them .bar{background:var(--line)}
-.msg.them .bar u{background:var(--blue)}
-.msg .act{display:inline-block;margin-top:8px;font:700 14px "Roboto Condensed",sans-serif-condensed,sans-serif;color:inherit;text-decoration:underline;text-underline-offset:3px}
-.typing{align-self:flex-start;background:var(--card);padding:10px 14px;border-radius:16px;font-size:14px;color:var(--mute);display:flex;gap:4px;align-items:center}
-.typing span{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:blink 1.4s ease-in-out infinite}
-.typing span:nth-child(2){animation-delay:.2s}
-.typing span:nth-child(3){animation-delay:.4s}
-footer{flex:none;display:flex;gap:8px;padding:12px 16px;background:var(--card);border-top:1px solid var(--line)}
-footer input{flex:1;min-width:0}
-.icon-btn{width:52px;height:52px;border-radius:14px;background:var(--bg);display:grid;place-items:center;flex:none;color:var(--blue)}
-.icon-btn:active:not(:disabled){background:var(--line)}
-#toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translate(-50%,10px);width:max-content;max-width:86vw;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 18px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:9;font-size:14px}
+/* ── Bosh sahifa ── */
+.half{flex:1;min-height:196px;position:relative;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:32px 28px;text-align:left;border-radius:28px}
+.half b{font:700 44px/1 "Roboto Condensed",sans-serif-condensed,"Arial Narrow",sans-serif}
+.half>span{font-size:14px;max-width:75%}
+.hi{position:absolute;right:24px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center}
+.send{background:linear-gradient(150deg,#3D4EF0,#4A5BFF 60%,#3F6FE8);color:#fff;box-shadow:0 14px 44px -18px #4a5bffaa}
+.send>span{color:#ffffffd9}
+.send .hi{top:22px;background:#ffffff29}
+.send::after{content:"";position:absolute;bottom:-36px;left:calc(50% - 40px);width:80px;height:37px;background:#4152F7;border-radius:0 0 40px 40px;z-index:1}
+.recv{background:linear-gradient(150deg,#FFC53D,#FFB020);color:#14183A;padding-top:60px;box-shadow:0 14px 44px -20px #ffc53d88;-webkit-mask:radial-gradient(circle at 50% 0,#0000 48px,#000 49px);mask:radial-gradient(circle at 50% 0,#0000 48px,#000 49px)}
+.recv>span{color:#14183Abf}
+.recv .hi{bottom:22px;background:#14183A1a}
+.chip{display:inline-flex;align-items:center;gap:7px;margin:2px auto 0;padding:7px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--mute);font-size:12.5px}
+.chip i{color:var(--ok)}
+.linklike{display:block;margin:0 auto;color:var(--mute);font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:8px 12px}
+
+/* ── Ulanish ── */
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px}
+h2{font:700 18px/1.25 "Roboto Condensed",sans-serif-condensed,sans-serif;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+h2 em{font-style:normal;font-size:15px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;flex:none}
+textarea{width:100%;display:block;height:104px;border:1px solid var(--line);border-radius:14px;background:var(--card2);color:inherit;padding:12px 14px;resize:none;font:16px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+textarea:focus{border-color:var(--blue);outline:none}
+.qr{background:#fff;border:4px solid var(--blue);border-radius:22px;padding:10px;width:min(272px,76vw);margin:4px auto 0;box-shadow:0 10px 44px -14px #4a5bff66}
+.qr canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.qr-note{text-align:center;color:var(--mute);font-size:13px;margin-top:10px}
+.row2{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;min-height:52px;border-radius:14px;background:var(--blue);color:#fff;font:700 16px "Roboto Condensed",sans-serif-condensed,sans-serif;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:inset 0 1px 0 #ffffff22}
+.btn.alt{background:none;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.alt:hover{border-color:var(--mute)}
+.btn.icon{flex:none;width:52px;padding:0}
+.wait{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--mute);font-size:14px}
+.ring{width:18px;height:18px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--blue);animation:spin .8s linear infinite;flex:none}
+.error{margin-top:14px;border:1.5px solid var(--red);border-radius:16px;padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;background:color-mix(in srgb,var(--red) 7%,transparent)}
+.error i{color:var(--red)}
+.error p{font-size:14.5px}
+.error button{color:var(--red);font-weight:700;min-height:44px;padding:0 16px;border:1.5px solid var(--red);border-radius:12px;margin-top:2px}
+
+/* ── Almashuv ── */
+#lost{margin:4px 0 12px}
+.drop{border:2px dashed var(--blue);border-radius:20px;padding:14px;text-align:center;transition:background .15s,border-color .15s;background:color-mix(in srgb,var(--blue) 4%,transparent)}
+.drop.over{background:var(--card);border-style:solid;border-color:var(--sun)}
+.off{opacity:.45;pointer-events:none}
+.drop-row{display:flex;gap:8px}
+.drop p{font-size:12.5px;color:var(--mute);margin-top:10px}
+@media(hover:none){.drag-hint{display:none}}
+#stats{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--mute)}
+#latency{padding:3px 10px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ok)}
+#empty{text-align:center;color:var(--mute);margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13.5px}
+#empty i{opacity:.55}
+#empty b{font:600 16px "Roboto Condensed",sans-serif-condensed,sans-serif;color:var(--ink)}
+#list{margin:14px 0;display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:16px;padding:12px 14px;animation:enter .25s ease}
+.item.in{border-left-color:var(--sun)}
+.item.fail{border-left-color:var(--red)}
+.top{display:flex;gap:10px;align-items:center}
+.thumb{width:48px;height:48px;border-radius:12px;background:var(--card2);color:var(--blue);display:grid;place-items:center;flex:none;overflow:hidden;padding:0}
+.item.in .thumb{color:var(--sun-ink)}
+.thumb.img{cursor:zoom-in;border:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.plain{cursor:default}
+.name{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600;font-size:14.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.act{color:var(--blue);font:700 15px "Roboto Condensed",sans-serif-condensed,sans-serif;min-height:40px;min-width:40px;padding:0 10px;border-radius:10px;flex:none}
+.act.icon{display:grid;place-items:center;padding:0;background:var(--card2);color:var(--mute)}
+.act.icon:hover{color:var(--red)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar u{display:block;height:100%;width:0;background:var(--blue);transition:width .15s linear}
+.item.in .bar u{background:var(--sun)}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mute);margin-top:6px}
+.meta .ok{color:var(--ok)}
+.item.fail .meta span{color:var(--red)}
+
+/* ── Kod uzatish ── */
+.h-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px 0}
+.h-ic{width:76px;height:76px;border-radius:24px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--blue)}
+.h-ic.ok{color:var(--ok);border-color:var(--ok)}
+.h-title{margin:0;font-size:22px;justify-content:center}
+.h-text{color:var(--mute);font-size:14px;max-width:320px}
+#hFallback{width:100%;display:flex;flex-direction:column;gap:10px}
+#hFallback textarea{height:88px}
+#hClose{max-width:280px}
+
+/* ── Ko‘ruvchi ── */
+#viewer{position:fixed;inset:0;z-index:40;background:#05070Ff2;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.v-top{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#EDEFFB}
+.v-name{flex:1;min-width:0;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-btn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#EDEFFB;background:#ffffff14;flex:none}
+.v-btn:hover{background:#ffffff26}
+.v-stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:0;touch-action:pinch-zoom}
+.v-stage img{max-width:100%;max-height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
+.v-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#ffffff14;color:#EDEFFB;display:grid;place-items:center}
+.v-nav:hover{background:#ffffff26}
+.v-nav.prev{left:10px}.v-nav.next{right:10px}
+.v-bottom{display:flex;align-items:center;gap:10px;padding:12px 14px}
+#vCount{color:#9AA0C8;font-size:13px;flex:none}
+.v-actions{flex:1;display:flex;gap:8px;justify-content:flex-end}
+.v-actions .btn{flex:none;min-width:120px}
+.v-actions .btn.alt{color:#EDEFFB;border-color:#3A4070}
+
+/* ── Skaner ── */
+#scanner{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column}
+#scanVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scan-ui{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom))}
+.scan-top{display:flex;justify-content:space-between}
+.scan-frame{flex:1;display:grid;place-items:center}
+.frame{width:min(260px,68vw);aspect-ratio:1;position:relative}
+.frame b{position:absolute;width:34px;height:34px;border:3px solid var(--sun)}
+.frame b:nth-child(1){top:0;left:0;border-right:0;border-bottom:0;border-radius:10px 0 0 0}
+.frame b:nth-child(2){top:0;right:0;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
+.frame b:nth-child(3){bottom:0;left:0;border-right:0;border-top:0;border-radius:0 0 0 10px}
+.frame b:nth-child(4){bottom:0;right:0;border-left:0;border-top:0;border-radius:0 0 10px 0}
+.frame u{position:absolute;left:8%;right:8%;height:2px;background:var(--sun);box-shadow:0 0 14px var(--sun);animation:sweep 2.2s ease-in-out infinite}
+.scan-hint{align-self:center;color:#fff;background:#00000088;padding:10px 16px;border-radius:12px;font-size:14px;text-align:center}
+#torch.on{color:var(--sun);background:#ffffff26}
+
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,10px);width:max-content;max-width:86vw;text-align:center;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 18px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;font-size:14px}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+
 @keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(9vw,7vh)}}
+@keyframes sweep{0%,100%{top:6%}50%{top:92%}}
+@keyframes waveOut{0%,100%{opacity:.15}50%{opacity:.95}}
+@keyframes fly{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translate(110px,-6px) scale(.6);opacity:0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes dash{to{stroke-dashoffset:-20}}
+@keyframes beam{0%{transform:translateY(-13px);opacity:0}18%{opacity:1}82%{opacity:1}100%{transform:translateY(13px);opacity:0}}
+.guide-illus .wave{animation:waveOut 1.6s ease-in-out infinite}
+.guide-illus .w2{animation-delay:.4s}
+.guide-illus .w3{animation-delay:.8s}
+.guide-illus .dot{animation:fly 2.4s ease-in-out infinite}
+.guide-illus .dot:nth-child(2){animation-delay:.8s}
+.guide-illus .dot:nth-child(3){animation-delay:1.6s}
+.guide-illus .phone{animation:float 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.guide-illus .phone-b{animation-delay:.7s}
+.guide-illus .dash{stroke-dasharray:4 6;animation:dash 1.2s linear infinite}
+.guide-illus .beam{animation:beam 2.2s ease-in-out infinite;transform-box:fill-box}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
+<div class="app">
+<nav>
+  <button type="button" id="back" class="navbtn" aria-label="Orqaga" hidden><i data-ic="back" data-s="26"></i></button>
+  <h1 id="title">Fayl almashish</h1>
+  <button type="button" id="sound" class="navbtn" aria-label="Ovoz" aria-pressed="true"></button>
+  <span id="live" hidden aria-label="Ulanish holati"></span>
+</nav>
 
-<div id="loginScreen" class="screen on">
-  <div class="login">
-    <div class="logo">💬</div>
-    <h1>Chat</h1>
-    <p class="subtitle">Tezkor fayl almashish — internetsiz yoki bir tarmoqda</p>
-    <div class="form">
-      <input type="text" id="nameInput" placeholder="Ismingiz" maxlength="30" autocomplete="off">
-      <div class="tabs">
-        <button class="tab on" data-tab="create">Xona yaratish</button>
-        <button class="tab" data-tab="join">Kod kiritish</button>
-      </div>
-      <input type="text" id="codeInput" class="code" placeholder="......" maxlength="6" autocomplete="off" autocapitalize="off" hidden>
-      <button class="btn" id="connectBtn">Davom etish</button>
-      <div class="status" id="loginStatus"></div>
+<section id="guide" class="on">
+  <div class="guide-hero">
+    <div class="guide-illus">
+      <svg viewBox="0 0 280 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="140" cy="120" r="108" fill="currentColor" opacity=".06"/>
+        <path class="dash" d="M92 120h96" stroke="var(--line)" stroke-width="2"/>
+        <g class="phone">
+          <rect x="28" y="70" width="58" height="100" rx="10" fill="var(--blue)"/>
+          <rect x="33" y="78" width="48" height="78" rx="4" fill="var(--card)"/>
+          <circle cx="57" cy="164" r="3" fill="var(--card)" opacity=".6"/>
+          <path d="M42 110l10-10 10 10" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M52 100v22" stroke="var(--blue)" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g stroke="var(--sun)" stroke-width="2.5" stroke-linecap="round">
+          <path class="wave" d="M95 115q8-8 0-16"/>
+          <path class="wave w2" d="M102 118q14-14 0-28"/>
+          <path class="wave w3" d="M109 121q20-20 0-40"/>
+        </g>
+        <g fill="var(--sun)">
+          <circle class="dot" cx="120" cy="118" r="4"/>
+          <circle class="dot" cx="120" cy="118" r="4"/>
+          <circle class="dot" cx="120" cy="118" r="4"/>
+        </g>
+        <g class="phone phone-b">
+          <rect x="194" y="70" width="58" height="100" rx="10" fill="var(--sun)"/>
+          <rect x="199" y="78" width="48" height="78" rx="4" fill="var(--card)"/>
+          <circle cx="223" cy="164" r="3" fill="var(--card)" opacity=".6"/>
+          <path d="M212 112h22M223 101v22" stroke="var(--sun-ink)" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(140 120)">
+          <circle r="16" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/>
+          <path d="M-8-8h6v6h-6zM2-8h6v6h-6zM-8 2h6v6h-6zM2 2h6v6h-6z" fill="var(--blue)"/>
+          <clipPath id="qrclip"><circle r="14"/></clipPath>
+          <g clip-path="url(#qrclip)"><rect class="beam" x="-14" y="-1.5" width="28" height="3" rx="1.5" fill="var(--sun)"/></g>
+        </g>
+      </svg>
     </div>
+    <div class="guide-steps">
+      <div class="g-step"><div class="gn">1</div><div><b>Bitta tarmoqqa ulaning</b><span>Ikkala telefon bir Wi-Fi yoki hotspot tarmog‘ida bo‘lsin.</span></div></div>
+      <div class="g-step"><div class="gn">2</div><div><b>QRni skanerlang</b><span>Yuboruvchi QRni ko‘rsatadi. Ikkinchi telefon kamera bilan skanerlaydi — sahifa o‘zi ochiladi.</span></div></div>
+      <div class="g-step"><div class="gn">3</div><div><b>Fayllarni yuboring</b><span>Foto va fayllar to‘g‘ridan-to‘g‘ri, hatto internetsiz o‘tadi.</span></div></div>
+    </div>
+    <p class="gnote">Sahifa fayl sifatida ochilgan bo‘lsa: QRni skanerlab kodni nusxalang va «Qabul qilish»ga joylang.</p>
+    <div class="guide-cta">
+      <button type="button" class="btn alt" id="skipGuide">O‘tkazib yuborish</button>
+      <button type="button" class="btn" id="startGuide">Boshlash</button>
+    </div>
+  </div>
+</section>
+
+<section id="home">
+  <button type="button" class="half send" id="goSend">
+    <span class="hi"><i data-ic="send" data-s="26"></i></span>
+    <b>Yuborish</b><span>QR kodni yaratib, ikkinchi telefonga ko‘rsatish</span>
+  </button>
+  <button type="button" class="half recv" id="goRecv">
+    <span class="hi"><i data-ic="recv" data-s="26"></i></span>
+    <b>Qabul qilish</b><span>Kodni joylash yoki skanerlash</span>
+  </button>
+  <span class="chip"><i data-ic="wifi" data-s="16"></i>Internetsiz · bir Wi-Fi tarmog‘ida</span>
+  <button type="button" class="linklike" id="guideLink">Yo‘riqnomani ko‘rish</button>
+</section>
+
+<section id="pair">
+  <div class="step" id="outBox">
+    <h2><em id="outNum">1</em><span id="outTitle"></span></h2>
+    <p class="wait" id="qrWait"><span class="ring" aria-hidden="true"></span>Kod yaratilmoqda…</p>
+    <div class="qr" id="qr" role="img" aria-label="Ulanish QR kodi" hidden></div>
+    <p class="qr-note" id="qrNote"></p>
+    <div class="row2">
+      <button type="button" class="btn alt" id="copy"><i data-ic="copy"></i>Nusxalash</button>
+      <button type="button" class="btn alt" id="share"><i data-ic="share"></i>Ulashish</button>
+    </div>
+    <button type="button" class="linklike" id="manualLink" hidden>Kodni qo‘lda kiritish</button>
+  </div>
+  <div class="step" id="inBox">
+    <h2><em id="inNum">2</em><span id="inTitle"></span></h2>
+    <textarea id="codeIn" placeholder="Kod yoki havolani shu yerga joylang" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea>
+    <div class="row2">
+      <button type="button" class="btn alt" id="paste"><i data-ic="clip"></i>Joylash</button>
+      <button type="button" class="btn alt icon" id="scanBtn" aria-label="QR skanerlash" hidden><i data-ic="scan" data-s="22"></i></button>
+      <button type="button" class="btn" id="apply">Ulanish</button>
+    </div>
+  </div>
+  <p class="wait" id="wait" role="status" hidden><span class="ring" aria-hidden="true"></span><span id="waitText">Ulanmoqda…</span></p>
+  <div class="error" id="error" role="alert" hidden>
+    <i data-ic="warn" data-s="24"></i>
+    <p>Ulanib bo‘lmadi. Ikkala telefon bir tarmoqda ekanini tekshirib, qayta urinib ko‘ring.</p>
+    <button type="button" data-reset>Qayta boshlash</button>
+  </div>
+</section>
+
+<section id="link">
+  <div class="error" id="lost" role="alert" hidden>
+    <i data-ic="warn" data-s="24"></i>
+    <p>Ulanish uzildi. Qurilmalar bir tarmoqda ekanini tekshiring.</p>
+    <button type="button" data-reset>Qayta boshlash</button>
+  </div>
+  <div id="tools">
+    <div class="drop" id="drop">
+      <div class="drop-row">
+        <button type="button" class="btn" id="pick"><i data-ic="down"></i>Fayl yoki foto tanlash</button>
+        <button type="button" class="btn alt icon" id="camBtn" aria-label="Kamera bilan olish"><i data-ic="cam" data-s="22"></i></button>
+      </div>
+      <p>Har bir fayl 100 MB gacha<span class="drag-hint"> · bu yerga tashlash ham mumkin</span></p>
+      <input type="file" id="file" multiple hidden>
+      <input type="file" id="camera" accept="image/*" capture="environment" hidden>
+    </div>
+  </div>
+  <div id="stats" hidden><span id="statText"></span><span id="latency" hidden></span></div>
+  <div id="empty">
+    <i data-ic="inbox" data-s="42"></i>
+    <b>Hozircha fayllar yo‘q</b>
+    <span>Yuqoridan tanlang — ikkinchi qurilmaga darhol yetib boradi</span>
+  </div>
+  <div id="list"></div>
+</section>
+
+<section id="handoff">
+  <div class="h-wrap">
+    <div class="h-ic" id="hIc"><i data-ic="plane" data-s="30"></i></div>
+    <h2 class="h-title" id="hTitle">Kod uzatilmoqda…</h2>
+    <p class="h-text" id="hText">Bu kod birinchi ochilgan oynaga uzatilmoqda.</p>
+    <div id="hFallback" hidden>
+      <textarea id="hCode" readonly aria-label="Javob kodi"></textarea>
+      <div class="row2"><button type="button" class="btn" id="hCopy"><i data-ic="copy"></i>Kodni nusxalash</button></div>
+      <p class="h-text">Birinchi oynaga qaytib, «Joylash» tugmasi orqali kiriting.</p>
+    </div>
+    <button type="button" class="btn alt" id="hClose" hidden>Bu oynani yopish</button>
+  </div>
+</section>
+</div>
+
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-label="Foto ko‘ruvchi">
+  <div class="v-top"><div class="v-name" id="vName"></div><button type="button" class="v-btn" id="vClose" aria-label="Yopish"><i data-ic="x" data-s="22"></i></button></div>
+  <div class="v-stage" id="vStage">
+    <img id="vImg" alt="" draggable="false">
+    <button type="button" class="v-nav prev" id="vPrev" aria-label="Oldingi"><i data-ic="back" data-s="22"></i></button>
+    <button type="button" class="v-nav next" id="vNext" aria-label="Keyingi"><i data-ic="right" data-s="22"></i></button>
+  </div>
+  <div class="v-bottom"><span id="vCount"></span><div class="v-actions"><button type="button" class="btn alt" id="vShare"><i data-ic="share"></i>Ulashish</button><button type="button" class="btn" id="vSave"><i data-ic="down"></i>Saqlash</button></div></div>
+</div>
+
+<div id="scanner" hidden role="dialog" aria-modal="true" aria-label="QR skaner">
+  <video id="scanVideo" playsinline muted autoplay></video>
+  <div class="scan-ui">
+    <div class="scan-top">
+      <button type="button" class="v-btn" id="scanClose" aria-label="Yopish"><i data-ic="x" data-s="22"></i></button>
+      <button type="button" class="v-btn" id="torch" aria-label="Chiroq" hidden><i data-ic="torch" data-s="22"></i></button>
+    </div>
+    <div class="scan-frame"><div class="frame"><b></b><b></b><b></b><b></b><u></u></div></div>
+    <p class="scan-hint">QR kodni ramka ichiga keltiring</p>
   </div>
 </div>
 
-<div id="chatScreen" class="screen">
-  <header>
-    <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="var(--blue)"/><circle cx="14" cy="20" r="2" fill="#fff"/><circle cx="20" cy="20" r="2" fill="#fff"/><circle cx="26" cy="20" r="2" fill="#fff"/></svg>
-    <div>
-      <h2 id="roomTitle">Xona</h2>
-      <div class="online" title="Ulangan"></div>
-    </div>
-    <div class="code" id="roomCode">------</div>
-  </header>
-  <div id="messages"></div>
-  <div id="typing" class="typing" hidden><span></span><span></span><span></span></div>
-  <footer>
-    <button class="icon-btn" id="attachBtn" title="Fayl biriktirish">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10l-9 9a6 6 0 0 1-8.5-8.5l9-9a4 4 0 0 1 5.7 5.7l-9 9a2 2 0 0 1-2.8-2.8l8-8"/></svg>
-    </button>
-    <input type="text" id="messageInput" placeholder="Xabar yozing..." maxlength="5000" autocomplete="off">
-    <button class="icon-btn" id="sendBtn" title="Yuborish">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
-    </button>
-  </footer>
-</div>
-
-<input type="file" id="fileInput" multiple hidden>
-<div id="toast"></div>
+<div id="toast" role="status"></div>
+<noscript><p style="padding:20px;text-align:center">JavaScript yoqilgan bo‘lishi kerak.</p></noscript>
 
 <script>
 (() => {
 'use strict';
-
-const MAX = 100 * 1048576;
-const CHUNK = 64 * 1024;
+const MAX = 100 * 1048576, CHUNK = 64 * 1024, HIGH = 2 * 1048576;
 const $ = id => document.getElementById(id);
 const size = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(1) + ' MB';
+const rate = (bytes, t0) => { const s = (performance.now() - t0) / 1000; return s > 0.7 ? ' · ' + size(bytes / s) + '/s' : ''; };
+const motionOK = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ── Ikonkalar ── */
+const P = {
+back:'<path d="M15 5l-7 7 7 7"/>', right:'<path d="M9 5l7 7-7 7"/>',
+send:'<path d="M7 17L17 7M9 7h8v8"/>', recv:'<path d="M17 7L7 17M15 17H7V9"/>',
+copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+share:'<path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',
+clip:'<rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V3h6v2"/>',
+scan:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16"/>',
+cam:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>',
+file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
+img:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M5 17l5-4 3 2 4-3 2 2"/>',
+vid:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
+aud:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>', check:'<path d="M5 13l4 4L19 7"/>',
+warn:'<path d="M12 3L22 21H2z"/><path d="M12 10v4m0 3v.01"/>',
+inbox:'<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l2 3h4l2-3h5"/>',
+sndOn:'<path d="M4 10v4h4l5 4V6l-5 4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
+sndOff:'<path d="M4 10v4h4l5 4V6l-5 4z"/><path d="M17 9l5 6M22 9l-5 6"/>',
+wifi:'<path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/>',
+down:'<path d="M12 4v11m0 0l-5-5m5 5l5-5M4 20h16"/>',
+torch:'<path d="M13 2L5 13h5l-1 9 8-11h-5z"/>',
+plane:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>'
+};
+const ic = (n, s = 20) => '<svg viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[n] + '</svg>';
+document.querySelectorAll('[data-ic]').forEach(el => el.innerHTML = ic(el.dataset.ic, +el.dataset.s || 20));
+const kindIcon = mime => /^image\//.test(mime) ? 'img' : /^video\//.test(mime) ? 'vid' : /^audio\//.test(mime) ? 'aud' : 'file';
 
 let toastTimer;
-function toast(m) {
-  $('toast').textContent = m;
-  $('toast').classList.add('show');
+function toast(m){
+  $('toast').textContent = m; $('toast').classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2600);
 }
 
-function genCode() {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let code = '';
-  for (let i = 0; i < 6; i++) code += chars[Math.random() * chars.length | 0];
-  return code;
+/* ── Ovoz ── */
+let audioCtx = null, soundOn = true;
+try { soundOn = localStorage.getItem('ld_sound') !== '0'; } catch {}
+function ensureAudio(){
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  } catch { return null; }
 }
-
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
-}
-
-let peer = null;
-let conn = null;
-let myName = '';
-let roomCode = '';
-let pending = new Map();
-
-function setStatus(text, err) {
-  const el = $('loginStatus');
-  el.textContent = text;
-  el.classList.toggle('err', !!err);
-}
-
-function addMessage(text, who, time) {
-  const div = document.createElement('div');
-  div.className = 'msg ' + who;
-  div.innerHTML = '<div class="text"></div><div class="time">' + time + '</div>';
-  div.querySelector('.text').textContent = text;
-  $('messages').appendChild(div);
-  $('messages').scrollTop = $('messages').scrollHeight;
-  return div;
-}
-
-function addFile(name, size, who, id) {
-  const div = document.createElement('div');
-  div.className = 'msg file ' + who;
-  div.dataset.id = id;
-  div.innerHTML = `
-    <div class="finfo">
-      <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></div>
-      <div class="fname"></div>
-      <div class="fsize"></div>
-    </div>
-    <div class="bar"><u></u></div>
-  `;
-  div.querySelector('.fname').textContent = name;
-  div.querySelector('.fsize').textContent = size;
-  $('messages').appendChild(div);
-  $('messages').scrollTop = $('messages').scrollHeight;
-  return div;
-}
-
-function updateProgress(id, part) {
-  const div = document.querySelector(`.msg.file[data-id="${id}"]`);
-  if (!div) return;
-  const bar = div.querySelector('u');
-  bar.style.width = (part * 100) + '%';
-  if (part >= 1) {
-    const btn = document.createElement('a');
-    btn.className = 'act';
-    btn.textContent = 'Saqlash';
-    btn.download = pending.get(id)?.name || 'fayl';
-    btn.href = URL.createObjectURL(pending.get(id)?.blob);
-    div.appendChild(btn);
-    div.querySelector('.bar').hidden = true;
+function chime(kind){
+  if (!soundOn) return;
+  const c = ensureAudio(); if (!c) return;
+  const seq = kind === 'open' ? [[659,0,.09],[880,.1,.15]] : [[880,0,.08],[1175,.09,.17]];
+  const t0 = c.currentTime;
+  for (const [f, at, dur] of seq){
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(0, t0 + at);
+    g.gain.linearRampToValueAtTime(.05, t0 + at + .015);
+    g.gain.exponentialRampToValueAtTime(.0001, t0 + at + dur);
+    o.connect(g).connect(c.destination);
+    o.start(t0 + at); o.stop(t0 + at + dur + .02);
   }
 }
-
-function send(data) {
-  if (conn && conn.open) conn.send(data);
+function updateSoundBtn(){
+  $('sound').innerHTML = ic(soundOn ? 'sndOn' : 'sndOff', 22);
+  $('sound').setAttribute('aria-pressed', String(soundOn));
+  $('sound').setAttribute('aria-label', soundOn ? 'Ovozni o‘chirish' : 'Ovozni yoqish');
 }
+updateSoundBtn();
+$('sound').onclick = () => {
+  soundOn = !soundOn;
+  try { localStorage.setItem('ld_sound', soundOn ? '1' : '0'); } catch {}
+  updateSoundBtn();
+  toast(soundOn ? 'Ovoz yoqildi' : 'Ovoz o‘chirildi');
+  if (soundOn) chime('open');
+};
+addEventListener('pointerdown', () => ensureAudio(), { once: true });
+addEventListener('keydown', () => ensureAudio(), { once: true });
 
-function handleData(data) {
-  if (typeof data === 'string') {
-    const msg = JSON.parse(data);
-    if (msg.type === 'text') {
-      addMessage(msg.text, 'them', new Date().toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' }));
-    } else if (msg.type === 'typing') {
-      $('typing').hidden = false;
-      clearTimeout(window.typingTimer);
-      window.typingTimer = setTimeout(() => $('typing').hidden = true, 2000);
-    } else if (msg.type === 'file-start') {
-      pending.set(msg.id, { name: msg.name, size: msg.size, mime: msg.mime, chunks: [], got: 0 });
-      addFile(msg.name, size(msg.size), 'them', msg.id);
-    } else if (msg.type === 'file-end') {
-      const p = pending.get(msg.id);
-      if (p && p.got === p.size) {
-        p.blob = new Blob(p.chunks, { type: p.mime });
-        updateProgress(msg.id, 1);
-      }
-    } else if (msg.type === 'cancel') {
-      const p = pending.get(msg.id);
-      if (p) {
-        const div = document.querySelector(`.msg.file[data-id="${msg.id}"]`);
-        if (div) div.querySelector('.bar').hidden = true;
-      }
+/* ── QR generator (byte-mode, L, v1–13) ── */
+const qrCanvas = (() => {
+  const BL = [0,[7,1,19],[10,1,34],[15,1,55],[20,1,80],[26,1,108],[18,2,68],[20,2,78],[24,2,97],[30,2,116],[18,2,68,2,69],[20,4,81],[24,2,92,2,93],[26,4,107]];
+  const AL = [0,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62]];
+  const CAP = [0,17,32,53,78,106,134,154,192,230,271,321,367,425];
+  const EXP = [], LOG = [];
+  for (let i = 0, x = 1; i < 255; i++){ EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 285; }
+  const mul = (a, b) => a && b ? EXP[(LOG[a] + LOG[b]) % 255] : 0;
+  function rs(data, deg){
+    let g = [1];
+    for (let i = 0; i < deg; i++){
+      const n = new Array(g.length + 1).fill(0);
+      g.forEach((v, j) => { n[j] ^= v; n[j+1] ^= mul(v, EXP[i]); });
+      g = n;
     }
-  } else if (data instanceof ArrayBuffer) {
-    const view = new DataView(data);
-    const id = view.getUint32(0);
-    const p = pending.get(id);
-    if (!p) return;
-    const chunk = data.slice(4);
-    p.chunks.push(chunk);
-    p.got += chunk.byteLength;
-    updateProgress(id, p.got / p.size);
+    const r = new Array(deg).fill(0);
+    for (const b of data){
+      const f = b ^ r.shift(); r.push(0);
+      for (let j = 0; j < deg; j++) r[j] ^= mul(g[j+1], f);
+    }
+    return r;
   }
-}
-
-async function connect(code, create) {
-  setStatus('Ulanmoqda...');
-  $('connectBtn').disabled = true;
-  
-  const peerId = 'chat-' + code.toLowerCase();
-  peer = new Peer(create ? peerId : null, {
-    config: {
-      iceServers: [
-        { urls: 'stun:stun.l.google.com:19302' },
-        { urls: 'turn:openrelay.metered.ca:80', username: 'openrelayproject', credential: 'openrelayproject' },
-        { urls: 'turn:openrelay.metered.ca:443', username: 'openrelayproject', credential: 'openrelayproject' },
-        { urls: 'turn:turn.anyfire.dev:3478', username: 'test', credential: 'test' }
-      ]
+  const MASK = [
+    (x,y) => (x+y)%2, (x,y) => y%2, x => x%3, (x,y) => (x+y)%3,
+    (x,y) => ((x/3|0)+(y/2|0))%2, (x,y) => x*y%2 + x*y%3,
+    (x,y) => (x*y%2 + x*y%3)%2, (x,y) => ((x+y)%2 + x*y%3)%2
+  ];
+  function penalty(M, n){
+    let p = 0, dark = 0;
+    const lines = M.concat(M[0].map((_, x) => M.map(r => r[x])));
+    for (const l of lines){
+      const s = l.join('');
+      for (const run of s.match(/0+|1+/g)) if (run.length >= 5) p += run.length - 2;
+      for (const pat of ['00001011101','10111010000'])
+        for (let k = s.indexOf(pat); k >= 0; k = s.indexOf(pat, k+1)) p += 40;
     }
-  });
-  
-  peer.on('open', () => {
-    if (create) {
-      setStatus('Xona yaratildi. Do‘stingizni taklif qiling!');
-      roomCode = code;
-      $('roomCode').textContent = code;
-      $('roomTitle').textContent = myName || 'Mehmon';
-    } else {
-      setStatus('Xonaga ulanmoqda...');
-      conn = peer.connect(peerId, { reliable: true });
-      conn.on('open', () => {
-        showScreen('chatScreen');
-        $('roomCode').textContent = code;
-        $('roomTitle').textContent = myName || 'Mehmon';
-        send({ type: 'join', name: myName });
-      });
-      conn.on('data', handleData);
-      conn.on('close', () => {
-        setStatus('Ulanish uzildi', true);
-        showScreen('loginScreen');
-      });
-      setTimeout(() => {
-        if (!conn || !conn.open) {
-          setStatus('Xona topilmadi yoki to‘ldi', true);
-          $('connectBtn').disabled = false;
-          peer.destroy();
-        }
-      }, 15000);
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++){
+      const c = M[y][x]; dark += c;
+      if (x < n-1 && y < n-1 && c === M[y][x+1] && c === M[y+1][x] && c === M[y+1][x+1]) p += 3;
     }
-  });
-  
-  peer.on('connection', c => {
-    if (conn) { c.close(); return; }
-    conn = c;
-    conn.on('open', () => {
-      showScreen('chatScreen');
-      send({ type: 'join', name: myName });
-    });
-    conn.on('data', handleData);
-    conn.on('close', () => {
-      setStatus('Ulanish uzildi', true);
-      showScreen('loginScreen');
-    });
-  });
-  
-  peer.on('error', err => {
-    console.error(err);
-    setStatus(err.type === 'unavailable-id' ? 'Bu kod band' : 'Xatolik: ' + err.type, true);
-    $('connectBtn').disabled = false;
-  });
-}
-
-let activeTab = 'create';
-document.querySelectorAll('.tab').forEach(t => {
-  t.onclick = () => {
-    document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
-    t.classList.add('on');
-    activeTab = t.dataset.tab;
-    $('codeInput').hidden = activeTab !== 'join';
+    return p + Math.floor(Math.abs(dark*100/(n*n) - 50)/5)*10;
+  }
+  return text => {
+    const bytes = new TextEncoder().encode(text);
+    const ver = CAP.findIndex((c, i) => i && bytes.length <= c);
+    if (ver < 0) return null;
+    const [ec, ...gr] = BL[ver];
+    let total = 0;
+    for (let i = 0; i < gr.length; i += 2) total += gr[i] * gr[i+1];
+    const bits = [];
+    const push = (v, l) => { while (l--) bits.push((v >>> l) & 1); };
+    push(4, 4); push(bytes.length, ver < 10 ? 8 : 16);
+    bytes.forEach(b => push(b, 8));
+    push(0, Math.min(4, total*8 - bits.length));
+    while (bits.length % 8) bits.push(0);
+    for (let i = 0; bits.length < total*8; i++) push(i%2 ? 17 : 236, 8);
+    const data = [];
+    for (let i = 0; i < total; i++) data.push(parseInt(bits.slice(i*8, i*8+8).join(''), 2));
+    const blocks = [];
+    for (let i = 0, off = 0; i < gr.length; i += 2)
+      for (let k = 0; k < gr[i]; k++){
+        const d = data.slice(off, off += gr[i+1]);
+        blocks.push({ d, e: rs(d, ec) });
+      }
+    const out = [];
+    const longest = Math.max(...blocks.map(b => b.d.length));
+    for (let i = 0; i < longest; i++) for (const b of blocks) if (i < b.d.length) out.push(b.d[i]);
+    for (let i = 0; i < ec; i++) for (const b of blocks) out.push(b.e[i]);
+    const n = ver*4 + 17;
+    const grid = () => Array.from({ length: n }, () => new Array(n).fill(0));
+    const M = grid(), F = grid();
+    const set = (x, y, v) => { M[y][x] = v ? 1 : 0; F[y][x] = 1; };
+    for (let i = 0; i < n; i++){ set(6, i, i%2 === 0); set(i, 6, i%2 === 0); }
+    for (const [cx, cy] of [[3,3],[n-4,3],[3,n-4]])
+      for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++){
+        const x = cx+dx, y = cy+dy, d = Math.max(Math.abs(dx), Math.abs(dy));
+        if (x >= 0 && y >= 0 && x < n && y < n) set(x, y, d !== 2 && d !== 4);
+      }
+    const al = AL[ver], last = al.length - 1;
+    al.forEach((ax, a) => al.forEach((ay, b) => {
+      if ((!a && !b) || (!a && b === last) || (a === last && !b)) return;
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++)
+        set(ax+dx, ay+dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+    }));
+    const format = m => {
+      const d = 8 | m;
+      let r = d;
+      for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+      const f = ((d << 10) | r) ^ 0x5412, bit = i => (f >>> i) & 1;
+      for (let i = 0; i <= 5; i++) set(8, i, bit(i));
+      set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+      for (let i = 9; i < 15; i++) set(14-i, 8, bit(i));
+      for (let i = 0; i < 8; i++) set(n-1-i, 8, bit(i));
+      for (let i = 8; i < 15; i++) set(8, n-15+i, bit(i));
+      set(8, n-8, 1);
+    };
+    format(0);
+    if (ver >= 7){
+      let r = ver;
+      for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25);
+      const v = (ver << 12) | r;
+      for (let i = 0; i < 18; i++){
+        const b = (v >>> i) & 1, a = n-11 + i%3, c = i/3 | 0;
+        set(a, c, b); set(c, a, b);
+      }
+    }
+    let i = 0;
+    for (let right = n-1; right >= 1; right -= 2){
+      if (right === 6) right = 5;
+      for (let v = 0; v < n; v++) for (let j = 0; j < 2; j++){
+        const x = right - j, y = ((right+1) & 2) === 0 ? n-1-v : v;
+        if (!F[y][x] && i < out.length*8){ M[y][x] = (out[i >>> 3] >>> (7 - (i&7))) & 1; i++; }
+      }
+    }
+    const mask = m => {
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++)
+        if (!F[y][x] && !MASK[m](x, y)) M[y][x] ^= 1;
+    };
+    let best = 0, score = Infinity;
+    for (let m = 0; m < 8; m++){
+      mask(m); format(m);
+      const s = penalty(M, n);
+      if (s < score){ score = s; best = m; }
+      mask(m);
+    }
+    mask(best); format(best);
+    const k = Math.max(3, Math.floor(496/(n+8)));
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = (n+8)*k;
+    const c = cv.getContext('2d');
+    c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height);
+    c.fillStyle = '#000';
+    M.forEach((row, y) => row.forEach((v, x) => v && c.fillRect((x+4)*k, (y+4)*k, k, k)));
+    return cv;
   };
+})();
+
+/* ── Kodni qadoqlash / ochish ── */
+function pack(d){
+  const s = d.sdp, type = d.type === 'offer' ? 'O' : 'A';
+  const get = re => (re.exec(s) || [])[1];
+  const u = get(/a=ice-ufrag:(\S+)/), p = get(/a=ice-pwd:(\S+)/);
+  const fp = (get(/a=fingerprint:sha-256 (\S+)/i) || '').replace(/:/g, '');
+  const st = { actpass:'x', active:'a', passive:'p' }[get(/a=setup:(\S+)/)];
+  const port = get(/a=sctp-port:(\d+)/) || '5000';
+  const c = [...s.matchAll(/^a=candidate:\S+ 1 udp \d+ (\S+) (\d+) typ host/gmi)].map(m => m[1] + ',' + m[2]);
+  if (u && p && fp.length === 64 && st && c.length)
+    return ['LD1' + type, u, p, fp, st, port, [...new Set(c)].join(',')].join('|');
+  return 'LD2' + type + '|' + btoa(s);
+}
+function extractCode(t){
+  t = String(t).trim();
+  const i = t.indexOf('#c=');
+  if (i >= 0) t = t.slice(i + 3);
+  return t.replace(/[\s\u200B-\u200D\uFEFF]+/g, '');
+}
+function unpack(raw){
+  const c = extractCode(raw);
+  const bad = () => { throw new Error('Kod xato — to‘liq kodni joylab, qayta urinib ko‘ring.'); };
+  const type = c[3] === 'O' ? 'offer' : 'answer';
+  if (/^LD2[OA]\|/.test(c)){
+    let sdp;
+    try { sdp = atob(c.slice(5)); } catch { bad(); }
+    if (!sdp.startsWith('v=0')) bad();
+    return { type, sdp };
+  }
+  if (!/^LD1[OA]\|/.test(c)) bad();
+  const a = c.slice(5).split('|');
+  if (a.length !== 6) bad();
+  const [u, p, fp, st, port, cs] = a, list = cs.split(',');
+  const setup = { x:'actpass', a:'active', p:'passive' }[st];
+  if (!setup || !/^[A-Za-z0-9+/]{4,128}$/.test(u) || !/^[A-Za-z0-9+/]{4,128}$/.test(p)
+    || !/^[0-9a-f]{64}$/i.test(fp) || !/^\d{1,5}$/.test(port) || +port > 65535
+    || list.length < 2 || list.length % 2 || list.length > 64) bad();
+  const cand = [];
+  for (let i = 0; i < list.length; i += 2){
+    if (!/^[A-Za-z0-9:.\-]+$/.test(list[i]) || !/^\d{1,5}$/.test(list[i+1])) bad();
+    cand.push(`a=candidate:${i/2+1} 1 udp ${2130706431 - i/2} ${list[i]} ${list[i+1]} typ host`);
+  }
+  return { type, sdp: [
+    'v=0','o=- 1 2 IN IP4 127.0.0.1','s=-','t=0 0','a=group:BUNDLE 0',
+    'm=application 9 UDP/DTLS/SCTP webrtc-datachannel','c=IN IP4 0.0.0.0',
+    'a=ice-ufrag:' + u, 'a=ice-pwd:' + p,
+    'a=fingerprint:sha-256 ' + fp.toUpperCase().match(/../g).join(':'),
+    'a=setup:' + setup, 'a=mid:0', 'a=sctp-port:' + port,
+    'a=max-message-size:262144', ...cand, ''
+  ].join('\r\n') };
+}
+
+/* ── Holat ── */
+let S, lock = null, timer, backAt = 0;
+const fresh = () => ({ pc:null, ch:null, role:'', code:'', shareText:'', queue:Promise.resolve(), rx:new Map(), tx:new Map(), urls:[], gallery:[], dead:false, answerApplied:false, discTimer:0, pingTimer:0, stats:{ sent:0, recv:0, bytes:0 } });
+S = fresh();
+
+function show(id, title){
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === id));
+  $('title').textContent = title;
+  $('back').hidden = id === 'home' || id === 'guide' || id === 'handoff';
+  const live = $('live');
+  live.hidden = id !== 'link';
+  if (id === 'link') live.classList.remove('bad');
+  scrollTo(0, 0);
+}
+function releaseLock(){ const l = lock; lock = null; if (l) l.release().catch(() => {}); }
+function requestLock(){
+  if (!navigator.wakeLock || lock) return;
+  navigator.wakeLock.request('screen').then(l => {
+    lock = l;
+    l.addEventListener('release', () => { if (lock === l) lock = null; });
+  }).catch(() => {});
+}
+function closePeer(){
+  if (S.ch){ S.ch.onopen = S.ch.onclose = S.ch.onmessage = S.ch.onerror = null; try { S.ch.close(); } catch {} }
+  if (S.pc){ S.pc.onconnectionstatechange = S.pc.ondatachannel = null; try { S.pc.close(); } catch {} }
+}
+function reset(){
+  clearTimeout(timer); clearTimeout(S.discTimer); clearInterval(S.pingTimer);
+  closePeer(); releaseLock(); closeScanner(); closeViewer();
+  S.urls.forEach(u => URL.revokeObjectURL(u));
+  S = fresh(); backAt = 0;
+  $('list').innerHTML = ''; $('qr').innerHTML = ''; $('qrNote').textContent = '';
+  $('codeIn').value = ''; $('file').value = ''; $('camera').value = '';
+  ['error','wait','lost','stats','latency','qrWait'].forEach(i => $(i).hidden = true);
+  $('empty').hidden = false;
+  $('tools').classList.remove('off'); $('tools').removeAttribute('inert');
+  $('apply').disabled = false;
+  show('home', 'Fayl almashish');
+}
+function lost(){
+  if (S.dead) return;
+  S.dead = true;
+  clearTimeout(timer); clearTimeout(S.discTimer); clearInterval(S.pingTimer);
+  releaseLock();
+  const pending = [...S.tx.values(), ...S.rx.values()];
+  S.tx.clear(); S.rx.clear();
+  closePeer();
+  if ($('link').classList.contains('on')){
+    $('lost').hidden = false;
+    $('tools').classList.add('off'); $('tools').setAttribute('inert', '');
+    $('live').classList.add('bad');
+    pending.forEach(t => fail(t.ui, 'Uzildi'));
+  } else {
+    $('error').hidden = false; $('wait').hidden = true; $('qrWait').hidden = true;
+  }
+}
+function newPC(){
+  const pc = S.pc = new RTCPeerConnection({ iceServers: [] });
+  pc.onconnectionstatechange = () => {
+    if (pc !== S.pc) return;
+    const st = pc.connectionState;
+    if (st === 'failed') lost();
+    else if (st === 'disconnected'){ clearTimeout(S.discTimer); S.discTimer = setTimeout(() => { if (S.pc === pc && pc.connectionState === 'disconnected') lost(); }, 6000); }
+    else if (st === 'connected') clearTimeout(S.discTimer);
+  };
+  return pc;
+}
+function wire(ch){
+  const s = S;
+  S.ch = ch;
+  ch.binaryType = 'arraybuffer';
+  ch.bufferedAmountLowThreshold = HIGH / 4;
+  ch.onopen = () => {
+    if (s !== S) return;
+    clearTimeout(timer);
+    show('link', 'Ulandi');
+    requestLock(); chime('open');
+    msg({ t:'ping', ts: performance.now() });
+    S.pingTimer = setInterval(() => msg({ t:'ping', ts: performance.now() }), 4000);
+  };
+  ch.onclose = () => { if (s === S) lost(); };
+  ch.onerror = () => { if (s === S) lost(); };
+  ch.onmessage = e => { if (s === S) receive(e); };
+}
+function gathered(pc){
+  return new Promise(done => {
+    if (pc.iceGatheringState === 'complete') return done();
+    const t = setTimeout(fin, 3500);
+    function fin(){ clearTimeout(t); pc.removeEventListener('icegatheringstatechange', chk); done(); }
+    function chk(){ if (pc.iceGatheringState === 'complete') fin(); }
+    pc.addEventListener('icegatheringstatechange', chk);
+  });
+}
+
+/* ── QR / kod ko‘rsatish ── */
+function showCode(){
+  S.code = pack(S.pc.localDescription);
+  let payload = S.code, isLink = false;
+  if (/^https?:$/.test(location.protocol)){
+    const link = location.href.split('#')[0] + '#c=' + S.code;
+    if (new TextEncoder().encode(link).length <= 425){ payload = link; isLink = true; }
+  }
+  let cv = qrCanvas(payload);
+  if (!cv && isLink){ payload = S.code; isLink = false; cv = qrCanvas(payload); }
+  S.shareText = payload; S.isLink = isLink;
+  $('qr').innerHTML = ''; $('qr').hidden = !cv; $('qrWait').hidden = true;
+  if (cv) $('qr').append(cv);
+  $('qrNote').textContent = !cv
+    ? 'Kod QR uchun uzun — «Nusxalash» orqali ulashing.'
+    : isLink
+      ? (S.role === 'send' ? 'Ikkinchi telefon kamerasi bilan skanerlang — sahifa o‘zi ochiladi.' : 'Yuboruvchi telefon kamerasi bilan skanerlasin — ulanish o‘zi boshlanadi.')
+      : 'Kamera bilan skanerlang, kodni nusxalab, «Qabul qilish»ga joylang.';
+  $('copy').disabled = false; $('share').disabled = false;
+  $('outBox').hidden = false;
+}
+function pairScreen(role){
+  reset(); S.role = role;
+  const send = role === 'send';
+  send ? $('pair').prepend($('outBox')) : $('pair').prepend($('inBox'));
+  $('inNum').textContent = send ? 2 : 1;
+  $('outNum').textContent = send ? 1 : 2;
+  $('inTitle').textContent = send ? 'Javob QRini skanerlang yoki kodni joylang' : 'Yuboruvchi kodini joylang';
+  $('outTitle').textContent = send ? 'Bu QRni ikkinchi telefon skanerlasin' : 'Bu QRni yuboruvchi skanerlasin';
+  $('inBox').hidden = false; $('outBox').hidden = !send;
+  $('qrWait').hidden = !send;
+  $('manualLink').hidden = send;
+  $('copy').disabled = true; $('share').disabled = true;
+  $('qrNote').textContent = '';
+  show('pair', send ? 'Yuborish' : 'Qabul qilish');
+}
+async function startSend(){
+  pairScreen('send');
+  const s = S;
+  try {
+    const pc = newPC();
+    wire(pc.createDataChannel('ld', { ordered: true }));
+    await pc.setLocalDescription(await pc.createOffer());
+    await gathered(pc);
+    if (s === S && !S.dead) showCode();
+  } catch { if (s === S) lost(); }
+}
+async function apply(){
+  if ($('apply').disabled) return;
+  const s = S;
+  let d;
+  try { d = unpack($('codeIn').value); } catch (e) { return toast(e.message); }
+  const need = S.role === 'send' ? 'answer' : 'offer';
+  if (d.type !== need) return toast(need === 'answer' ? 'Javob kodi kerak' : 'Yuboruvchi kodi kerak');
+  if (S.role === 'send' && S.answerApplied) return toast('Ulanish allaqachon boshlangan');
+  $('apply').disabled = true;
+  try {
+    if (S.role === 'send'){
+      await S.pc.setRemoteDescription(d);
+      if (s !== S) return;
+      S.answerApplied = true;
+      ackHandoff();
+      $('waitText').textContent = 'Ulanmoqda…'; $('wait').hidden = false;
+      clearTimeout(timer); timer = setTimeout(lost, 20000);
+    } else {
+      if (S.pc) closePeer();
+      const pc = newPC();
+      pc.ondatachannel = e => wire(e.channel);
+      await pc.setRemoteDescription(d);
+      await pc.setLocalDescription(await pc.createAnswer());
+      await gathered(pc);
+      if (s !== S || S.dead) return;
+      showCode();
+      $('waitText').textContent = 'Yuboruvchi ulanishi kutilmoqda…'; $('wait').hidden = false;
+      $('outBox').scrollIntoView({ behavior: motionOK() ? 'smooth' : 'auto', block: 'nearest' });
+      clearTimeout(timer); timer = setTimeout(lost, 120000);
+    }
+  } catch (e) {
+    if (s !== S) return;
+    $('apply').disabled = false;
+    toast(e && e.message && e.message.startsWith('Kod') ? e.message : 'Kodni qayta ishlab bo‘lmadi');
+  }
+}
+
+/* ── Ikkinchi oyna → birinchi oyna kod uzatish ── */
+const HKEY = 'ld_handoff_v1', AKEY = 'ld_handoff_ack_v1';
+let bc = null, handoffState = '', handoffTimer = 0;
+try {
+  bc = new BroadcastChannel('ld_pair_v1');
+  bc.onmessage = e => {
+    const d = e.data || {};
+    if (d.t === 'answer') onHandoffCode(d.code);
+    else if (d.t === 'ack') handoffAcked();
+  };
+} catch {}
+addEventListener('storage', e => {
+  if (e.key === HKEY && e.newValue){
+    try { const d = JSON.parse(e.newValue); if (Date.now() - d.ts < 30000) onHandoffCode(d.code); } catch {}
+    try { localStorage.removeItem(HKEY); } catch {}
+  }
+  if (e.key === AKEY && e.newValue){
+    handoffAcked();
+    try { localStorage.removeItem(AKEY); } catch {}
+  }
+});
+function onHandoffCode(code){
+  if (S.role !== 'send' || !S.pc || S.answerApplied || S.dead) return;
+  if (!$('pair').classList.contains('on')) return;
+  if (!/^LD[12]A\|/.test(extractCode(code))) return;
+  $('codeIn').value = code;
+  apply();
+}
+function ackHandoff(){
+  try { bc && bc.postMessage({ t:'ack' }); } catch {}
+  try { localStorage.setItem(AKEY, String(Date.now())); } catch {}
+}
+function startHandoff(code){
+  show('handoff', 'Ulanish');
+  handoffState = 'wait';
+  $('hIc').classList.remove('ok'); $('hIc').innerHTML = ic('plane', 30);
+  $('hTitle').textContent = 'Kod uzatilmoqda…';
+  $('hText').textContent = 'Bu kod birinchi ochilgan oynaga uzatilmoqda.';
+  $('hFallback').hidden = true; $('hClose').hidden = true;
+  try { bc && bc.postMessage({ t:'answer', code }); } catch {}
+  try { localStorage.setItem(HKEY, JSON.stringify({ code, ts: Date.now() })); } catch {}
+  clearTimeout(handoffTimer);
+  handoffTimer = setTimeout(() => {
+    if (handoffState !== 'wait') return;
+    handoffState = 'fb';
+    $('hTitle').textContent = 'Kodni qo‘lda kiriting';
+    $('hText').textContent = 'Birinchi oyna topilmadi. Kodni nusxalab, o‘sha oynaga joylang.';
+    $('hCode').value = code;
+    $('hFallback').hidden = false;
+  }, 2500);
+}
+function handoffAcked(){
+  if (!$('handoff').classList.contains('on') || handoffState !== 'wait') return;
+  handoffState = 'ok';
+  clearTimeout(handoffTimer);
+  $('hIc').classList.add('ok'); $('hIc').innerHTML = ic('check', 30);
+  $('hTitle').textContent = 'Kod uzatildi';
+  $('hText').textContent = 'Ulanish birinchi oynada davom etadi. Bu oynani yopishingiz mumkin.';
+  $('hFallback').hidden = true; $('hClose').hidden = false;
+  chime('open');
+}
+$('hCopy').onclick = () => copy($('hCode').value);
+$('hCode').onfocus = () => $('hCode').select();
+$('hClose').onclick = () => { window.close(); toast('Oynani brauzer orqali yoping'); };
+
+/* ── QR skaner (BarcodeDetector bo‘lsa) ── */
+const scanOK = 'BarcodeDetector' in window && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+const scan = { stream:null, det:null, t:0, on:false, torch:false, track:null };
+$('scanBtn').hidden = !scanOK;
+async function openScanner(){
+  if (!scanOK) return;
+  try { scan.det = scan.det || new BarcodeDetector({ formats: ['qr_code'] }); }
+  catch { return toast('Skaner bu brauzerda ishlamaydi'); }
+  $('scanner').hidden = false;
+  try { scan.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false }); }
+  catch (e) { $('scanner').hidden = true; return toast(e && e.name === 'NotAllowedError' ? 'Kameraga ruxsat berilmadi' : 'Kamera ochilmadi'); }
+  const v = $('scanVideo');
+  v.srcObject = scan.stream;
+  try { await v.play(); } catch {}
+  scan.on = true;
+  scan.track = scan.stream.getVideoTracks()[0];
+  let caps = {};
+  try { caps = scan.track && scan.track.getCapabilities ? scan.track.getCapabilities() : {}; } catch {}
+  $('torch').hidden = !(caps && caps.torch);
+  scanLoop();
+}
+async function scanLoop(){
+  if (!scan.on) return;
+  const v = $('scanVideo');
+  if (v.readyState >= 2){
+    try {
+      const r = await scan.det.detect(v);
+      if (r && r.length){ const val = r[0].rawValue; closeScanner(); handleScan(val); return; }
+    } catch {}
+  }
+  scan.t = setTimeout(scanLoop, 180);
+}
+function closeScanner(){
+  scan.on = false; clearTimeout(scan.t);
+  if (scan.stream){ scan.stream.getTracks().forEach(t => t.stop()); scan.stream = null; }
+  $('scanVideo').srcObject = null;
+  $('scanner').hidden = true;
+  scan.torch = false; $('torch').classList.remove('on');
+}
+function handleScan(val){
+  const code = extractCode(val);
+  if (!/^LD[12][OA]\|/.test(code)) return toast('Bu QR ulanish kodi emas');
+  navigator.vibrate && navigator.vibrate(15);
+  const type = code[3] === 'O' ? 'offer' : 'answer';
+  if (type === 'answer' && S.role === 'send'){ $('codeIn').value = code; apply(); }
+  else if (type === 'offer' && S.role !== 'send'){
+    if (S.role !== 'recv' || !$('pair').classList.contains('on')) pairScreen('recv');
+    $('codeIn').value = code; $('apply').disabled = false; apply();
+  }
+  else toast(type === 'answer' ? 'Javob kodi yuboruvchi qurilmada skanerlanadi' : 'Bu kod «Qabul qilish» bo‘limida kerak');
+}
+$('scanBtn').onclick = openScanner;
+$('scanClose').onclick = closeScanner;
+$('torch').onclick = async () => {
+  if (!scan.track) return;
+  scan.torch = !scan.torch;
+  try { await scan.track.applyConstraints({ advanced: [{ torch: scan.torch }] }); $('torch').classList.toggle('on', scan.torch); }
+  catch { scan.torch = false; }
+};
+
+/* ── Ro‘yxat elementlari ── */
+function item(name, info, incoming, mime){
+  $('empty').hidden = true;
+  const el = document.createElement('div');
+  el.className = 'item' + (incoming ? ' in' : '');
+  el.innerHTML = '<div class="top"><button type="button" class="thumb plain" tabindex="-1">' + ic(kindIcon(mime), 22) + '</button><div class="name"></div><button type="button" class="act" hidden></button></div><div class="bar"><u></u></div><div class="meta"><span></span><span class="st"></span></div>';
+  const q = s => el.querySelector(s);
+  q('.name').textContent = name;
+  q('.meta span').textContent = info;
+  $('list').prepend(el);
+  return { el, bar: q('u'), track: q('.bar'), st: q('.st'), act: q('.act'), thumb: q('.thumb'), gi: -1 };
+}
+function setThumb(ui, url, file, name, mime){
+  if (!/^image\//.test(mime)) return;
+  ui.gi = S.gallery.push({ url, file, name }) - 1;
+  ui.thumb.className = 'thumb img';
+  ui.thumb.removeAttribute('tabindex');
+  ui.thumb.setAttribute('aria-label', 'Fotoni ko‘rish');
+  ui.thumb.innerHTML = '';
+  const img = document.createElement('img');
+  img.src = url; img.alt = name; img.loading = 'lazy';
+  ui.thumb.append(img);
+  ui.thumb.onclick = () => openViewer(ui.gi);
+}
+function action(ui, label, fn){
+  ui.act.className = 'act'; ui.act.textContent = label;
+  ui.act.removeAttribute('aria-label');
+  ui.act.onclick = fn; ui.act.hidden = !fn;
+}
+function cancelAction(ui, fn){
+  ui.act.className = 'act icon'; ui.act.innerHTML = ic('x', 18);
+  ui.act.setAttribute('aria-label', 'Bekor qilish');
+  ui.act.onclick = fn; ui.act.hidden = false;
+}
+function progress(ui, part, extra){
+  ui.bar.style.width = part * 100 + '%';
+  ui.st.textContent = Math.round(part * 100) + '%' + (extra || '');
+}
+function done(ui, text, ok){
+  ui.track.hidden = true;
+  ui.st.textContent = text;
+  ui.st.classList.toggle('ok', !!ok);
+  action(ui, '', null);
+}
+function fail(ui, text){ done(ui, text, false); ui.el.classList.add('fail'); }
+function updateStats(){
+  const st = S.stats;
+  $('stats').hidden = st.sent + st.recv === 0;
+  $('statText').textContent = 'Yuborildi ' + st.sent + ' · Qabul qilindi ' + st.recv + ' · ' + size(st.bytes);
+}
+const msg = o => { if (S.ch && S.ch.readyState === 'open') S.ch.send(JSON.stringify(o)); };
+function drain(ch){
+  return new Promise((ok, no) => {
+    if (ch.readyState !== 'open') return no();
+    if (ch.bufferedAmount <= HIGH) return ok();
+    const end = good => {
+      ch.removeEventListener('bufferedamountlow', low);
+      ch.removeEventListener('close', off);
+      good ? ok() : no();
+    };
+    const low = () => end(true), off = () => end(false);
+    ch.addEventListener('bufferedamountlow', low);
+    ch.addEventListener('close', off);
+  });
+}
+function enqueue(files){
+  if (!S.ch || S.ch.readyState !== 'open') return toast('Avval qurilmalarni ulang');
+  const s = S;
+  for (const file of files){
+    if (file.size > MAX){ toast(file.name + ': juda katta (100 MB gacha)'); continue; }
+    if (file.size === 0){ toast(file.name + ': bo‘sh fayl'); continue; }
+    const id = crypto.getRandomValues(new Uint32Array(1))[0];
+    const t = { ui: item(file.name, size(file.size), false, file.type), stop: false, t0: 0, size: file.size };
+    t.ui.st.textContent = 'Navbatda';
+    if (/^image\//.test(file.type)){
+      const url = URL.createObjectURL(file);
+      s.urls.push(url);
+      setThumb(t.ui, url, file, file.name, file.type);
+    }
+    cancelAction(t.ui, () => { t.stop = true; s.tx.delete(id); msg({ t:'cancel', id }); fail(t.ui, 'Bekor qilindi'); });
+    s.tx.set(id, t);
+    s.queue = s.queue.then(() => sendFile(s, id, file, t)).catch(() => {});
+  }
+}
+async function sendFile(s, id, file, t){
+  if (s !== S || t.stop || S.dead) return;
+  const ch = s.ch;
+  try {
+    msg({ t:'file', id, name:file.name, size:file.size, mime:file.type });
+    t.t0 = performance.now();
+    for (let at = 0; at < file.size; at += CHUNK){
+      const part = await file.slice(at, at + CHUNK).arrayBuffer();
+      await drain(ch);
+      if (s !== S || t.stop || S.dead || ch.readyState !== 'open') return;
+      const frame = new Uint8Array(4 + part.byteLength);
+      new DataView(frame.buffer).setUint32(0, id);
+      frame.set(new Uint8Array(part), 4);
+      ch.send(frame);
+      progress(t.ui, (at + part.byteLength) / file.size, rate(at + part.byteLength, t.t0));
+    }
+    msg({ t:'end', id });
+    if (!t.stop) t.ui.st.textContent = 'Tasdiqlanmoqda…';
+  } catch { if (s === S && !t.stop) fail(t.ui, 'Yuborishda xatolik'); }
+}
+function receive(e){
+  if (S.dead) return;
+  if (typeof e.data !== 'string'){
+    if (!(e.data instanceof ArrayBuffer) || e.data.byteLength < 4) return;
+    const id = new DataView(e.data).getUint32(0), r = S.rx.get(id);
+    if (!r) return;
+    r.parts.push(e.data.slice(4));
+    r.got += e.data.byteLength - 4;
+    if (r.got > r.size){ S.rx.delete(id); msg({ t:'cancel', id }); return fail(r.ui, 'Fayl xatosi'); }
+    return progress(r.ui, r.got / r.size, rate(r.got, r.t0));
+  }
+  let m;
+  try { m = JSON.parse(e.data); } catch { return; }
+  if (!m || typeof m !== 'object') return;
+  if (m.t === 'ping'){ if (Number.isFinite(m.ts)) msg({ t:'pong', ts:m.ts }); return; }
+  if (m.t === 'pong'){
+    if (!Number.isFinite(m.ts)) return;
+    const ms = Math.max(1, Math.round(performance.now() - m.ts));
+    $('latency').textContent = ms + ' ms'; $('latency').hidden = false;
+    return;
+  }
+  if (m.t === 'file'){
+    const id = m.id >>> 0, n = Number(m.size);
+    if (!Number.isInteger(n) || n < 0 || n > MAX || S.rx.has(id)) return msg({ t:'cancel', id });
+    const name = String(m.name ?? '').replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_').trim().slice(0, 180) || 'fayl';
+    const mime = String(m.mime || 'application/octet-stream');
+    const r = { name, size:n, mime, parts:[], got:0, t0:performance.now(), ui:item(name, size(n), true, mime) };
+    cancelAction(r.ui, () => { S.rx.delete(id); msg({ t:'cancel', id }); fail(r.ui, 'Bekor qilindi'); });
+    S.rx.set(id, r);
+    return;
+  }
+  const id = m.id >>> 0, r = S.rx.get(id), t = S.tx.get(id);
+  if (m.t === 'end' && r){
+    S.rx.delete(id);
+    if (r.got !== r.size){ msg({ t:'cancel', id }); return fail(r.ui, 'Fayl to‘liq kelmadi'); }
+    let file;
+    try { file = new File(r.parts, r.name, { type: r.mime }); }
+    catch { file = new Blob(r.parts, { type: r.mime }); file.name = r.name; }
+    const url = URL.createObjectURL(file);
+    S.urls.push(url);
+    setThumb(r.ui, url, file, r.name, r.mime);
+    done(r.ui, 'Qabul qilindi', true);
+    action(r.ui, 'Saqlash', () => save(file, url));
+    msg({ t:'ack', id });
+    S.stats.recv++; S.stats.bytes += r.size; updateStats();
+    navigator.vibrate && navigator.vibrate(20);
+    chime('done');
+    return;
+  }
+  if (m.t === 'ack' && t){
+    S.tx.delete(id);
+    done(t.ui, 'Yetkazildi', true);
+    S.stats.sent++; S.stats.bytes += t.size; updateStats();
+    chime('done');
+    return;
+  }
+  if (m.t === 'cancel'){
+    if (t){ t.stop = true; S.tx.delete(id); fail(t.ui, 'Ikkinchi qurilma bekor qildi'); }
+    if (r){ S.rx.delete(id); fail(r.ui, 'Yuboruvchi bekor qildi'); }
+  }
+}
+async function save(file, url){
+  if (navigator.canShare && navigator.canShare({ files:[file] })){
+    try { await navigator.share({ files:[file] }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a');
+  a.href = url; a.download = file.name || 'fayl';
+  document.body.append(a); a.click(); a.remove();
+}
+async function copy(text){
+  if (!text) return;
+  try { await navigator.clipboard.writeText(text); return toast(S.isLink ? 'Havola nusxalandi' : 'Nusxalandi'); } catch {}
+  const a = document.createElement('textarea');
+  a.value = text; a.readOnly = true;
+  a.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+  document.body.append(a); a.select(); a.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  a.remove();
+  toast(ok ? 'Nusxalandi' : 'Nusxalab bo‘lmadi — kodni qo‘lda belgilang');
+}
+
+/* ── Foto ko‘ruvchi ── */
+let vIndex = 0;
+function openViewer(i){
+  if (!S.gallery.length) return;
+  vIndex = Math.max(0, Math.min(i, S.gallery.length - 1));
+  renderViewer();
+  $('viewer').hidden = false;
+}
+function renderViewer(){
+  const g = S.gallery[vIndex];
+  if (!g) return closeViewer();
+  $('vImg').src = g.url; $('vImg').alt = g.name;
+  $('vName').textContent = g.name;
+  $('vCount').textContent = (vIndex + 1) + ' / ' + S.gallery.length + ' · ' + size(g.file.size);
+  $('vPrev').hidden = $('vNext').hidden = S.gallery.length < 2;
+  $('vShare').hidden = !(navigator.canShare && navigator.canShare({ files:[g.file] }));
+}
+function closeViewer(){ $('viewer').hidden = true; $('vImg').removeAttribute('src'); }
+function vNav(d){ vIndex = (vIndex + d + S.gallery.length) % S.gallery.length; renderViewer(); }
+$('vClose').onclick = closeViewer;
+$('vPrev').onclick = () => vNav(-1);
+$('vNext').onclick = () => vNav(1);
+$('vSave').onclick = () => { const g = S.gallery[vIndex]; if (g) save(g.file, g.url); };
+$('vShare').onclick = () => { const g = S.gallery[vIndex]; if (g) navigator.share({ files:[g.file] }).catch(() => {}); };
+$('vStage').addEventListener('click', e => { if (e.target === $('vStage')) closeViewer(); });
+let touchX = 0, touchY = 0;
+$('vStage').addEventListener('touchstart', e => { if (e.touches.length === 1){ touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; } }, { passive: true });
+$('vStage').addEventListener('touchend', e => {
+  if (e.target.closest('button')) return;
+  const dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
+  if (Math.abs(dy) > 90 && Math.abs(dy) > Math.abs(dx)) closeViewer();
+  else if (Math.abs(dx) > 60 && S.gallery.length > 1) vNav(dx < 0 ? 1 : -1);
+}, { passive: true });
+addEventListener('keydown', e => {
+  if (!$('viewer').hidden){
+    if (e.key === 'Escape') closeViewer();
+    else if (e.key === 'ArrowLeft') vNav(-1);
+    else if (e.key === 'ArrowRight') vNav(1);
+  } else if (!$('scanner').hidden && e.key === 'Escape') closeScanner();
 });
 
-$('connectBtn').onclick = () => {
-  myName = $('nameInput').value.trim() || 'Mehmon';
-  if (activeTab === 'create') {
-    const code = genCode();
-    $('codeInput').value = code;
-    connect(code, true);
+/* ── Ishga tushirish ── */
+if (!window.RTCPeerConnection){
+  show('home', 'Fayl almashish');
+  $('home').innerHTML = '<p class="chip">Bu brauzer WebRTC’ni qo‘llamaydi. Chrome yoki Safari’ning yangi versiyasida oching.</p>';
+  return;
+}
+const SKIP_KEY = 'ld_guide_v1';
+let skipped = false;
+try { skipped = localStorage.getItem(SKIP_KEY) === '1'; } catch {}
+if (skipped) show('home', 'Fayl almashish');
+function enterApp(){
+  try { localStorage.setItem(SKIP_KEY, '1'); } catch {}
+  show('home', 'Fayl almashish');
+}
+function clearHash(){
+  try { history.replaceState(null, '', location.href.split('#')[0]); }
+  catch { location.hash = ''; }
+}
+if (location.hash.startsWith('#c=')){
+  const code = extractCode(location.hash);
+  clearHash();
+  if (/^LD[12]O\|/.test(code)){
+    pairScreen('recv');
+    $('inBox').hidden = true;
+    $('codeIn').value = code;
+    $('waitText').textContent = 'Javob kodi tayyorlanmoqda…'; $('wait').hidden = false;
+    apply();
+  } else if (/^LD[12]A\|/.test(code)){
+    startHandoff(code);
   } else {
-    const code = $('codeInput').value.trim().toUpperCase();
-    if (code.length !== 6) return setStatus('Kod 6 ta belgidan iborat bo‘lishi kerak', true);
-    connect(code, false);
+    show('home', 'Fayl almashish');
+    toast('Havoladagi kod xato');
   }
-};
-
-$('codeInput').oninput = () => {
-  $('codeInput').value = $('codeInput').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-};
-
-let typingSent = false;
-$('messageInput').oninput = () => {
-  if (!typingSent && $('messageInput').value) {
-    send({ type: 'typing' });
-    typingSent = true;
-    setTimeout(() => typingSent = false, 1500);
-  }
-};
-
-function sendMessage() {
-  const text = $('messageInput').value.trim();
-  if (!text || !conn || !conn.open) return;
-  send({ type: 'text', text });
-  addMessage(text, 'me', new Date().toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' }));
-  $('messageInput').value = '';
 }
 
-$('sendBtn').onclick = sendMessage;
-$('messageInput').onkeydown = e => {
-  if (e.key === 'Enter' && !e.shiftKey) {
-    e.preventDefault();
-    sendMessage();
-  }
+/* ── Tugmalar ── */
+$('startGuide').onclick = enterApp;
+$('skipGuide').onclick = enterApp;
+$('guideLink').onclick = () => show('guide', 'Yo‘riqnoma');
+$('goSend').onclick = startSend;
+$('goRecv').onclick = () => pairScreen('recv');
+$('apply').onclick = apply;
+$('manualLink').onclick = () => { $('inBox').hidden = false; $('codeIn').focus(); };
+$('paste').onclick = async () => {
+  if ($('apply').disabled) return;
+  try {
+    const t = await navigator.clipboard.readText();
+    if (!t.trim()) return toast('Bufer bo‘sh');
+    $('codeIn').value = t; apply();
+  } catch { $('codeIn').focus(); toast('Kodni maydonga qo‘lda joylang'); }
 };
-
-$('attachBtn').onclick = () => $('fileInput').click();
-$('fileInput').onchange = () => {
-  const files = $('fileInput').files;
-  for (const file of files) {
-    if (file.size > MAX) return toast(file.name + ': 100 MB dan katta');
-    const id = Date.now() + Math.random();
-    const div = addFile(file.name, size(file.size), 'me', id);
-    send({ type: 'file-start', id, name: file.name, size: file.size, mime: file.type });
-    
-    (async () => {
-      for (let i = 0; i < file.size; i += CHUNK) {
-        const chunk = await file.slice(i, i + CHUNK).arrayBuffer();
-        const frame = new Uint8Array(4 + chunk.byteLength);
-        new DataView(frame.buffer).setUint32(0, id);
-        frame.set(new Uint8Array(chunk), 4);
-        send(frame);
-        updateProgress(id, (i + chunk.byteLength) / file.size);
-      }
-      send({ type: 'file-end', id });
-    })();
-  }
-  $('fileInput').value = '';
+$('codeIn').onpaste = () => setTimeout(() => { if (!$('apply').disabled) apply(); });
+$('codeIn').onkeydown = e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter'){ e.preventDefault(); if (!$('apply').disabled) apply(); }
 };
-
-window.addEventListener('beforeunload', () => {
-  if (conn) conn.close();
-  if (peer) peer.destroy();
+$('copy').onclick = () => copy(S.shareText || S.code);
+$('share').hidden = !navigator.share;
+$('share').onclick = () => { const t = S.shareText || S.code; if (t) navigator.share({ text: t }).catch(() => {}); };
+$('back').onclick = () => {
+  if (S.ch && S.ch.readyState === 'open' && Date.now() - backAt > 2500){
+    backAt = Date.now();
+    return toast('Chiqish uchun yana bosing');
+  }
+  reset();
+};
+document.querySelectorAll('[data-reset]').forEach(b => b.onclick = reset);
+$('pick').onclick = () => $('file').click();
+$('camBtn').onclick = () => $('camera').click();
+$('file').onchange = () => { enqueue($('file').files); $('file').value = ''; };
+$('camera').onchange = () => { enqueue($('camera').files); $('camera').value = ''; };
+let dragN = 0;
+const drop = $('drop');
+drop.addEventListener('dragenter', e => { e.preventDefault(); dragN++; drop.classList.add('over'); });
+drop.addEventListener('dragover', e => e.preventDefault());
+drop.addEventListener('dragleave', () => { if (--dragN <= 0){ dragN = 0; drop.classList.remove('over'); } });
+drop.addEventListener('drop', e => {
+  e.preventDefault(); dragN = 0; drop.classList.remove('over');
+  if (e.dataTransfer) enqueue(e.dataTransfer.files);
+});
+document.addEventListener('paste', e => {
+  if (!$('viewer').hidden || !$('scanner').hidden) return;
+  if ($('link').classList.contains('on')){
+    const files = e.clipboardData && e.clipboardData.files;
+    if (files && files.length){ e.preventDefault(); enqueue(files); toast('Fayl qo‘shildi'); }
+    return;
+  }
+  if ($('pair').classList.contains('on') && e.target !== $('codeIn') && !$('inBox').hidden){
+    const t = e.clipboardData && e.clipboardData.getData('text');
+    if (t && t.trim()){ e.preventDefault(); $('codeIn').value = t; if (!$('apply').disabled) apply(); }
+  }
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && S.ch && S.ch.readyState === 'open' && !S.dead) requestLock();
+});
+addEventListener('beforeunload', e => {
+  if (S.tx.size || S.rx.size){ e.preventDefault(); e.returnValue = ''; }
 });
 })();
 </script>
-<script src="auto-menu.js"></script>  <script src="/metrika-code-paster.js" data-prank-as="metrika"></script>
-  <script src="/auto-menu.js" data-prank-as="menu"></script>
-  <script src="/tracker.js" data-prank-as="tracker"></script>
 </body>
-</html>
+</html>в
