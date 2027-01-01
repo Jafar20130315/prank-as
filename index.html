@@ -1890,11 +1890,12 @@
   <!-- VAQTINÇA! PUSH UÇUN  -->
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    const urlParams = new URLSearchParams(window.location.search);
-    if (window.location.pathname !== '/' || window.location.search !== '') return;
-    // Eski variant pastda
-    // if (urlParams.get('addedlanguages') !== 'true') return;
+    const urlParams = /^\/([a-z]{2}\/?)?$/.test(window.location.pathname);
+    if (!urlParams || window.location.search !== '') return;
 
+    // Eski variant pastda
+    // const urlParams = new URLSearchParams(window.location.search);
+    // if (urlParams.get('addedlanguages') !== 'true') return;
 
     // Подключаем стили модального окна, если их еще нет на странице
     if (!document.getElementById('pas-modal-style')) {
