@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0C0E12">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F1F0EC">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131314">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F8FAFD">
 <meta name="description" content="Bir tarmoqda foto va fayl almashish — internetsiz, qurilmadan qurilmaga">
 <title>Fayl almashish</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FF6A2B'/%3E%3Cpath d='M20 44 44 20M44 20H28M44 20v16' stroke='%230B0D11' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
@@ -193,6 +193,43 @@ textarea:focus{border-color:var(--line2);outline:none}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 @keyframes sweep{0%,100%{top:5%}50%{top:94%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* M3 */
+:root{--bg:#F8FAFD;--srf:#FFF;--srf2:#EEF2F8;--line:#E1E3E8;--line2:#C4C7CF;--ink:#1F1F1F;--mute:#444746;--dim:#5F6368;
+--tx:#0B57D0;--rx:#C2E7FF;--rxink:#146C2E;--dark:#FFF;--ok:#146C2E;--bad:#B3261E;--warn:#8F5B00;
+--head:"Google Sans",Roboto,system-ui,sans-serif;--mono:Roboto,system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#131314;--srf:#1E1F20;--srf2:#282A2C;--line:#333537;--line2:#5F6368;--ink:#E3E3E3;--mute:#C4C7C5;--dim:#9AA0A6;
+--tx:#A8C7FA;--rx:#004A77;--rxink:#6DD58C;--dark:#062E6F;--ok:#6DD58C;--bad:#F2B8B5;--warn:#FDD663}}
+body{font-family:Roboto,system-ui,sans-serif}
+nav{height:64px;border:0}
+h1,h2,.btn,.half b,.g-step b,#empty b,.act,.error button,.error .ehead,.linklike,.strip,.wait,.or,.ov-title,#stats,#live,#zoomRow{text-transform:none;letter-spacing:0}
+h1{font-weight:500;font-size:22px}
+h2{font-weight:500;font-size:16px}
+h2 em,.gn{border:0;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;padding:0;background:var(--srf2);color:var(--tx)}
+.navbtn,.ov-btn{border-radius:50%}
+.btn{min-height:48px;border-radius:24px;font-weight:500;font-size:14px}
+.btn.alt{border:1px solid var(--line2);color:var(--tx)}
+.btn.scan{background:var(--rx);color:var(--ink)}
+#home.on{gap:2px}
+.half{flex:none;min-height:88px;flex-direction:column;padding:18px 20px 18px 80px;border-radius:6px;background:var(--srf);color:var(--ink)}
+.half.send{border-radius:24px 24px 6px 6px;margin-top:8px}
+.half.recv{border-radius:6px 6px 24px 24px;padding-top:18px;-webkit-mask:none;mask:none}
+.half b{font-size:17px;font-weight:500;line-height:1.3}
+.half&gt;span{color:var(--mute);max-width:none;font-size:14px}
+.half .hi{left:20px;right:auto;top:50%;bottom:auto;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:var(--rx);color:var(--ink)}
+.send::after{display:none}
+.strip{border:0;font-size:13px;font-weight:400;margin-top:14px}
+.subrow{margin-top:auto}
+.step,.g-step,.item,.drop,.error{border-radius:20px;border-color:transparent;background:var(--srf)}
+.item{border-left:0}
+.item.fail,.error{border:1px solid var(--bad)}
+.drop{border:1px dashed var(--line2)}
+textarea{border-radius:12px;font-family:var(--mono)}
+.act{border-radius:20px;border:0;background:var(--srf2)}
+.thumb{border:0;border-radius:12px}
+#toast{border-radius:8px}
+.ov .ov-btn.on{color:#FDD663}
+.frame b{border-color:#A8C7FA}.frame u{background:#A8C7FA}
 </style>
 </head>
 <body>
@@ -1124,16 +1161,23 @@ function lost(){
 }
 function newPC(){
   const pc = S.pc = new RTCPeerConnection({ iceServers: [] });
-  pc.onconnectionstatechange = () => {
-    if (pc !== S.pc) return;
-    const st = pc.connectionState;
-    if (st === 'failed') lost();
-    else if (st === 'disconnected'){
-      clearTimeout(S.discTimer);
-      S.discTimer = setTimeout(() => { if (S.pc === pc && pc.connectionState === 'disconnected') lost(); }, 6000);
-    } else if (st === 'connected') clearTimeout(S.discTimer);
-  };
+  pc.onconnectionstatechange = () => { if (pc === S.pc) watchPC(pc); };
   return pc;
+}
+/* fayl yoki kamera ochilganda sahifa fonga o‘tadi: darhol uzmaymiz */
+function watchPC(pc){
+  clearTimeout(S.discTimer);
+  const st = pc.connectionState, onLink = $('link').classList.contains('on') && !S.dead;
+  if (st === 'connected'){
+    if (onLink){ $('live').classList.remove('bad'); $('live').textContent = 'Ulangan'; }
+    return;
+  }
+  if (st !== 'disconnected' && st !== 'failed') return;
+  if (onLink) $('live').textContent = 'Kutilmoqda';
+  if (document.hidden) return;
+  S.discTimer = setTimeout(() => {
+    if (S.pc === pc && pc.connectionState !== 'connected') lost();
+  }, st === 'failed' ? 15000 : 120000);
 }
 function wire(ch){
   const s = S;
@@ -1237,7 +1281,7 @@ async function apply(){
       showCode();
       $('waitText').textContent = 'Yuboruvchi kutilmoqda'; $('wait').hidden = false;
       $('outBox').scrollIntoView({ behavior: motionOK() ? 'smooth' : 'auto', block: 'nearest' });
-      clearTimeout(timer); timer = setTimeout(lost, 120000);
+      clearTimeout(timer); timer = setTimeout(lost, 300000);
       $('apply').disabled = false;
     }
   } catch (e) {
@@ -1842,6 +1886,7 @@ document.addEventListener('paste', e => {
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible'){
     if (S.ch && S.ch.readyState === 'open' && !S.dead) requestLock();
+    if (S.pc && !S.dead) watchPC(S.pc);
     resumeScan();
   } else pauseScan();
 });
