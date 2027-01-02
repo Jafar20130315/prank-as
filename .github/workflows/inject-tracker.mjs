@@ -2,8 +2,13 @@ import fs from "fs";
 import path from "path";
 
 const ROOT = process.cwd();
-const TRACKER_TAG = `<script src="/tracker.js" data-prank-as="tracker"></script>`;
-const MENU_TAG = `<script src="/auto-menu.js" data-prank-as="menu"></script>`;
+
+// Yangi skript qo‘shish uchun shu ro‘yxatga bitta qator yozasan (tartib saqlanadi)
+const SCRIPTS = [
+  { file: "auto-menu.js", id: "menu" },
+  { file: "new-alphabet-transliterator-uz.js", id: "transliterator" },
+  { file: "tracker.js", id: "tracker" },
+];
 
 const EXCLUDE_DIRS = new Set([".git", "node_modules", ".github"]);
 const EXCLUDE_FILES = new Set([]); // xohlasang masalan "admin.html" ni exclude qilasan
@@ -22,28 +27,35 @@ function walk(dir, out = []) {
   return out;
 }
 
-function inject(html) {
-  // allaqachon qo‘yilgan bo‘lsa tegmaymiz
-  if (html.includes('data-prank-as="tracker"') || html.includes("/tracker.js")) return html;
+// skript sahifada allaqachon bormi
+function hasScript(html, file) {
+  const name = file.replace(/\./g, "\\.");
+  return new RegExp(`<script\\b[^>]*\\bsrc=["']([^"']*/)?${name}([?#][^"']*)?["']`, "i").test(html);
+}
 
-  // </body> oldidan qo‘shamiz (eng xavfsiz joy)
-  if (html.includes("</body>")) {
-    return html.replace(
-      /<\/body>/i,
-      `  ${MENU_TAG}\n  ${TRACKER_TAG}\n</body>`
-    );
+function inject(html) {
+  const tags = SCRIPTS
+    .filter(s => !hasScript(html, s.file))
+    .map(s => `  <script src="/${s.file}" data-prank-as="${s.id}"></script>`)
+    .join("\n");
+
+  if (!tags) return html;
+
+  // oxirgi </body> oldidan qo‘shamiz
+  const lastBody = /<\/body>(?![\s\S]*<\/body>)/i;
+  if (lastBody.test(html)) {
+    return html.replace(lastBody, match => `${tags}\n${match}`);
   }
 
   // agar </body> bo‘lmasa, oxiriga qo‘shamiz
-  return html + `\n${MENU_TAG}\n${TRACKER_TAG}\n`;
+  return `${html}\n${tags}\n`;
 }
 
 const files = walk(ROOT);
 let changed = 0;
 
 for (const file of files) {
-  const base = path.basename(file);
-  if (EXCLUDE_FILES.has(base)) continue;
+  if (EXCLUDE_FILES.has(path.basename(file))) continue;
 
   const oldHtml = fs.readFileSync(file, "utf8");
   const newHtml = inject(oldHtml);
