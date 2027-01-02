@@ -74,17 +74,17 @@
         :host { all: initial; }
         * { box-sizing: border-box; }
 
-        .toggle {
+                .toggle {
           position: fixed; top: 15px; left: 15px;
-          background: rgba(255,255,255,.15); border: none; border-radius: 12px;
-          padding: 10px 12px; cursor: pointer; z-index: 99999;
-          box-shadow: 0 4px 12px rgba(0,0,0,.4);
+          background: rgba(20,20,20,.88); border: 1px solid rgba(255,255,255,.35);
+          border-radius: 12px; padding: 10px 12px; cursor: pointer; z-index: 99999;
+          box-shadow: 0 4px 12px rgba(0,0,0,.35);
           backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
           transition: .3s; width: 48px; height: 48px;
           display: flex; align-items: center; justify-content: center;
           -webkit-tap-highlight-color: transparent;
         }
-        .toggle:hover { background: rgba(255,255,255,.35); transform: scale(1.1); }
+        .toggle:hover { background: #141414; transform: scale(1.1); }
         .toggle svg { width: 26px; height: 26px; }
 
         .overlay {
